@@ -2075,7 +2075,7 @@
   @media (max-width: 860px) {
     .calc-grid { grid-template-columns: 1fr; gap: 40px; }
   }
-  .calc-inputs { display: flex; flex-direction: column; gap: 28px; }
+  .calc-inputs { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 28px; padding: clamp(24px, 3vw, 32px) clamp(20px, 2.4vw, 28px); border-radius: 24px; background: rgba(10, 10, 10, 1); }
   .calc-field { display: flex; flex-direction: column; gap: 10px; }
   .calc-field > label {
     font-family: var(--font-sans);
@@ -2202,6 +2202,7 @@
   /* Result card (bezel) */
   .calc-result {
     position: relative;
+    z-index: 2;
     padding: 6px;
     border-radius: 24px;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
@@ -2221,7 +2222,7 @@
     position: relative;
     padding: 32px 28px;
     border-radius: 18px;
-    background: rgba(10, 10, 10, 0.74);
+    background: rgba(10, 10, 10, 0.97);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     display: flex; flex-direction: column; gap: 24px;
   }

@@ -30,7 +30,7 @@ const PAGE_CONFIGS = {
       { at: 0.34, camZ: 9.0,  camY: -0.4, fx: 2.0,  fy: -0.5, b: 0.50, cx: 0.0,  cy: -0.45, cz: -0.5, rx: -0.35, ry: 5.20,  rz: 0.00,  cs: 0.80, glow: 0.35 }, // process: roll through center
       { at: 0.48, camZ: 10.0, camY: -0.8, fx: 0.0,  fy: 0.0,  b: 0.30, cx: 0.0,  cy: 0.25,  cz: -3.5, rx: -0.15, ry: 6.28,  rz: 0.00,  cs: 0.70, glow: 0.15 }, // services: recede deep
       { at: 0.58, camZ: 10.0, camY: -0.4, fx: -1.0, fy: 0.3,  b: 0.42, cx: -2.4, cy: -0.45, cz: 0.0,  rx: -1.05, ry: 7.00,  rz: 0.15,  cs: 0.80, glow: 0.30 }, // testimonials: lie flat like on a desk
-      { at: 0.72, camZ: 8.0,  camY: 0.0,  fx: 0.0,  fy: 0.2,  b: 0.90, cx: 0.0,  cy: 0.10,  cz: 1.8,  rx: -0.12, ry: 12.57, rz: 0.00,  cs: 1.12, glow: 0.90 }, // calculator: spin up to face you, live total on card
+      { at: 0.72, camZ: 8.0,  camY: 0.0,  fx: 0.0,  fy: 0.2,  b: 0.90, cx: 0.0,  cy: 0.30,  cz: -0.6, rx: -0.12, ry: 12.57, rz: 0.00,  cs: 0.80, glow: 0.42 }, // calculator: spin up to face you, live total on card
       { at: 0.88, camZ: 7.4,  camY: 0.0,  fx: 0.0,  fy: 0.5,  b: 1.00, cx: 0.0,  cy: -0.55, cz: 1.0,  rx: -0.20, ry: 13.60, rz: 0.05,  cs: 0.95, glow: 1.00 }, // capture + CTA: converge
       { at: 1.00, camZ: 7.4,  camY: 0.0,  fx: 0.0,  fy: 0.8,  b: 0.65, cx: 0.0,  cy: 1.20,  cz: -1.0, rx: -0.30, ry: 14.50, rz: 0.00,  cs: 0.80, glow: 0.55 }, // footer: drift up and away
     ],
