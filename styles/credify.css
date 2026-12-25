@@ -2312,6 +2312,15 @@
     margin: 0;
     text-wrap: pretty;
   }
+  /* Guarantee footnotes: marks link to legible notes at the bottom of the page */
+  .fn-mark { font-size: 0.7em; line-height: 0; vertical-align: super; white-space: nowrap; margin-left: 1px; }
+  .fn-mark a { color: inherit; text-decoration: none; padding: 6px 2px; }
+  .fn-mark a:hover { color: var(--emerald); }
+  .fn-notes { margin-top: 20px; font-family: var(--font-sans); font-size: 13px; line-height: 1.6; color: var(--fg-70); }
+  .fn-notes p { margin: 0 0 4px; }
+  .fn-notes p:target { color: var(--emerald); }
+  /* Keep the last footnote clear of the fixed phone button */
+  @media (max-width: 720px) { .fn-notes { padding-bottom: 64px; } }
   .calc-min-note { margin-top: 12px; text-align: left; color: var(--fg-70); }
 
   /* ============================================================
