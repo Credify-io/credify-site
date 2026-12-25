@@ -407,13 +407,15 @@
         capture.reportValidity();
         return;
       }
-      const params = new URLSearchParams();
-      const map = { 'c-name': 'name', 'c-email': 'email', 'c-phone': 'phone', 'c-amount': 'amount' };
-      Object.keys(map).forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.value) params.set(map[id], el.value.trim());
+      // Contact details travel in sessionStorage, not the URL, so they stay out
+      // of browser history and server logs.
+      const contact = {};
+      ['name', 'email', 'phone'].forEach((key) => {
+        contact[key] = document.getElementById('c-' + key).value.trim();
       });
-      window.location.href = '/apply/?' + params.toString();
+      try { sessionStorage.setItem('credify:contact', JSON.stringify(contact)); } catch (err) { /* storage blocked: /apply/ just starts blank */ }
+      window.location.href = '/apply/' +
+        (amountInput.value ? '?amount=' + encodeURIComponent(amountInput.value) : '');
     });
   }
 
@@ -467,15 +469,6 @@
       '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
       '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
     ];
-    // Deterministic pseudo-random keyed on the date string, so revisits see a
-    // stable calendar of "taken" slots.
-    const seedHash = (s) => {
-      let h = 0;
-      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-      return Math.abs(h);
-    };
-    const isTaken = (dateStr, slotIdx) => (seedHash(dateStr + ':' + slotIdx) % 100) < 35;
-
     const days = [];
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -517,15 +510,13 @@
 
     function renderSlots(d) {
       slotGrid.innerHTML = '';
-      SLOTS.forEach((label, idx) => {
-        const taken = isTaken(d.dateStr, idx);
+      SLOTS.forEach((label) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'slot-btn';
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
-        btn.setAttribute('aria-label', `${label} on ${d.dow} ${d.mo} ${d.day}${taken ? ' (unavailable)' : ''}`);
-        btn.disabled = taken;
+        btn.setAttribute('aria-label', `${label} on ${d.dow} ${d.mo} ${d.day}`);
         btn.textContent = label;
         btn.addEventListener('click', () => selectSlot(d, label, btn));
         slotGrid.appendChild(btn);
@@ -540,7 +531,7 @@
         t.setAttribute('aria-checked', isMe ? 'true' : 'false');
       });
       renderSlots(d);
-      slotHint.classList.remove('is-confirmed');
+      slotHint.classList.remove('is-confirmed', 'is-error');
       slotHintText.textContent = `Choose a time for ${d.dow}, ${d.mo} ${d.day}`;
     }
 
@@ -553,8 +544,9 @@
       btn.setAttribute('aria-checked', 'true');
       const value = `${d.dow}, ${d.mo} ${d.day} · ${label} ET`;
       slotInput.value = value;
+      slotHint.classList.remove('is-error');
       slotHint.classList.add('is-confirmed');
-      slotHintText.textContent = `Holding ${value}`;
+      slotHintText.textContent = `Requested: ${value}`;
     }
 
     // Auto-select the first open day so times show immediately - one less
@@ -564,12 +556,12 @@
     if (slotGrid && !slotGrid.children.length) {
       const empty = document.createElement('div');
       empty.className = 'slot-grid-empty';
-      empty.textContent = 'Pick a day above to see open times.';
+      empty.textContent = 'Pick a day above to see times.';
       slotGrid.appendChild(empty);
     }
 
-    // Pre-fill from URL params (from the home capture form, calculator CTA,
-    // or solutions deep links).
+    // Pre-fill from URL params (home capture form, calculator CTA, or solutions
+    // deep links) and from the contact details the home form handed over.
     const params = new URLSearchParams(window.location.search);
     const setIfParam = (paramKey, fieldId) => {
       const v = params.get(paramKey);
@@ -585,20 +577,103 @@
     };
     setIfParam('industry', 'f-industry');
     setIfParam('amount', 'f-amount');
-    setIfParam('name', 'f-fname');
-    setIfParam('email', 'f-email');
-    setIfParam('phone', 'f-phone');
+    try {
+      const contact = JSON.parse(sessionStorage.getItem('credify:contact')) || {};
+      document.getElementById('f-fname').value = contact.name || '';
+      document.getElementById('f-email').value = contact.email || '';
+      document.getElementById('f-phone').value = contact.phone || '';
+    } catch (err) { /* storage blocked or unreadable: leave the fields blank */ }
 
-    form.addEventListener('submit', (e) => {
+    const submitBtn = form.querySelector('.btn-book');
+    const submitLabel = document.getElementById('submit-label');
+    const submitError = document.getElementById('submit-error');
+    const submitErrorEmail = document.getElementById('submit-error-email');
+    const idleLabel = submitLabel.textContent;
+    const SEND_TIMEOUT_MS = 20000;
+    let sending = false;
+
+    // Label -> value for every answered field, in form order.
+    const readLead = () => {
+      const lead = {};
+      form.querySelectorAll('[data-lead]').forEach((el) => {
+        const v = el.value.trim();
+        if (v) lead[el.dataset.lead] = v;
+      });
+      return lead;
+    };
+
+    // Resolves only when the delivery service confirms it accepted the lead.
+    const sendLead = async (lead) => {
+      const { endpoint, accessKey } = form.dataset;
+      if (!endpoint || !accessKey) throw new Error('Lead delivery is not configured');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Strategy call request: ${lead.Business}`,
+            from_name: 'Credify website',
+            replyto: lead.Email,
+            ...lead
+          }),
+          signal: ctrl.signal
+        });
+        const result = await res.json();
+        if (!res.ok || result.success === false) {
+          throw new Error(result.message || `Lead delivery failed (${res.status})`);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const setSending = (on) => {
+      sending = on;
+      submitBtn.disabled = on;
+      submitLabel.textContent = on ? 'Sending…' : idleLabel;
+    };
+
+    // Offer the answers as a ready-made email so a failed send is not a lost lead.
+    const showSubmitError = (lead) => {
+      const body = Object.entries(lead).map(([k, v]) => `${k}: ${v}`).join('\n');
+      submitErrorEmail.href = 'mailto:Fund@getcredify.io?subject=' +
+        encodeURIComponent('Strategy call request') + '&body=' + encodeURIComponent(body);
+      submitError.hidden = false;
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
+      submitError.hidden = true;
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      const successWhen = document.getElementById('success-when');
-      if (successWhen && slotInput && slotInput.value) {
-        successWhen.textContent = slotInput.value;
+      // Browsers skip hidden inputs during validation, so check the time here.
+      if (!slotInput.value) {
+        slotHint.classList.add('is-error');
+        slotHintText.textContent = 'Please choose a time to continue.';
+        slotGrid.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        const firstSlot = slotGrid.querySelector('.slot-btn');
+        if (firstSlot) firstSlot.focus({ preventScroll: true });
+        return;
       }
+      const lead = readLead();
+      setSending(true);
+      try {
+        await sendLead(lead);
+      } catch (err) {
+        console.error(err);
+        showSubmitError(lead);
+        return;
+      } finally {
+        setSending(false);
+      }
+      document.getElementById('success-when').textContent = slotInput.value;
+      try { sessionStorage.removeItem('credify:contact'); } catch (err) { /* storage blocked */ }
       form.classList.add('is-submitted');
       window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
     });
