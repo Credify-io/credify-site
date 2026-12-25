@@ -526,19 +526,19 @@ function drawFront(ctx, total) {
   embossText(ctx, '26', 218, 513, `500 24px "Geist Mono", Menlo, monospace`, 24);
   embossText(ctx, '12/31', 484, 513, `500 24px "Geist Mono", Menlo, monospace`, 24);
 
-  // approved capital, live from the calculator
+  // illustrative total, live from the calculator
   ctx.fillStyle = 'rgba(255,255,255,0.48)';
   ctx.font = mono(600, 21);
-  ctx.fillText('A P P R O V E D   C A P I T A L', 64, 552);
+  ctx.fillText('I L L U S T R A T I V E   T O T A L', 64, 552);
   ctx.fillStyle = '#a7f3d0';
   ctx.font = sans(700, 58);
   ctx.fillText(total, 64, 606);
 
-  // bottom-right guarantee
+  // bottom-right disclaimer
   ctx.textAlign = 'right';
   ctx.fillStyle = 'rgba(255,255,255,0.42)';
   ctx.font = mono(600, 20);
-  ctx.fillText('$100K MIN · GUARANTEED', TEX_W - 64, 604);
+  ctx.fillText('NOT AN OFFER OF CREDIT', TEX_W - 64, 604);
   ctx.textAlign = 'left';
 }
 
@@ -574,7 +574,7 @@ function drawBack(ctx) {
   ctx.fillText('Fund@getcredify.io', 64, 452);
   ctx.fillStyle = 'rgba(255,255,255,0.38)';
   ctx.font = mono(500, 25);
-  ctx.fillText('100+ CAPITAL PARTNERS · $840M PLACED · 1,280 FILES CLOSED', 64, 520);
+  ctx.fillText('CAPITAL ADVISORY DESK · NOT A LENDER', 64, 520);
   ctx.fillStyle = 'rgba(167,243,208,0.6)';
   ctx.font = mono(600, 23);
   ctx.fillText('MAKING THE IMPOSSIBLE POSSIBLE', 64, 580);
