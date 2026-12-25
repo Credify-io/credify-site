@@ -2673,11 +2673,6 @@
   }
   @media (max-width: 560px) { .compare-card::after { display: none; } }
 
-  .compare-cell.value.muted {
-    text-decoration: line-through;
-    text-decoration-color: rgba(255, 255, 255, 0.18);
-    text-decoration-thickness: 1px;
-  }
   .compare-cell.value.credify {
     background:
       linear-gradient(90deg, rgba(167, 243, 208, 0.06) 0%, rgba(167, 243, 208, 0.02) 100%);
