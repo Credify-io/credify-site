@@ -1,0 +1,7 @@
+# GitHub Pages: keep design tooling and agent notes off the public site.
+exclude:
+  - node_modules
+  - package.json
+  - package-lock.json
+  - DESIGN.md
+  - CLAUDE.md
