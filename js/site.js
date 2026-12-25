@@ -45,6 +45,40 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
   });
 
+  // ---------- Mobile menu (toggle, outside tap, Esc, focus leaving, resize to desktop) ----------
+  const menuToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuToggle && mobileMenu) {
+    const header = menuToggle.closest('.nav');
+    const isOpen = () => header.classList.contains('is-menu-open');
+    const setOpen = (open) => {
+      header.classList.toggle('is-menu-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+    };
+    const isOutside = (el) => !mobileMenu.contains(el) && !menuToggle.contains(el);
+
+    menuToggle.addEventListener('click', () => setOpen(!isOpen()));
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    // pointerdown, because iOS doesn't send clicks on plain page areas to document
+    document.addEventListener('pointerdown', (e) => {
+      if (isOpen() && isOutside(e.target)) setOpen(false);
+    });
+    header.addEventListener('focusout', (e) => {
+      if (isOpen() && e.relatedTarget && isOutside(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+
   // ---------- Morphing nav (bar -> liquid-glass pill) ----------
   const navEl = document.getElementById('nav');
   if (navEl) {

@@ -542,6 +542,95 @@
     .nav-dropdown { display: none; }
   }
 
+  /* ---------- Mobile menu (replaces the inline links at 860px and below) ---------- */
+  .nav-toggle, .mobile-menu { display: none; }
+  @media (max-width: 860px) {
+    .nav .nav-links { display: none; }
+    .nav-inner,
+    .nav.is-stuck .nav-inner { grid-template-columns: 1fr auto auto; gap: 12px; }
+    /* Lift the open menu above the sticky CTA bar */
+    .nav.is-menu-open { z-index: 56; }
+
+    .nav-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(10, 10, 10, 0.55);
+      color: var(--foreground);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .nav-toggle:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; border-radius: 50%; }
+    .nav-toggle-bars { position: relative; width: 18px; height: 8px; }
+    .nav-toggle-bars::before,
+    .nav-toggle-bars::after {
+      content: '';
+      position: absolute; left: 0; right: 0;
+      height: 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+      transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    .nav-toggle-bars::before { top: 0; }
+    .nav-toggle-bars::after { bottom: 0; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::before { transform: translateY(3.25px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] .nav-toggle-bars::after { transform: translateY(-3.25px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: flex; flex-direction: column;
+      position: absolute;
+      top: calc(100% + 10px); left: 0; right: 0;
+      max-height: calc(100vh - 110px);
+      max-height: calc(100dvh - 110px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(167, 243, 208, 0.06) 0%, transparent 60%),
+        linear-gradient(180deg, #0c0c0c 0%, #060606 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      /* visibility keeps the closed links out of the tab order */
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        opacity 200ms cubic-bezier(0.32, 0.72, 0, 1),
+        transform 240ms cubic-bezier(0.32, 0.72, 0, 1),
+        visibility 240ms;
+    }
+    .nav.is-menu-open .mobile-menu {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+    .mobile-menu-link {
+      flex: none;
+      display: flex; align-items: center;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    .mobile-menu-link + .mobile-menu-link { box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.07); }
+    .mobile-menu-link:hover,
+    .mobile-menu-link:active { background: rgba(255, 255, 255, 0.06); }
+    .mobile-menu-link:focus-visible { outline: 2px solid var(--emerald); outline-offset: -2px; border-radius: 12px; }
+  }
+  /* Small phones: drop the CTA arrow so wordmark, CTA and toggle fit one row */
+  @media (max-width: 374px) {
+    .nav-inner,
+    .nav.is-stuck .nav-inner { gap: 8px; }
+    .nav-inner .hero-cta-main .btn-icon { display: none; }
+    .nav .nav-inner .btn.hero-cta-main,
+    .nav.is-stuck .nav-inner .btn.hero-cta-main { padding: 0 14px; }
+  }
+
   /* ---------- Buttons (Floria pills) ---------- */
   .btn {
     position: relative;
