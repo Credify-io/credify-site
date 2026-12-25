@@ -110,7 +110,10 @@
 
   // ---------- Capital-range bucket (calculator CTA + capture form funnel) ----------
   // Values must match the /apply/ capital-range option text exactly (en dashes).
+  // Below the $100K minimum request there is no honest bucket, so none is prefilled.
+  const MIN_REQUEST = 100000;
   const bucketAmount = (total) => {
+    if (total < MIN_REQUEST) return '';
     if (total < 250000) return '$100K – $250K';
     if (total < 500000) return '$250K – $500K';
     if (total < 1000000) return '$500K – $1M';
@@ -169,6 +172,7 @@
     }
 
     const calcCta = calc.querySelector('.calc-cta');
+    const calcMinNote = calc.querySelector('.calc-min-note');
 
     function update() {
       const r = compute();
@@ -183,12 +187,14 @@
           amt.textContent = fmt(v);
         } else {
           row.classList.add('is-off');
-          amt.textContent = 'Not eligible';
+          amt.textContent = 'Not shown';
         }
       });
       if (calcCta) {
-        calcCta.href = '/apply/?amount=' + encodeURIComponent(bucketAmount(r.total));
+        const bucket = bucketAmount(r.total);
+        calcCta.href = bucket ? '/apply/?amount=' + encodeURIComponent(bucket) : '/apply/';
       }
+      if (calcMinNote) calcMinNote.hidden = r.total >= MIN_REQUEST;
       // Feed the WebGL layer: sliders energize the stream and the live
       // total renders onto the 3D card's face.
       window.dispatchEvent(new CustomEvent('credify:calc', {

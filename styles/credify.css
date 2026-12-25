@@ -2312,6 +2312,7 @@
     margin: 0;
     text-wrap: pretty;
   }
+  .calc-min-note { margin-top: 12px; text-align: left; color: var(--fg-70); }
 
   /* ============================================================
      PATH - horizontal iconographic timeline (How It Works)
