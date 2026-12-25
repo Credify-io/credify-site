@@ -5,6 +5,12 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = document.body.dataset.page || '';
 
+  // Tells analytics.js that a form succeeded. Passes the form's id only, never
+  // its values.
+  const announceSubmitted = (formId) => {
+    window.dispatchEvent(new CustomEvent('credify:submitted', { detail: { form: formId } }));
+  };
+
   // ---------- Services dropdown (click toggle, hover-to-open, outside-click + Esc) ----------
   document.querySelectorAll('[data-nav-dropdown]').forEach(dd => {
     const trigger = dd.querySelector('.nav-link--trigger');
@@ -413,6 +419,7 @@
         const el = document.getElementById(id);
         if (el && el.value) params.set(map[id], el.value.trim());
       });
+      announceSubmitted('capture-form');
       window.location.href = '/apply/?' + params.toString();
     });
   }
@@ -600,6 +607,7 @@
         successWhen.textContent = slotInput.value;
       }
       form.classList.add('is-submitted');
+      announceSubmitted('apply-form');
       window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
     });
   }
