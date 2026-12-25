@@ -1,0 +1,12 @@
+{
+  "name": "credify-site",
+  "private": true,
+  "description": "Development tooling only. The site itself is static and has no build step.",
+  "scripts": {
+    "design:lint": "designmd lint DESIGN.md",
+    "design:spec": "designmd spec --rules"
+  },
+  "devDependencies": {
+    "@google/design.md": "0.5.0"
+  }
+}
