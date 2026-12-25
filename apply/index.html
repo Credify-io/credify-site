@@ -165,7 +165,7 @@
     align-items: start;
   }
   @media (max-width: 980px) {
-    .apply-grid { grid-template-columns: 1fr; }
+    .apply-grid { grid-template-columns: minmax(0, 1fr); }
   }
 
   /* ---------- FORM SHELL (matches sticky nav glass, same surface as the rail card) ---------- */
@@ -660,6 +660,19 @@
     color: var(--emerald);
   }
 
+  .btn-book:disabled { opacity: 0.6; cursor: progress; }
+  .slot-hint.is-error { color: rgba(248, 113, 113, 0.85); }
+  .slot-hint.is-error .slot-hint-pip { background: rgba(248, 113, 113, 0.85); }
+  .submit-error {
+    flex-basis: 100%;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(248, 113, 113, 0.85);
+  }
+  .submit-error a { color: #ffffff; text-decoration: underline; }
+
   /* ---------- RIGHT RAIL: SUMMARY + WHAT HAPPENS NEXT ---------- */
   /* Override the global `overflow-x: hidden` on body/main, that creates a
      scroll context that disables `position: sticky` on descendants. We use
@@ -951,7 +964,10 @@
       <!-- ============ FORM SHELL ============ -->
       <div class="apply-form-shell reveal">
         <span class="apply-form-shell-pearl" aria-hidden="true"></span>
-        <form id="apply-form" class="apply-form-card" novalidate>
+        <!-- Leads are emailed through Web3Forms. data-access-key is a public form key,
+             not a secret. While it is empty, every submission shows the error state. -->
+        <form id="apply-form" class="apply-form-card" novalidate
+              data-endpoint="https://api.web3forms.com/submit" data-access-key="">
 
           <!-- ============ SECTION 01: BUSINESS BASICS ============ -->
           <div class="form-section">
@@ -963,19 +979,19 @@
             <div class="field-grid">
               <div class="field">
                 <label class="field-label" for="f-fname">Your name <span class="req">*</span></label>
-                <input class="field-input" id="f-fname" name="fname" type="text" autocomplete="name" placeholder="Alex Morgan" required />
+                <input class="field-input" id="f-fname" name="fname" data-lead="Name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-role">Your role <span class="opt">optional</span></label>
-                <input class="field-input" id="f-role" name="role" type="text" autocomplete="organization-title" placeholder="Owner / CFO / Operator" />
+                <input class="field-input" id="f-role" name="role" data-lead="Role" type="text" autocomplete="organization-title" placeholder="Owner / CFO / Operator" />
               </div>
               <div class="field">
                 <label class="field-label" for="f-business">Business name <span class="req">*</span></label>
-                <input class="field-input" id="f-business" name="business" type="text" autocomplete="organization" placeholder="Morgan Holdings LLC" required />
+                <input class="field-input" id="f-business" name="business" data-lead="Business" type="text" autocomplete="organization" placeholder="Morgan Holdings LLC" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-industry">Industry <span class="opt">optional</span></label>
-                <select class="field-select" id="f-industry" name="industry">
+                <select class="field-select" id="f-industry" name="industry" data-lead="Industry">
                   <option value="">Pick one&hellip;</option>
                   <option>Real Estate</option>
                   <option>Construction</option>
@@ -991,11 +1007,11 @@
               </div>
               <div class="field">
                 <label class="field-label" for="f-email">Email <span class="req">*</span></label>
-                <input class="field-input" id="f-email" name="email" type="email" autocomplete="email" placeholder="alex@morganholdings.com" required />
+                <input class="field-input" id="f-email" name="email" data-lead="Email" type="email" autocomplete="email" placeholder="alex@morganholdings.com" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-phone">Phone <span class="opt">optional</span></label>
-                <input class="field-input" id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
+                <input class="field-input" id="f-phone" name="phone" data-lead="Phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
               </div>
             </div>
           </div>
@@ -1004,15 +1020,15 @@
           <div class="form-section">
             <span class="form-section-num">02 / Pick a time</span>
             <h2 class="form-section-title">When works for you?</h2>
-            <p class="form-section-sub">All times Eastern. Pick a day, then a slot. We&rsquo;ll send a calendar invite the moment you book.</p>
+            <p class="form-section-sub">All times Eastern. Pick a day, then the time you&rsquo;d like. We&rsquo;ll confirm it by email.</p>
 
             <div class="slot-picker" style="margin-top:24px;">
               <div class="day-track" role="radiogroup" aria-label="Choose a day"></div>
               <div class="slot-grid" role="radiogroup" aria-label="Choose a time"></div>
-              <input type="hidden" id="f-slot" name="slot" required />
-              <p class="slot-hint" id="slot-hint">
+              <input type="hidden" id="f-slot" name="slot" data-lead="Requested time" required />
+              <p class="slot-hint" id="slot-hint" role="status">
                 <span class="slot-hint-pip" aria-hidden="true"></span>
-                <span id="slot-hint-text">Select a day to see available times.</span>
+                <span id="slot-hint-text">Select a day to see times.</span>
               </p>
             </div>
           </div>
@@ -1026,7 +1042,7 @@
             <div class="field-grid field-grid--3">
               <div class="field">
                 <label class="field-label" for="f-amount">Capital range <span class="opt">optional</span></label>
-                <select class="field-select" id="f-amount" name="amount">
+                <select class="field-select" id="f-amount" name="amount" data-lead="Capital range">
                   <option value="">Rough estimate&hellip;</option>
                   <option>$100K &ndash; $250K</option>
                   <option>$250K &ndash; $500K</option>
@@ -1039,7 +1055,7 @@
               </div>
               <div class="field">
                 <label class="field-label" for="f-revenue">Annual revenue <span class="opt">optional</span></label>
-                <select class="field-select" id="f-revenue" name="revenue">
+                <select class="field-select" id="f-revenue" name="revenue" data-lead="Annual revenue">
                   <option value="">Pick a range&hellip;</option>
                   <option>&lt; $250K</option>
                   <option>$250K &ndash; $1M</option>
@@ -1051,7 +1067,7 @@
               </div>
               <div class="field">
                 <label class="field-label" for="f-time">Time in business <span class="opt">optional</span></label>
-                <select class="field-select" id="f-time" name="time-in-business">
+                <select class="field-select" id="f-time" name="time-in-business" data-lead="Time in business">
                   <option value="">Pick a range&hellip;</option>
                   <option>&lt; 1 year</option>
                   <option>1 &ndash; 2 years</option>
@@ -1071,7 +1087,7 @@
 
             <div class="field full" style="margin-top:22px;">
               <label class="field-label" for="f-notes" style="margin-bottom:9px;">Your situation <span class="opt">optional</span></label>
-              <textarea class="field-textarea" id="f-notes" name="notes" placeholder="e.g. Bridge for a 1031 exchange. SBA loan stalled on use-of-funds, 9 days to close. Want to know if you can move that fast."></textarea>
+              <textarea class="field-textarea" id="f-notes" name="notes" data-lead="Situation" placeholder="e.g. Bridge for a 1031 exchange. SBA loan stalled on use-of-funds, 9 days to close. Want to know if you can move that fast."></textarea>
             </div>
           </div>
 
@@ -1082,11 +1098,14 @@
               Encrypted &middot; No credit pull
             </span>
             <button type="submit" class="btn-book">
-              Get Me Funded
+              <span id="submit-label">Get Me Funded</span>
               <span class="btn-icon" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10"/><path d="M9 3l4 5-4 5"/></svg>
               </span>
             </button>
+            <p class="submit-error" id="submit-error" role="alert" hidden>
+              We couldn&rsquo;t confirm your request was sent. Your answers are still here, so please try again, or <a id="submit-error-email" href="mailto:Fund@getcredify.io">email them to us</a>.
+            </p>
           </footer>
 
           <!-- ============ SUCCESS STATE ============ -->
@@ -1094,11 +1113,11 @@
             <div class="success-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             </div>
-            <h2 class="success-h">Booked. <em>You&rsquo;re on the calendar.</em></h2>
-            <p class="success-body">A confirmation just hit your inbox with the dial-in for <strong style="color: var(--foreground);" id="success-when">your call</strong>. If anything changes, just reply to that email. Need to talk sooner? Call <strong style="color: var(--foreground);">(212) 555&ndash;0142</strong> and ask for the desk.</p>
+            <h2 class="success-h">Request received. <em>We&rsquo;ll be in touch.</em></h2>
+            <p class="success-body">You asked for <strong style="color: var(--foreground);" id="success-when">your call</strong>. We&rsquo;ll email you to confirm the time. Need to change something? Write to <a href="mailto:Fund@getcredify.io" style="color: var(--foreground);">Fund@getcredify.io</a>.</p>
             <span class="success-meta">
               <span class="pip" style="width:6px;height:6px;border-radius:50%;background:var(--emerald);"></span>
-              Calendar invite sent &middot; See you then
+              Sent to our desk &middot; Confirmation to follow
             </span>
           </div>
         </form>
