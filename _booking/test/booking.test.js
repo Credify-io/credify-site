@@ -37,7 +37,17 @@ test('a validated request has a fixed recipient, applicant reply-to and all fiel
   assert.equal(mail.replyTo.address,lead.Email);
   assert.ok(mail.subject.includes(lead.Business));
   assert.ok(Object.values(lead).every(x=>mail.text.includes(x)));
-  assert.equal(mail.html,undefined);
+  assert.match(mail.html, /New call<br>/);
+  assert.match(mail.html, /Example &amp; Co/);
+  assert.match(mail.html, /A short note\.<br>Second line\./);
+  for (const key of ['Name', 'Email', 'Role', 'Phone', 'Industry', 'Capital range', 'Annual revenue', 'Time in business']) {
+    assert.ok(mail.html.includes(lead[key]), key);
+  }
+  assert.ok(mail.html.includes('href="tel:2025550110"'));
+  assert.ok(mail.html.includes('href="mailto:applicant@example.invalid?subject='));
+  assert.match(mail.html, /10:30 AM &middot; Eastern Time/);
+  assert.equal(mail.attachments.length, 1);
+  assert.ok(mail.html.includes('src="cid:' + mail.attachments[0].cid + '"'));
   assert.equal(res.headers['Access-Control-Allow-Origin'],origin);
   assert.equal(res.headers['Cache-Control'],'no-store');
 });
@@ -191,4 +201,43 @@ test('editing private fields and changing source IP cannot flood one address', a
     assert.equal((await run(handler, { body, headers:{'x-real-ip':'192.0.2.' + i} })).code, 200);
   }
   assert.equal(count, 3);
+});
+
+test('funding desk markup escapes form fields and restricts contact links', async () => {
+  let mail;
+  const body = {
+    ...lead, Business: '</title><img src=x>', Name: '<script>test</script>',
+    Email: 'person?bcc=other@example.invalid', Phone: 'javascript:bad',
+    Situation: 'A & B\r\n<a href="https://example.invalid">click</a>',
+    Industry: '<style>bad</style>',
+  };
+  assert.equal((await run(harness(async m => { mail = m; return ok; }), {body})).code, 200);
+  assert.ok(!mail.html.includes('<img src=x>'));
+  assert.ok(!mail.html.includes('<script>'));
+  assert.ok(!mail.html.includes('<style>bad'));
+  assert.ok(mail.html.includes('A &amp; B<br>&lt;a href=&quot;'));
+  assert.ok(mail.html.includes('href="mailto:person%3Fbcc%3Dother@example.invalid?subject='));
+  assert.ok(!mail.html.includes('href="tel:'));
+  assert.ok(!mail.html.includes('href="javascript:'));
+});
+
+test('minimal requests omit empty sections and share only the time and design with the receipt', async () => {
+  let desk, receipt;
+  const body = { Name:lead.Name, Email:lead.Email, Business:lead.Business, 'Requested time':lead['Requested time'] };
+  const handler = harness(async m => { desk = m; return ok; }, async m => {
+    receipt = m;
+    return {accepted:[m.to.address]};
+  });
+  assert.equal((await run(handler, {body})).code, 200);
+  assert.doesNotMatch(desk.html, /Business details|Applicant notes|tel:|undefined|Request a different time/);
+  assert.doesNotMatch(receipt.html, /Email applicant|Internal booking|Sample Person|Example &amp; Co/);
+  assert.deepEqual(desk.attachments[0].content, receipt.attachments[0].content);
+  const raw = await nodemailer.createTransport({ streamTransport:true, buffer:true })
+    .sendMail({ ...desk, from:'sender@example.invalid', bcc:'sender@example.invalid' });
+  assert.deepEqual(raw.envelope.to.map(v => v.toLowerCase()).sort(), [to.toLowerCase(), 'sender@example.invalid']);
+  const mime = raw.message.toString();
+  for (const type of ['text/plain', 'text/html', 'image/png', 'multipart/related']) {
+    assert.ok(mime.includes('Content-Type: ' + type));
+  }
+  assert.ok(mime.includes('Reply-To: ' + lead.Email));
 });

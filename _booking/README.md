@@ -10,7 +10,10 @@ in Vercel. The sender must be the primary Workspace mailbox that owns the
 `Fund@getcredify.io` alias. The website sends the full request to the alias
 and blind copies that same primary mailbox to ensure Inbox visibility.
 If the alias moves, update the sender and password together before redeploying.
-The applicant is the reply address on this internal message.
+The applicant is the reply address on this internal message. The funding
+desk receives the full details in HTML and plain text. The two emails share
+the layout and clock in `lib/email-layout.js`. Only `lib/funding-request.js`
+renders private fields. Escape user text and encode link destinations there.
 
 Once Google accepts the desk email, the handler uses Vercel's `waitUntil` to
 send a separate HTML and plain-text receipt to the applicant. Its reply

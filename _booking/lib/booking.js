@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
+import { makeRequest } from './funding-request.js';
 import { makeConfirmation, resolveSlot } from './confirmation.js';
 
 const recipient = 'Fund@getcredify.io';
@@ -26,20 +27,6 @@ export function validate(body, now = Date.now()) {
   if (local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return null;
   const slot = resolveSlot(lead['Requested time'] || '', now);
   return slot ? { lead, slot } : null;
-}
-
-// Internal lead details go only to the funding desk. Client mail is built
-// separately from the validated address and the resolved time slot.
-export function makeMessage(lead) {
-  return {
-    to: recipient,
-    replyTo: { address: lead.Email },
-    subject: 'Credify strategy call request — ' + lead.Business,
-    text: ['New request from the Credify website', '', ...Object.entries(lead).map(
-      ([k, v]) => k === 'Situation' ? '\nSituation\n' + v : k + ': ' + v
-    ), '', 'Requested time is Eastern. Reply to the applicant to confirm.'].join('\n'),
-    disableFileAccess: true, disableUrlAccess: true,
-  };
 }
 
 // Keep only short-lived digests. This is a per-instance guard against duplicate
@@ -113,7 +100,7 @@ export function createHandler({ sendRequest, sendReceipt, waitUntil, clock = Dat
     const request = requests(digest(JSON.stringify(lead)), now, 300_000);
     // Collapse overlapping requests, only remembering confirmed successes.
     if (!request.pending) {
-      request.pending = Promise.resolve().then(() => sendRequest(makeMessage(lead)))
+      request.pending = makeRequest(lead, slot, recipient).then(sendRequest)
         .then(info => acceptedBy(info, recipient)).catch(() => false);
     }
     const accepted = await request.pending;
