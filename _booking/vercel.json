@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "buildCommand": "node check-rebooking.js",
   "outputDirectory": "public",
   "functions": {
     "api/booking.js": {

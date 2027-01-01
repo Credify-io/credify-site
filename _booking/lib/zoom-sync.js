@@ -48,7 +48,7 @@ export function zoomSync({connect,owner,notify,notifyChange,request=fetch,clock=
       notifyChange?.({event:saved,from,to,email:live.guest.email,test:live.test});
       let emailSent=false;
       try {
-        emailSent=await notify({email:live.guest.email,start:to/1000,test:live.test},
+        emailSent=await notify({previousStart:from,email:live.guest.email,start:to/1000,test:live.test},
           {method:'zoom',url:remote.url},saved)===true;
       } catch { /* Both schedules are already updated. */ }
       if(!emailSent) console.error('Zoom change saved but client email unverified');

@@ -59,7 +59,7 @@ async function confirm(sendReceipt, address, slot) {
   console.error('Client receipt delivery failed after the funding request was accepted');
 }
 
-export function createHandler({ sendRequest, sendReceipt, waitUntil, approval, clock = Date.now }) {
+export function createHandler({ sendRequest, sendReceipt, waitUntil, approval, onRequest, clock = Date.now }) {
   const attempts = cache(), requests = cache(), receipts = cache(), recipients = cache();
   return async (req, res) => {
     const result = (code) => res.status(code).json({ success: code === 200 });
@@ -103,6 +103,8 @@ export function createHandler({ sendRequest, sendReceipt, waitUntil, approval, c
       request.pending = null;
       return result(502);
     }
+
+    onRequest?.(lead.Email);
 
     // A customer changing their notes must not trigger repeated receipts.
     // Limit requests targeting the same mailbox even across source IPs.

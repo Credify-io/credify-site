@@ -52,19 +52,26 @@ export async function confirmedCall(booking, call, event, replyTo, reminderMinut
     ? (reminderMinutes / 60) + (reminderMinutes === 60 ? ' hour' : ' hours')
     : reminderMinutes + ' minutes';
   const duration = Math.round(end.diff(start,'minutes').minutes);
+  const previous = !reminderMinutes && booking.previousStart
+    ? DateTime.fromMillis(booking.previousStart,{zone,locale:'en-US'}) : null;
+  const oldDate = previous?.toFormat('cccc, LLLL d, yyyy');
+  const oldTime = previous && previous.toFormat('h:mm a')+' – '+previous.plus({minutes:duration}).toFormat('h:mm a')+' Eastern Time';
   const subject = (booking.test ? '[TEST ONLY] ' : '') + (reminderMinutes
     ? 'Your Credify call starts in ' + countdown + ' · ' + start.toFormat('LLL d, h:mm a') + ' ET'
-    : 'Your Credify call is confirmed for ' + start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET');
+    : (previous ? 'Your Credify call is rescheduled for ' : 'Your Credify call is confirmed for ') + start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET');
   const key = process.env.BOOKING_APPROVAL_KEY;
   const signer = tokens || (key && approvalTokens(key));
   const links = signer && await clientLinks(signer,event);
   const help = links ? 'These links are private. Please don’t forward this email.' : 'Need to reschedule? Reply to this email.';
   const design = await renderEmail({
     slot, subject, preview:`${title} · ${date} · ${time} Eastern Time`,
-    headline:reminderMinutes ? ['Call','reminder.'] : ['You’re','booked.'],
-    timeLabel:reminderMinutes ? 'Starting in ' + countdown : 'Confirmed time',
+    headline:reminderMinutes ? ['Call','reminder.'] : previous ? ['New','time.'] : ['You’re','booked.'],
+    timeLabel:reminderMinutes ? 'Starting in ' + countdown : previous ? 'New confirmed time' : 'Confirmed time',
     duration,
-    content:`<h2 style="margin:0 0 8px;font-size:19px;line-height:24px;font-weight:600">${title}</h2>
+    content:`${previous ? `<p class="muted" style="margin:0 0 4px;font-size:14px;font-weight:600;color:#6e6e73">Previous appointment</p>
+      <p style="margin:0 0 20px">${oldDate}<br>${oldTime}</p>
+      <p style="margin:0 0 24px">You’re all set. We’ve updated your invitation and reminders for the new time.</p>` : ''}
+      <h2 style="margin:0 0 8px;font-size:19px;line-height:24px;font-weight:600">${title}</h2>
       <p style="margin:0 0 24px">${escapeHTML(copy)}</p>
       ${button(href,label)}
       ${links ? manageButtons(links) : ''}
@@ -73,7 +80,8 @@ export async function confirmedCall(booking, call, event, replyTo, reminderMinut
   });
   return {
     to:{address:booking.email}, replyTo, subject, ...design,
-    text:[reminderMinutes ? 'Your Credify strategy call starts in ' + countdown + '.' : 'Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
+    text:[reminderMinutes ? 'Your Credify strategy call starts in ' + countdown + '.' : previous ? 'Your Credify call has been rescheduled. New confirmed time' : 'Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
+      ...(previous ? ['Previous appointment\n'+oldDate+'\n'+oldTime] : []),
       title + '\n' + copy, call.method === 'phone' ? 'Reply to update your phone number.' : href,
       ...(links ? ['Reschedule\n' + links.reschedule,'Cancel\n' + links.cancel] : []),help].join('\n\n'),
     headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},

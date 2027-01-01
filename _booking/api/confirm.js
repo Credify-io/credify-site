@@ -1,3 +1,4 @@
+import { trackChange } from '../lib/campaign-runtime.js';
 import { approvalTokens } from '../lib/approval.js';
 import { calendarService } from '../lib/calendar.js';
 import { confirmationHandler } from '../lib/confirmation-handler.js';
@@ -13,7 +14,10 @@ export default confirmationHandler({
   tokens,
   autoZoom: Boolean(zoom),
   schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom,
-    async (booking,call,event) => deliverClientEmail(send, await confirmedCall(booking,call,event,desk)), tokens),
+    async (booking,call,event) => {
+      trackChange({email:booking.email,test:booking.test});
+      return deliverClientEmail(send, await confirmedCall(booking,call,event,desk));
+    }, tokens),
 
   async sendCode(pin) {
     const info = await send({

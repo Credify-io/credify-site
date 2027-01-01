@@ -111,6 +111,8 @@ test('move once, invalidate prior emails, follow new reminder time, cancel exact
   const results=await Promise.all([1,2].map(()=>f.run(links.reschedule,'reschedule',target)));
   assert.equal(results.filter(x=>x.status==='rescheduled').length,1);
   assert.equal(f.mail.length,1);
+  assert.match(f.mail[0].subject,/rescheduled/);
+  assert.match(f.mail[0].text,/9:00 AM – 9:20 AM/);
   assert.equal(f.mail[0].to.address,booking.email);
   assert.ok(f.mail[0].text.includes('10:30 AM – 10:50 AM'));
   assert.ok(f.mail[0].text.includes(f.event.hangoutLink));

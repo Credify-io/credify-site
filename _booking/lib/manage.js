@@ -117,7 +117,7 @@ export function manageHandler({tokens,oauth,owner,notify,notifyChange,sync,reque
       const saved=await response.json();
       if(saved.id!==grant.id || saved.status!=='confirmed' || Date.parse(saved.start.dateTime)!==start) throw Error('Calendar edit unverified');
       notifyChange?.({event:saved,from:active.start,to:start,email:active.guest.email,test:active.test});
-      const booking={start:start/1000,email:active.guest.email,test:active.test};
+      const booking={previousStart:active.start,start:start/1000,email:active.guest.email,test:active.test};
       let emailSent=false;
       try {emailSent=await notify(booking,call,saved)===true;} catch { /* Keep the saved appointment. */ }
       if(!emailSent) console.error('Updated appointment email unverified');

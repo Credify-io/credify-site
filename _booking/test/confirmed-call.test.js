@@ -17,6 +17,15 @@ for (const [call,detail,button] of [
   [{method:'zoom',url:zoom},zoom,'Join Zoom meeting'],
   [phone,'+1 (212) 555-0190','Update my number'],
 ]) {
+  test('rescheduled '+call.method+' shows both slots and current call details',async()=>{
+    const result=await confirmedCall({...booking,previousStart:Date.UTC(2027,0,6,15,30)},call,saved(call),desk);
+    assert.match(result.subject,/rescheduled for Jul 6 at 12:00 PM ET/);
+    for(const body of [result.html,result.text]) {
+      for(const piece of ['January 6, 2027','10:30 AM – 10:50 AM','July 6, 2027','12:00 PM – 12:20 PM',detail])
+        assert.ok(body.replaceAll('&amp;','&').includes(piece),piece);
+    }
+    assert.ok(result.html.includes(button));
+  });
   test('confirmed ' + call.method + ' client copy has final time and only the correct instructions',async()=>{
     const message = await confirmedCall(booking,call,saved(call),desk);
     assert.equal(message.replyTo,desk);

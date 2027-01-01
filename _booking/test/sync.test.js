@@ -136,6 +136,7 @@ test('pending moves pause reminders and recover after a transient outage or a lo
     assert.equal((await sync.retry({})).completed,1);
     assert.equal(Date.parse(state.meeting.start_time),to);
     assert.equal(state.notices.length,1);
+    assert.equal(state.notices[0].b.previousStart,from);
     assert.equal((await sync.retry({})).completed,0);
     assert.equal(state.notices.length,1);
     assert.deepEqual(state.desk.map(c=>[c.from,c.to,c.email]),[[from,to,email]]);

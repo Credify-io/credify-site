@@ -168,3 +168,33 @@ After a client cancellation, the same completion handler independently
 sends a receipt to the verified guest. It links to the public booking form
 and contains no previous meeting or management links. Check logs for
 "Client cancellation receipt failed" if the client reports a missing email.
+
+## Client rescheduling and rebooking
+
+A successful move sends one updated confirmation with the previous and new
+Eastern time ranges, current phone or joining details and fresh controls.
+The normal reminders follow the new time.
+
+Rebooking emails are disabled by default. Activation requires a dedicated
+private Blob store linked through BLOB_READ_WRITE_TOKEN, a verified business
+mailing address in REBOOKING_ADDRESS and REBOOKING_ENABLED=yes. Keep the
+storage connection and approval key stable for unsubscribe requests even
+when sending is paused. The ledger stores encrypted addresses while active
+and keyed digests for permanent opt-outs. Preserve these on key rotations.
+The schedule checks every 15 minutes between 10 am and 5 pm Eastern.
+Days 1, 3, 6, 10, 15, 22 and 30 follow a new client cancellation. No backfill
+for old cancellations, skipped steps or test bookings. A new accepted form
+request, confirmation or move with the same email ends the sequence.
+Only changes through Credify trigger these actions. For manual bookings
+and opt-out replies, stop the campaign for that address separately.
+Concurrent sends use a conditional claim before SMTP. An ambiguous failure
+can skip an email. Check logs for rebooking delivery and list update errors.
+
+For a missed call, within seven days after the appointment ends, create a
+separate event named "Credify no-show" on the organizer’s primary calendar.
+Use the original start date and time, no guests, no recurrence and private
+visibility. Leave the original Credify event in place. The marker is checked
+against a single verified booking. Removing it stops subsequent follow-ups.
+No-shows receive a different opening and closing. A later booking suppresses
+the earlier series. The build checks private storage and read access to
+the calendar when production sends are enabled.

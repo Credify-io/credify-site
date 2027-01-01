@@ -1,3 +1,4 @@
+import { trackChange } from '../lib/campaign-runtime.js';
 import { waitUntil } from '@vercel/functions';
 import { changeNotifier } from './funding-change.js';
 import { approvalTokens } from './approval.js';
@@ -13,7 +14,11 @@ export async function notify(booking,call,event) {
 }
 
 const tokens=approvalTokens(process.env.BOOKING_APPROVAL_KEY);
-export const notifyChange=changeNotifier({tokens,owner:process.env.BOOKING_SENDER,send,waitUntil});
+const notifyParties=changeNotifier({tokens,owner:process.env.BOOKING_SENDER,send,waitUntil});
+export function notifyChange(change) {
+  notifyParties(change);
+  trackChange(change);
+}
 const config=process.env.BOOKING_ZOOM;
 export const sync=config ? zoomSync({
   connect:zoomManager(JSON.parse(config),tokens),

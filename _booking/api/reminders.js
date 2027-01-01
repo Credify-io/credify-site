@@ -1,3 +1,4 @@
+import { enabled, service } from '../lib/campaign-runtime.js';
 import { reminderHandler, runReminders } from '../lib/reminders.js';
 import { send } from '../lib/mail.js';
 import { sync } from '../lib/zoom-runtime.js';
@@ -13,6 +14,11 @@ export default reminderHandler(process.env.CRON_SECRET, async () => {
       console.error('Pending Zoom changes',result.failed);
       counts.failed+=result.failed;
     }
+  }
+  if(enabled && new Date().getUTCMinutes()%15===0) {
+    const result=await service.run();
+    counts.failed+=result.failed;
+    if(result.sent || result.failed) console.log('Rebooking emails',result);
   }
   return counts;
 });
