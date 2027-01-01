@@ -1,0 +1,11784 @@
+[
+ {
+  "id": "b1-pin-000",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -32.895,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -32.895,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   168
+  ],
+  "reassembly": [
+   266,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-001",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -32.895,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -32.895,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   165
+  ],
+  "reassembly": [
+   266,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-002",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -31.445,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -31.445,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   164
+  ],
+  "reassembly": [
+   264,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-003",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -31.445,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -31.445,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   266,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-004",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -29.995,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -29.995,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   168
+  ],
+  "reassembly": [
+   263,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-005",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -29.995,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -29.995,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   263,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-006",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -28.545,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -28.545,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   137,
+   167
+  ],
+  "reassembly": [
+   264,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-007",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -28.545,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -28.545,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   162
+  ],
+  "reassembly": [
+   267,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-008",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -27.095,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -27.095,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   136,
+   161
+  ],
+  "reassembly": [
+   265,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-009",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -27.095,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -27.095,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   137,
+   161
+  ],
+  "reassembly": [
+   265,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-010",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -25.645,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -25.645,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   137,
+   161
+  ],
+  "reassembly": [
+   268,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-011",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -25.645,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -25.645,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   137,
+   161
+  ],
+  "reassembly": [
+   268,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-012",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -24.195,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -24.195,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   137,
+   166
+  ],
+  "reassembly": [
+   266,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-013",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -24.195,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -24.195,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   265,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-014",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -22.745,
+  "y": -0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -22.745,
+   -0.5,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   136,
+   161
+  ],
+  "reassembly": [
+   263,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-pin-015",
+  "category": "contact_pin",
+  "parent": "b1",
+  "mesh": "pin",
+  "x": -22.745,
+  "y": 8.7,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -22.745,
+   8.7,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   136,
+   166
+  ],
+  "reassembly": [
+   266,
+   282
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 282
+ },
+ {
+  "id": "b1-soic8-016",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "soic8",
+  "x": -10,
+  "y": 15.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -10.3,
+   15.965,
+   3.107
+  ],
+  "exploded_rot": [
+   -0.78,
+   -1.17,
+   -0.38
+  ],
+  "disassembly": [
+   151,
+   181
+  ],
+  "reassembly": [
+   252,
+   267
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 267
+ },
+ {
+  "id": "b1-soic14-017",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "soic14",
+  "x": 4,
+  "y": 16,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   8.4,
+   6.0,
+   1.25
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   4.12,
+   16.48,
+   3.416
+  ],
+  "exploded_rot": [
+   1.67,
+   1.96,
+   -1.62
+  ],
+  "disassembly": [
+   163,
+   187
+  ],
+  "reassembly": [
+   260,
+   277
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 277
+ },
+ {
+  "id": "b1-qfn-018",
+  "category": "semiconductor_package",
+  "parent": "b1",
+  "mesh": "qfn",
+  "x": 16,
+  "y": 15.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.6,
+   4.6,
+   0.75
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   16.48,
+   15.965,
+   5.958
+  ],
+  "exploded_rot": [
+   -1.67,
+   0.82,
+   2.37
+  ],
+  "disassembly": [
+   151,
+   175
+  ],
+  "reassembly": [
+   252,
+   267
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 267
+ },
+ {
+  "id": "b1-soic14-019",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "soic14",
+  "x": 27,
+  "y": 15.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   8.4,
+   6.0,
+   1.25
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   48.014,
+   17.36,
+   9.119
+  ],
+  "exploded_rot": [
+   -3.6,
+   -8.76,
+   4.76
+  ],
+  "disassembly": [
+   165,
+   189
+  ],
+  "reassembly": [
+   261,
+   276
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 276
+ },
+ {
+  "id": "b1-soic8-020",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "soic8",
+  "x": 28,
+  "y": -12,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   49.064,
+   -13.44,
+   2.559
+  ],
+  "exploded_rot": [
+   -1.16,
+   -4.83,
+   -1.62
+  ],
+  "disassembly": [
+   152,
+   182
+  ],
+  "reassembly": [
+   249,
+   267
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 267
+ },
+ {
+  "id": "b1-qfp-021",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "qfp",
+  "x": -26,
+  "y": -13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.4,
+   6.4,
+   1.05
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   -49.845,
+   -15.12,
+   5.362
+  ],
+  "exploded_rot": [
+   1.59,
+   -3.8,
+   -7.29
+  ],
+  "disassembly": [
+   164,
+   187
+  ],
+  "reassembly": [
+   260,
+   278
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 278
+ },
+ {
+  "id": "b1-soic8-022",
+  "category": "integrated_circuit",
+  "parent": "b1",
+  "mesh": "soic8",
+  "x": -12,
+  "y": -14.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -12.36,
+   -14.935,
+   3.611
+  ],
+  "exploded_rot": [
+   -1.97,
+   0.1,
+   -0.7
+  ],
+  "disassembly": [
+   150,
+   178
+  ],
+  "reassembly": [
+   250,
+   268
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 268
+ },
+ {
+  "id": "b1-can-023",
+  "category": "sensor_module",
+  "parent": "b1",
+  "mesh": "can",
+  "x": 31,
+  "y": 2,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.6,
+   2.5,
+   0.85
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   52.558,
+   2.24,
+   6.423
+  ],
+  "exploded_rot": [
+   3.75,
+   8.64,
+   82.13
+  ],
+  "disassembly": [
+   152,
+   181
+  ],
+  "reassembly": [
+   250,
+   269
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 269
+ },
+ {
+  "id": "b1-qfn-024",
+  "category": "semiconductor_package",
+  "parent": "b1",
+  "mesh": "qfn",
+  "x": 20,
+  "y": -14,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.6,
+   4.6,
+   0.75
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   20.6,
+   -14.42,
+   3.256
+  ],
+  "exploded_rot": [
+   -1.8,
+   -0.57,
+   0.37
+  ],
+  "disassembly": [
+   152,
+   179
+  ],
+  "reassembly": [
+   253,
+   269
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 269
+ },
+ {
+  "id": "b1-pad-025",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": -6.2,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -6.386,
+   -11.33,
+   11.704
+  ],
+  "exploded_rot": [
+   -0.74,
+   2.32,
+   -2.49
+  ],
+  "disassembly": [
+   136,
+   160
+  ],
+  "reassembly": [
+   253,
+   267
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 267
+ },
+ {
+  "id": "b1-pad-026",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": -4.0,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -4.12,
+   -11.33,
+   12.383
+  ],
+  "exploded_rot": [
+   -1.45,
+   1.88,
+   -2.33
+  ],
+  "disassembly": [
+   136,
+   165
+  ],
+  "reassembly": [
+   245,
+   260
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 260
+ },
+ {
+  "id": "b1-pad-027",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": -1.8,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -1.854,
+   -11.33,
+   13.34
+  ],
+  "exploded_rot": [
+   1.3,
+   2.45,
+   0.4
+  ],
+  "disassembly": [
+   134,
+   162
+  ],
+  "reassembly": [
+   245,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-pad-028",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 0.4,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   0.412,
+   -11.33,
+   7.522
+  ],
+  "exploded_rot": [
+   2.35,
+   -0.29,
+   -2.08
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   251,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-pad-029",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 2.6,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   2.678,
+   -11.33,
+   10.682
+  ],
+  "exploded_rot": [
+   -0.01,
+   -0.13,
+   -1.73
+  ],
+  "disassembly": [
+   134,
+   161
+  ],
+  "reassembly": [
+   245,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-pad-030",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 8.6,
+  "y": -9.2,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   8.858,
+   -9.476,
+   7.109
+  ],
+  "exploded_rot": [
+   0.4,
+   -0.24,
+   -1.87
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   250,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-pad-031",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 10.8,
+  "y": -9.2,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   11.124,
+   -9.476,
+   9.455
+  ],
+  "exploded_rot": [
+   1.13,
+   1.08,
+   -0.14
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   247,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-pad-032",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 13.0,
+  "y": -9.2,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   13.39,
+   -9.476,
+   9.117
+  ],
+  "exploded_rot": [
+   -0.7,
+   -1.37,
+   -1.51
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   247,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-pad-033",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 15.2,
+  "y": -9.2,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   15.656,
+   -9.476,
+   9.505
+  ],
+  "exploded_rot": [
+   -1.96,
+   1.13,
+   1.04
+  ],
+  "disassembly": [
+   135,
+   162
+  ],
+  "reassembly": [
+   248,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-pad-034",
+  "category": "connection_pad",
+  "parent": "b1",
+  "mesh": "pad",
+  "x": 17.4,
+  "y": -9.2,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   17.922,
+   -9.476,
+   10.727
+  ],
+  "exploded_rot": [
+   -2.39,
+   -0.68,
+   -0.34
+  ],
+  "disassembly": [
+   136,
+   162
+  ],
+  "reassembly": [
+   248,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-strip-035",
+  "category": "connector_strip",
+  "parent": "b1",
+  "mesh": "strip",
+  "x": 32.5,
+  "y": 9.4,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.2,
+   10.528,
+   12.133
+  ],
+  "exploded_rot": [
+   4.6,
+   0.05,
+   3.69
+  ],
+  "disassembly": [
+   138,
+   168
+  ],
+  "reassembly": [
+   213,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b1-capM-036",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 10.45,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   10.763,
+   7.21,
+   7.259
+  ],
+  "exploded_rot": [
+   -1.35,
+   0.13,
+   91.22
+  ],
+  "disassembly": [
+   135,
+   163
+  ],
+  "reassembly": [
+   246,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-capM-037",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 13.15,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   13.545,
+   7.21,
+   10.374
+  ],
+  "exploded_rot": [
+   -2.47,
+   0.57,
+   92.04
+  ],
+  "disassembly": [
+   136,
+   160
+  ],
+  "reassembly": [
+   248,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capM-038",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 15.85,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   16.326,
+   7.21,
+   11.043
+  ],
+  "exploded_rot": [
+   2.14,
+   2.41,
+   88.62
+  ],
+  "disassembly": [
+   134,
+   164
+  ],
+  "reassembly": [
+   244,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-capM-039",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 18.55,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   19.107,
+   7.21,
+   7.927
+  ],
+  "exploded_rot": [
+   0.24,
+   2.38,
+   89.35
+  ],
+  "disassembly": [
+   136,
+   166
+  ],
+  "reassembly": [
+   249,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-resM-040",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resM",
+  "x": -17.1,
+  "y": 7.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -17.613,
+   7.725,
+   12.915
+  ],
+  "exploded_rot": [
+   1.75,
+   0.08,
+   90.63
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   246,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-resM-041",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resM",
+  "x": -14.5,
+  "y": 7.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -14.935,
+   7.725,
+   13.029
+  ],
+  "exploded_rot": [
+   1.42,
+   -1.02,
+   91.73
+  ],
+  "disassembly": [
+   136,
+   166
+  ],
+  "reassembly": [
+   245,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-resM-042",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resM",
+  "x": -11.9,
+  "y": 7.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -12.257,
+   7.725,
+   7.509
+  ],
+  "exploded_rot": [
+   -0.65,
+   2.29,
+   91.74
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   242,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-capL-043",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capL",
+  "x": 22.7,
+  "y": 5.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   23.381,
+   5.665,
+   5.076
+  ],
+  "exploded_rot": [
+   -1.05,
+   0.57,
+   91.71
+  ],
+  "disassembly": [
+   151,
+   177
+  ],
+  "reassembly": [
+   257,
+   272
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 272
+ },
+ {
+  "id": "b1-capL-044",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capL",
+  "x": 26.3,
+  "y": 5.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   51.633,
+   6.16,
+   10.784
+  ],
+  "exploded_rot": [
+   4.1,
+   5.78,
+   91.89
+  ],
+  "disassembly": [
+   151,
+   179
+  ],
+  "reassembly": [
+   259,
+   273
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 273
+ },
+ {
+  "id": "b1-strip-045",
+  "category": "connector_strip",
+  "parent": "b1",
+  "mesh": "strip",
+  "x": -19.2,
+  "y": -8,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -19.776,
+   -8.24,
+   8.848
+  ],
+  "exploded_rot": [
+   -0.36,
+   -0.05,
+   0.14
+  ],
+  "disassembly": [
+   136,
+   162
+  ],
+  "reassembly": [
+   247,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-strip-046",
+  "category": "connector_strip",
+  "parent": "b1",
+  "mesh": "strip",
+  "x": -16.0,
+  "y": -8,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -16.48,
+   -8.24,
+   12.351
+  ],
+  "exploded_rot": [
+   -1.16,
+   -2.16,
+   1.17
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   247,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-strip-047",
+  "category": "connector_strip",
+  "parent": "b1",
+  "mesh": "strip",
+  "x": -12.8,
+  "y": -8,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -13.184,
+   -8.24,
+   8.176
+  ],
+  "exploded_rot": [
+   -0.4,
+   -1.91,
+   1.65
+  ],
+  "disassembly": [
+   134,
+   162
+  ],
+  "reassembly": [
+   247,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-insul-048",
+  "category": "insulator",
+  "parent": "b1",
+  "mesh": "insul",
+  "x": 1.3,
+  "y": -16.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.2,
+   1.5,
+   0.35
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   1.339,
+   -16.995,
+   5.23
+  ],
+  "exploded_rot": [
+   -1.04,
+   1.52,
+   0.02
+  ],
+  "disassembly": [
+   151,
+   179
+  ],
+  "reassembly": [
+   257,
+   271
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 271
+ },
+ {
+  "id": "b1-insul-049",
+  "category": "insulator",
+  "parent": "b1",
+  "mesh": "insul",
+  "x": 6.7,
+  "y": -16.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.2,
+   1.5,
+   0.35
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   6.901,
+   -16.995,
+   5.254
+  ],
+  "exploded_rot": [
+   1.94,
+   -0.44,
+   -0.69
+  ],
+  "disassembly": [
+   152,
+   179
+  ],
+  "reassembly": [
+   253,
+   268
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 268
+ },
+ {
+  "id": "b1-capM-050",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 0.5,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   0.515,
+   7.21,
+   12.593
+  ],
+  "exploded_rot": [
+   1.45,
+   1.24,
+   88.75
+  ],
+  "disassembly": [
+   134,
+   159
+  ],
+  "reassembly": [
+   244,
+   260
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 260
+ },
+ {
+  "id": "b1-capM-051",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 8.0,
+  "y": 3.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   8.24,
+   3.09,
+   11.532
+  ],
+  "exploded_rot": [
+   0.48,
+   1.65,
+   89.34
+  ],
+  "disassembly": [
+   133,
+   160
+  ],
+  "reassembly": [
+   248,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-capM-052",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 27.5,
+  "y": -3.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   52.356,
+   -3.92,
+   9.552
+  ],
+  "exploded_rot": [
+   -2.02,
+   2.78,
+   5.04
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   215,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b1-capM-053",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": 34.5,
+  "y": -5.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   53.948,
+   -6.16,
+   10.97
+  ],
+  "exploded_rot": [
+   5.15,
+   -6.54,
+   91.99
+  ],
+  "disassembly": [
+   139,
+   163
+  ],
+  "reassembly": [
+   211,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b1-capM-054",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": -12.0,
+  "y": -1.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -12.36,
+   -1.545,
+   10.637
+  ],
+  "exploded_rot": [
+   -2.06,
+   -0.19,
+   91.84
+  ],
+  "disassembly": [
+   133,
+   162
+  ],
+  "reassembly": [
+   247,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-capM-055",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": -16.5,
+  "y": -3.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -16.995,
+   -3.605,
+   12.174
+  ],
+  "exploded_rot": [
+   2.13,
+   -2.04,
+   0.54
+  ],
+  "disassembly": [
+   135,
+   162
+  ],
+  "reassembly": [
+   252,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-capM-056",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capM",
+  "x": -16.5,
+  "y": 18.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -16.995,
+   19.055,
+   11.892
+  ],
+  "exploded_rot": [
+   0.76,
+   -0.9,
+   -2.31
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   250,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capS-057",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 27.0,
+  "y": 19.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   28.62,
+   37.398,
+   10.064
+  ],
+  "exploded_rot": [
+   2.77,
+   -2.41,
+   5.91
+  ],
+  "disassembly": [
+   141,
+   166
+  ],
+  "reassembly": [
+   216,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b1-capS-058",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 24.0,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   24.72,
+   -10.815,
+   11.873
+  ],
+  "exploded_rot": [
+   1.12,
+   0.5,
+   89.1
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   249,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capS-059",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 11.5,
+  "y": 2.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   11.845,
+   2.06,
+   8.155
+  ],
+  "exploded_rot": [
+   -0.71,
+   -0.87,
+   90.1
+  ],
+  "disassembly": [
+   133,
+   158
+  ],
+  "reassembly": [
+   250,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-capS-060",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": -4.5,
+  "y": -9.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -4.635,
+   -9.27,
+   6.845
+  ],
+  "exploded_rot": [
+   1.11,
+   -0.76,
+   -1.7
+  ],
+  "disassembly": [
+   134,
+   160
+  ],
+  "reassembly": [
+   249,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capS-061",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 26.5,
+  "y": 0.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   48.412,
+   0.0,
+   5.187
+  ],
+  "exploded_rot": [
+   -1.24,
+   5.08,
+   82.8
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   211,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b1-capS-062",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": -8.0,
+  "y": -8.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -8.24,
+   -8.755,
+   7.624
+  ],
+  "exploded_rot": [
+   -1.03,
+   -1.62,
+   1.25
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   242,
+   260
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 260
+ },
+ {
+  "id": "b1-capS-063",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 12.5,
+  "y": -12.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   12.875,
+   -12.36,
+   6.809
+  ],
+  "exploded_rot": [
+   -2.25,
+   0.28,
+   1.18
+  ],
+  "disassembly": [
+   137,
+   163
+  ],
+  "reassembly": [
+   247,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b1-capS-064",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": -31.0,
+  "y": -13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -55.723,
+   -14.932,
+   7.14
+  ],
+  "exploded_rot": [
+   2.05,
+   -1.53,
+   7.86
+  ],
+  "disassembly": [
+   139,
+   164
+  ],
+  "reassembly": [
+   217,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b1-capS-065",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": -6.5,
+  "y": 11.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -6.695,
+   11.33,
+   10.177
+  ],
+  "exploded_rot": [
+   1.98,
+   2.11,
+   90.96
+  ],
+  "disassembly": [
+   135,
+   163
+  ],
+  "reassembly": [
+   244,
+   263
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 263
+ },
+ {
+  "id": "b1-capS-066",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 25.0,
+  "y": 10.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   25.75,
+   10.815,
+   13.083
+  ],
+  "exploded_rot": [
+   -0.05,
+   -0.67,
+   91.72
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   248,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b1-capS-067",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 31.5,
+  "y": -10.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   51.621,
+   -8.898,
+   4.263
+  ],
+  "exploded_rot": [
+   5.85,
+   2.65,
+   83.24
+  ],
+  "disassembly": [
+   139,
+   168
+  ],
+  "reassembly": [
+   216,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b1-capS-068",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 8.0,
+  "y": -12.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   8.24,
+   -12.875,
+   8.854
+  ],
+  "exploded_rot": [
+   -2.33,
+   -0.64,
+   2.22
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   246,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capS-069",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 20.5,
+  "y": -1.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   21.115,
+   -1.545,
+   8.517
+  ],
+  "exploded_rot": [
+   0.99,
+   0.61,
+   -1.78
+  ],
+  "disassembly": [
+   135,
+   165
+  ],
+  "reassembly": [
+   246,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-capS-070",
+  "category": "ceramic_capacitor",
+  "parent": "b1",
+  "mesh": "capS",
+  "x": 20.5,
+  "y": 9.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   21.115,
+   9.27,
+   10.966
+  ],
+  "exploded_rot": [
+   -2.1,
+   -1.58,
+   0.4
+  ],
+  "disassembly": [
+   137,
+   167
+  ],
+  "reassembly": [
+   248,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-resS-071",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 20.0,
+  "y": 6.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   21.415,
+   7.88,
+   7.062
+  ],
+  "exploded_rot": [
+   1.05,
+   1.95,
+   89.07
+  ],
+  "disassembly": [
+   136,
+   163
+  ],
+  "reassembly": [
+   243,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b1-resS-072",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 12.0,
+  "y": -6.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   12.36,
+   -6.18,
+   6.369
+  ],
+  "exploded_rot": [
+   -1.34,
+   -0.7,
+   89.33
+  ],
+  "disassembly": [
+   134,
+   159
+  ],
+  "reassembly": [
+   246,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-resS-073",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": -15.5,
+  "y": 2.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -15.965,
+   2.575,
+   10.231
+  ],
+  "exploded_rot": [
+   -0.99,
+   0.74,
+   91.43
+  ],
+  "disassembly": [
+   134,
+   164
+  ],
+  "reassembly": [
+   247,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b1-resS-074",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 7.0,
+  "y": 5.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   7.21,
+   5.665,
+   11.85
+  ],
+  "exploded_rot": [
+   1.21,
+   0.42,
+   -1.2
+  ],
+  "disassembly": [
+   133,
+   158
+  ],
+  "reassembly": [
+   249,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-resS-075",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": -33.0,
+  "y": -20.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -52.811,
+   -22.4,
+   4.112
+  ],
+  "exploded_rot": [
+   6.48,
+   -0.95,
+   2.33
+  ],
+  "disassembly": [
+   142,
+   167
+  ],
+  "reassembly": [
+   211,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b1-resS-076",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 21.5,
+  "y": -18.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   22.145,
+   -19.055,
+   9.776
+  ],
+  "exploded_rot": [
+   0.77,
+   -0.79,
+   0.39
+  ],
+  "disassembly": [
+   140,
+   170
+  ],
+  "reassembly": [
+   248,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-resS-077",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 30.5,
+  "y": -3.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   52.024,
+   -3.92,
+   4.951
+  ],
+  "exploded_rot": [
+   1.81,
+   -0.78,
+   -0.54
+  ],
+  "disassembly": [
+   138,
+   166
+  ],
+  "reassembly": [
+   215,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b1-resS-078",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 4.0,
+  "y": -9.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   4.12,
+   -9.785,
+   8.932
+  ],
+  "exploded_rot": [
+   0.23,
+   1.05,
+   -1.63
+  ],
+  "disassembly": [
+   134,
+   163
+  ],
+  "reassembly": [
+   248,
+   266
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 266
+ },
+ {
+  "id": "b1-resS-079",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 35.0,
+  "y": -16.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.596,
+   -18.48,
+   10.345
+  ],
+  "exploded_rot": [
+   -7.41,
+   5.28,
+   94.66
+  ],
+  "disassembly": [
+   141,
+   166
+  ],
+  "reassembly": [
+   212,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b1-resS-080",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 11.0,
+  "y": 0.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   11.33,
+   0.0,
+   7.721
+  ],
+  "exploded_rot": [
+   0.68,
+   -1.23,
+   91.91
+  ],
+  "disassembly": [
+   133,
+   162
+  ],
+  "reassembly": [
+   246,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b1-resS-081",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": 16.5,
+  "y": 11.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   16.995,
+   11.845,
+   7.572
+  ],
+  "exploded_rot": [
+   -1.92,
+   -2.32,
+   1.09
+  ],
+  "disassembly": [
+   136,
+   163
+  ],
+  "reassembly": [
+   246,
+   264
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 264
+ },
+ {
+  "id": "b1-resS-082",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": -11.0,
+  "y": 11.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -11.33,
+   11.33,
+   7.678
+  ],
+  "exploded_rot": [
+   -0.93,
+   2.38,
+   91.18
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   244,
+   260
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 260
+ },
+ {
+  "id": "b1-resS-083",
+  "category": "resistor",
+  "parent": "b1",
+  "mesh": "resS",
+  "x": -7.0,
+  "y": -20.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -7.42,
+   -36.032,
+   7.346
+  ],
+  "exploded_rot": [
+   2.53,
+   -8.8,
+   5.63
+  ],
+  "disassembly": [
+   138,
+   163
+  ],
+  "reassembly": [
+   211,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b1-sot-084",
+  "category": "semiconductor_package",
+  "parent": "b1",
+  "mesh": "sot",
+  "x": 22.5,
+  "y": -6.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   23.175,
+   -6.18,
+   5.403
+  ],
+  "exploded_rot": [
+   1.77,
+   -0.43,
+   2.06
+  ],
+  "disassembly": [
+   150,
+   175
+  ],
+  "reassembly": [
+   249,
+   268
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 268
+ },
+ {
+  "id": "b1-sot-085",
+  "category": "semiconductor_package",
+  "parent": "b1",
+  "mesh": "sot",
+  "x": -26.5,
+  "y": -7.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   -46.503,
+   -7.84,
+   11.722
+  ],
+  "exploded_rot": [
+   -7.27,
+   0.2,
+   89.67
+  ],
+  "disassembly": [
+   152,
+   182
+  ],
+  "reassembly": [
+   249,
+   267
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 267
+ },
+ {
+  "id": "b1-sot-086",
+  "category": "semiconductor_package",
+  "parent": "b1",
+  "mesh": "sot",
+  "x": -5.5,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -5.665,
+   -15.965,
+   10.02
+  ],
+  "exploded_rot": [
+   1.08,
+   2.41,
+   2.03
+  ],
+  "disassembly": [
+   150,
+   174
+  ],
+  "reassembly": [
+   255,
+   270
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 270
+ },
+ {
+  "id": "b2-soic14-087",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "soic14",
+  "x": -30,
+  "y": 13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   8.4,
+   6.0,
+   1.25
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   -49.688,
+   15.12,
+   3.07
+  ],
+  "exploded_rot": [
+   -6.37,
+   3.77,
+   8.12
+  ],
+  "disassembly": [
+   165,
+   189
+  ],
+  "reassembly": [
+   243,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b2-qfp-088",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "qfp",
+  "x": -19,
+  "y": 13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.4,
+   6.4,
+   1.05
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -19.57,
+   13.905,
+   7.242
+  ],
+  "exploded_rot": [
+   -0.77,
+   0.49,
+   0.78
+  ],
+  "disassembly": [
+   164,
+   187
+  ],
+  "reassembly": [
+   244,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b2-soic8-089",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "soic8",
+  "x": -31.5,
+  "y": -13,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   -48.398,
+   -14.56,
+   11.045
+  ],
+  "exploded_rot": [
+   -5.42,
+   -8.5,
+   -7.84
+  ],
+  "disassembly": [
+   152,
+   182
+  ],
+  "reassembly": [
+   238,
+   256
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 256
+ },
+ {
+  "id": "b2-qfp-090",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "qfp",
+  "x": -20.5,
+  "y": -14.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.4,
+   6.4,
+   1.05
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -21.115,
+   -14.935,
+   5.611
+  ],
+  "exploded_rot": [
+   0.98,
+   -1.37,
+   -0.52
+  ],
+  "disassembly": [
+   162,
+   186
+  ],
+  "reassembly": [
+   242,
+   261
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 261
+ },
+ {
+  "id": "b2-soic14-091",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "soic14",
+  "x": 24,
+  "y": 15,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   8.4,
+   6.0,
+   1.25
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   24.72,
+   15.45,
+   7.419
+  ],
+  "exploded_rot": [
+   -1.18,
+   0.11,
+   0.51
+  ],
+  "disassembly": [
+   164,
+   188
+  ],
+  "reassembly": [
+   244,
+   259
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 259
+ },
+ {
+  "id": "b2-qfp-092",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "qfp",
+  "x": 33,
+  "y": 5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.4,
+   6.4,
+   1.05
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   49.545,
+   5.6,
+   3.999
+  ],
+  "exploded_rot": [
+   3.47,
+   3.62,
+   -5.6
+  ],
+  "disassembly": [
+   164,
+   187
+  ],
+  "reassembly": [
+   243,
+   257
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 257
+ },
+ {
+  "id": "b2-soic14-093",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "soic14",
+  "x": 25,
+  "y": -13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   8.4,
+   6.0,
+   1.25
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   25.75,
+   -13.905,
+   8.462
+  ],
+  "exploded_rot": [
+   0.78,
+   1.83,
+   1.4
+  ],
+  "disassembly": [
+   164,
+   188
+  ],
+  "reassembly": [
+   245,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b2-soic8-094",
+  "category": "integrated_circuit",
+  "parent": "b2",
+  "mesh": "soic8",
+  "x": 34.5,
+  "y": -9,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   50.208,
+   -10.08,
+   11.362
+  ],
+  "exploded_rot": [
+   -3.34,
+   2.76,
+   -7.52
+  ],
+  "disassembly": [
+   152,
+   180
+  ],
+  "reassembly": [
+   232,
+   250
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 250
+ },
+ {
+  "id": "b2-bga_l-095",
+  "category": "semiconductor_housing",
+  "parent": "b2",
+  "mesh": "bga_l",
+  "x": -27,
+  "y": 1.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   11.5,
+   7.2,
+   1.0
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -27.81,
+   1.545,
+   4.31
+  ],
+  "exploded_rot": [
+   0.03,
+   1.93,
+   0.92
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   237,
+   256
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 256
+ },
+ {
+  "id": "b2-bga_l-096",
+  "category": "semiconductor_housing",
+  "parent": "b2",
+  "mesh": "bga_l",
+  "x": 21,
+  "y": 4.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   11.5,
+   7.2,
+   1.0
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   21.63,
+   4.635,
+   9.518
+  ],
+  "exploded_rot": [
+   1.85,
+   2.35,
+   90.59
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   244,
+   262
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 262
+ },
+ {
+  "id": "b2-qfn-097",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "qfn",
+  "x": -9.5,
+  "y": 18,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.6,
+   4.6,
+   0.75
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -9.785,
+   18.54,
+   9.907
+  ],
+  "exploded_rot": [
+   -0.16,
+   -1.39,
+   1.48
+  ],
+  "disassembly": [
+   151,
+   177
+  ],
+  "reassembly": [
+   237,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-qfn-098",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "qfn",
+  "x": 8,
+  "y": 18,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.6,
+   4.6,
+   0.75
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   8.24,
+   18.54,
+   9.847
+  ],
+  "exploded_rot": [
+   -1.69,
+   -1.3,
+   -1.4
+  ],
+  "disassembly": [
+   151,
+   175
+  ],
+  "reassembly": [
+   237,
+   251
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 251
+ },
+ {
+  "id": "b2-can-099",
+  "category": "sensor_module",
+  "parent": "b2",
+  "mesh": "can",
+  "x": -15,
+  "y": -19.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.6,
+   2.5,
+   0.85
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   -15.9,
+   -35.92,
+   9.664
+  ],
+  "exploded_rot": [
+   -5.38,
+   3.38,
+   1.14
+  ],
+  "disassembly": [
+   152,
+   178
+  ],
+  "reassembly": [
+   234,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-ind-100",
+  "category": "inductor",
+  "parent": "b2",
+  "mesh": "ind",
+  "x": 16.5,
+  "y": -8.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.2,
+   3.2,
+   1.4
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   16.995,
+   -8.755,
+   6.395
+  ],
+  "exploded_rot": [
+   -0.28,
+   2.46,
+   -1.8
+  ],
+  "disassembly": [
+   150,
+   179
+  ],
+  "reassembly": [
+   241,
+   255
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 255
+ },
+ {
+  "id": "b2-ind-101",
+  "category": "inductor",
+  "parent": "b2",
+  "mesh": "ind",
+  "x": 13.5,
+  "y": 17.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.2,
+   3.2,
+   1.4
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   13.905,
+   18.025,
+   6.123
+  ],
+  "exploded_rot": [
+   0.47,
+   1.7,
+   2.11
+  ],
+  "disassembly": [
+   151,
+   179
+  ],
+  "reassembly": [
+   240,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-pin-102",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": -1.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   -1.0,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   140,
+   165
+  ],
+  "reassembly": [
+   248,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-103",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 0.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   0.5,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   140,
+   169
+  ],
+  "reassembly": [
+   246,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-104",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 2.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   2.0,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   164
+  ],
+  "reassembly": [
+   246,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-105",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 3.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   3.5,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   167
+  ],
+  "reassembly": [
+   250,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-106",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 5.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   5.0,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   168
+  ],
+  "reassembly": [
+   248,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-107",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 6.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   6.5,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   139,
+   167
+  ],
+  "reassembly": [
+   247,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-108",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 8.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   8.0,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   140,
+   166
+  ],
+  "reassembly": [
+   246,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-109",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 9.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   9.5,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   140,
+   164
+  ],
+  "reassembly": [
+   250,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-pin-110",
+  "category": "contact_pin",
+  "parent": "b2",
+  "mesh": "pin",
+  "x": -37.6,
+  "y": 11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   0.55,
+   0.55,
+   2.3
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -37.6,
+   11.0,
+   5.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "disassembly": [
+   140,
+   169
+  ],
+  "reassembly": [
+   247,
+   265
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 265
+ },
+ {
+  "id": "b2-capL-111",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -10.7,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -11.021,
+   -15.965,
+   12.691
+  ],
+  "exploded_rot": [
+   2.25,
+   -0.11,
+   89.84
+  ],
+  "disassembly": [
+   152,
+   176
+  ],
+  "reassembly": [
+   239,
+   256
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 256
+ },
+ {
+  "id": "b2-capL-112",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -8.0,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -6.928,
+   -15.911,
+   10.822
+  ],
+  "exploded_rot": [
+   -0.49,
+   -0.26,
+   89.87
+  ],
+  "disassembly": [
+   151,
+   180
+  ],
+  "reassembly": [
+   234,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-capL-113",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -5.3,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -2.88,
+   -16.106,
+   11.185
+  ],
+  "exploded_rot": [
+   -1.7,
+   1.46,
+   91.98
+  ],
+  "disassembly": [
+   151,
+   175
+  ],
+  "reassembly": [
+   237,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-capL-114",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": 3.3,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   3.399,
+   -15.965,
+   7.173
+  ],
+  "exploded_rot": [
+   0.15,
+   0.89,
+   90.53
+  ],
+  "disassembly": [
+   151,
+   175
+  ],
+  "reassembly": [
+   234,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-capL-115",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": 6.0,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   7.493,
+   -15.87,
+   6.438
+  ],
+  "exploded_rot": [
+   -1.55,
+   0.24,
+   90.76
+  ],
+  "disassembly": [
+   150,
+   178
+  ],
+  "reassembly": [
+   234,
+   252
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 252
+ },
+ {
+  "id": "b2-capL-116",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": 8.7,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   8.961,
+   -15.965,
+   9.624
+  ],
+  "exploded_rot": [
+   -1.04,
+   -1.59,
+   88.01
+  ],
+  "disassembly": [
+   152,
+   180
+  ],
+  "reassembly": [
+   236,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-strip-117",
+  "category": "connector_strip",
+  "parent": "b2",
+  "mesh": "strip",
+  "x": 36.0,
+  "y": 17.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.428,
+   19.6,
+   3.794
+  ],
+  "exploded_rot": [
+   -0.26,
+   1.23,
+   3.71
+  ],
+  "disassembly": [
+   141,
+   171
+  ],
+  "reassembly": [
+   216,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b2-capM-118",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -12.8,
+  "y": 3.9,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -13.184,
+   4.017,
+   11.789
+  ],
+  "exploded_rot": [
+   1.34,
+   -2.35,
+   -0.76
+  ],
+  "disassembly": [
+   135,
+   162
+  ],
+  "reassembly": [
+   229,
+   244
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 244
+ },
+ {
+  "id": "b2-capM-119",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -12.8,
+  "y": 6.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -13.184,
+   6.18,
+   8.85
+  ],
+  "exploded_rot": [
+   0.08,
+   0.36,
+   0.42
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   229,
+   246
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 246
+ },
+ {
+  "id": "b2-capM-120",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -12.8,
+  "y": 8.1,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -13.184,
+   8.343,
+   11.841
+  ],
+  "exploded_rot": [
+   -0.66,
+   -0.86,
+   -1.97
+  ],
+  "disassembly": [
+   135,
+   159
+  ],
+  "reassembly": [
+   229,
+   243
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 243
+ },
+ {
+  "id": "b2-resM-121",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": 12.8,
+  "y": -4.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   13.184,
+   -4.12,
+   9.816
+  ],
+  "exploded_rot": [
+   -0.07,
+   0.34,
+   -2.0
+  ],
+  "disassembly": [
+   134,
+   159
+  ],
+  "reassembly": [
+   227,
+   245
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 245
+ },
+ {
+  "id": "b2-resM-122",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": 12.8,
+  "y": -2.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   13.184,
+   -2.06,
+   16.009
+  ],
+  "exploded_rot": [
+   -2.36,
+   -1.87,
+   -0.26
+  ],
+  "disassembly": [
+   133,
+   161
+  ],
+  "reassembly": [
+   231,
+   247
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 247
+ },
+ {
+  "id": "b2-resM-123",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": 12.8,
+  "y": 0.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   13.184,
+   0.0,
+   11.143
+  ],
+  "exploded_rot": [
+   0.1,
+   0.95,
+   0.47
+  ],
+  "disassembly": [
+   134,
+   163
+  ],
+  "reassembly": [
+   233,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-pad-124",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": -10.9,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -11.554,
+   -36.388,
+   8.273
+  ],
+  "exploded_rot": [
+   3.17,
+   -1.48,
+   -6.73
+  ],
+  "disassembly": [
+   139,
+   165
+  ],
+  "reassembly": [
+   213,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-pad-125",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": -8.7,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -9.222,
+   -31.057,
+   4.383
+  ],
+  "exploded_rot": [
+   -1.01,
+   -4.03,
+   1.09
+  ],
+  "disassembly": [
+   138,
+   162
+  ],
+  "reassembly": [
+   217,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b2-pad-126",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": -6.5,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -6.89,
+   -35.504,
+   14.334
+  ],
+  "exploded_rot": [
+   -6.31,
+   8.24,
+   -8.98
+  ],
+  "disassembly": [
+   140,
+   170
+  ],
+  "reassembly": [
+   216,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b2-pad-127",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": -4.3,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -4.558,
+   -37.17,
+   15.219
+  ],
+  "exploded_rot": [
+   -2.43,
+   5.37,
+   0.09
+  ],
+  "disassembly": [
+   138,
+   163
+  ],
+  "reassembly": [
+   215,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b2-pad-128",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": -2.1,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -2.226,
+   -34.715,
+   13.499
+  ],
+  "exploded_rot": [
+   7.95,
+   -3.6,
+   -5.05
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   211,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b2-pad-129",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": 0.1,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   0.106,
+   -37.372,
+   9.917
+  ],
+  "exploded_rot": [
+   7.23,
+   -5.02,
+   6.28
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   214,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-pad-130",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": 2.3,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   2.438,
+   -31.696,
+   3.908
+  ],
+  "exploded_rot": [
+   -3.81,
+   7.7,
+   -2.03
+  ],
+  "disassembly": [
+   139,
+   163
+  ],
+  "reassembly": [
+   211,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b2-pad-131",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": 4.5,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   4.77,
+   -33.802,
+   5.828
+  ],
+  "exploded_rot": [
+   -7.65,
+   -1.05,
+   -0.06
+  ],
+  "disassembly": [
+   138,
+   162
+  ],
+  "reassembly": [
+   214,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b2-pad-132",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": 6.7,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   7.102,
+   -33.01,
+   11.79
+  ],
+  "exploded_rot": [
+   -3.42,
+   8.63,
+   7.37
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   214,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b2-pad-133",
+  "category": "connection_pad",
+  "parent": "b2",
+  "mesh": "pad",
+  "x": 8.9,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   9.434,
+   -34.841,
+   3.299
+  ],
+  "exploded_rot": [
+   1.08,
+   2.18,
+   2.7
+  ],
+  "disassembly": [
+   139,
+   163
+  ],
+  "reassembly": [
+   211,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-capL-134",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -35.5,
+  "y": -19.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   -49.69,
+   -21.84,
+   11.34
+  ],
+  "exploded_rot": [
+   8.94,
+   3.64,
+   81.74
+  ],
+  "disassembly": [
+   154,
+   180
+  ],
+  "reassembly": [
+   237,
+   251
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 251
+ },
+ {
+  "id": "b2-capL-135",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -15.5,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -15.965,
+   -10.815,
+   9.613
+  ],
+  "exploded_rot": [
+   0.62,
+   0.23,
+   92.19
+  ],
+  "disassembly": [
+   150,
+   175
+  ],
+  "reassembly": [
+   239,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-capL-136",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": 34.0,
+  "y": 14.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   46.893,
+   15.68,
+   1.147
+  ],
+  "exploded_rot": [
+   4.0,
+   -7.19,
+   -6.53
+  ],
+  "disassembly": [
+   153,
+   177
+  ],
+  "reassembly": [
+   236,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-capL-137",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capL",
+  "x": -32.0,
+  "y": -21.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   -33.92,
+   -36.63,
+   6.356
+  ],
+  "exploded_rot": [
+   6.9,
+   5.42,
+   92.93
+  ],
+  "disassembly": [
+   154,
+   180
+  ],
+  "reassembly": [
+   235,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-capM-138",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -33.5,
+  "y": -4.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -49.191,
+   -5.04,
+   2.14
+  ],
+  "exploded_rot": [
+   8.57,
+   6.67,
+   7.51
+  ],
+  "disassembly": [
+   138,
+   166
+  ],
+  "reassembly": [
+   215,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-capM-139",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -37.5,
+  "y": -18.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -50.317,
+   -20.72,
+   5.068
+  ],
+  "exploded_rot": [
+   2.3,
+   -1.45,
+   84.45
+  ],
+  "disassembly": [
+   142,
+   170
+  ],
+  "reassembly": [
+   216,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-capM-140",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -38.0,
+  "y": -13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -47.346,
+   -15.12,
+   6.942
+  ],
+  "exploded_rot": [
+   -6.33,
+   -4.18,
+   8.59
+  ],
+  "disassembly": [
+   141,
+   170
+  ],
+  "reassembly": [
+   217,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b2-capM-141",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -25.0,
+  "y": 8.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -25.75,
+   8.24,
+   16.362
+  ],
+  "exploded_rot": [
+   1.93,
+   0.06,
+   1.31
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   229,
+   248
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 248
+ },
+ {
+  "id": "b2-capM-142",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": 14.0,
+  "y": -18.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   14.42,
+   -18.54,
+   9.26
+  ],
+  "exploded_rot": [
+   0.6,
+   2.37,
+   1.45
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   227,
+   246
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 246
+ },
+ {
+  "id": "b2-capM-143",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": 36.5,
+  "y": 10.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   53.897,
+   11.76,
+   10.189
+  ],
+  "exploded_rot": [
+   -3.53,
+   -8.63,
+   85.87
+  ],
+  "disassembly": [
+   141,
+   171
+  ],
+  "reassembly": [
+   216,
+   236
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 236
+ },
+ {
+  "id": "b2-capM-144",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": 2.5,
+  "y": -23.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   2.65,
+   -36.717,
+   8.662
+  ],
+  "exploded_rot": [
+   2.22,
+   5.45,
+   -3.68
+  ],
+  "disassembly": [
+   139,
+   165
+  ],
+  "reassembly": [
+   215,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b2-capM-145",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -14.0,
+  "y": -3.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -14.42,
+   -3.09,
+   9.047
+  ],
+  "exploded_rot": [
+   1.94,
+   0.5,
+   87.64
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   232,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-capM-146",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": 30.0,
+  "y": -1.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   51.725,
+   -1.12,
+   11.567
+  ],
+  "exploded_rot": [
+   4.7,
+   -6.64,
+   85.92
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   213,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-capM-147",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -20.5,
+  "y": -23.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -21.73,
+   -35.926,
+   10.488
+  ],
+  "exploded_rot": [
+   -2.77,
+   8.44,
+   -3.56
+  ],
+  "disassembly": [
+   141,
+   169
+  ],
+  "reassembly": [
+   216,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b2-capM-148",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": -35.5,
+  "y": 8.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -53.404,
+   9.279,
+   2.924
+  ],
+  "exploded_rot": [
+   3.5,
+   4.63,
+   6.9
+  ],
+  "disassembly": [
+   139,
+   168
+  ],
+  "reassembly": [
+   217,
+   236
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 236
+ },
+ {
+  "id": "b2-capM-149",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capM",
+  "x": 13.5,
+  "y": 20.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   14.31,
+   35.204,
+   8.896
+  ],
+  "exploded_rot": [
+   5.85,
+   0.57,
+   98.24
+  ],
+  "disassembly": [
+   139,
+   163
+  ],
+  "reassembly": [
+   211,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b2-capS-150",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 30.0,
+  "y": 17.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   52.208,
+   19.6,
+   0.961
+  ],
+  "exploded_rot": [
+   -3.82,
+   6.93,
+   -6.89
+  ],
+  "disassembly": [
+   140,
+   164
+  ],
+  "reassembly": [
+   213,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b2-capS-151",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 0.5,
+  "y": 13.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   0.515,
+   13.39,
+   8.06
+  ],
+  "exploded_rot": [
+   0.41,
+   0.97,
+   2.4
+  ],
+  "disassembly": [
+   136,
+   166
+  ],
+  "reassembly": [
+   232,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-capS-152",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -38.5,
+  "y": -10.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -53.72,
+   -11.2,
+   10.39
+  ],
+  "exploded_rot": [
+   3.6,
+   0.55,
+   6.29
+  ],
+  "disassembly": [
+   140,
+   165
+  ],
+  "reassembly": [
+   214,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b2-capS-153",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 3.5,
+  "y": 13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   3.605,
+   13.905,
+   14.44
+  ],
+  "exploded_rot": [
+   -1.86,
+   0.63,
+   -2.25
+  ],
+  "disassembly": [
+   136,
+   160
+  ],
+  "reassembly": [
+   230,
+   247
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 247
+ },
+ {
+  "id": "b2-capS-154",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 8.5,
+  "y": -19.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   9.01,
+   -33.014,
+   6.286
+  ],
+  "exploded_rot": [
+   7.57,
+   -5.03,
+   87.77
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   213,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b2-capS-155",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -21.5,
+  "y": -21.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -22.79,
+   -34.734,
+   4.594
+  ],
+  "exploded_rot": [
+   -0.84,
+   -3.66,
+   3.99
+  ],
+  "disassembly": [
+   139,
+   165
+  ],
+  "reassembly": [
+   217,
+   236
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 236
+ },
+ {
+  "id": "b2-capS-156",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 26.0,
+  "y": 8.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   52.452,
+   9.52,
+   9.723
+  ],
+  "exploded_rot": [
+   6.62,
+   -0.16,
+   94.45
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   213,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-capS-157",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 17.0,
+  "y": -18.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   17.51,
+   -18.54,
+   8.809
+  ],
+  "exploded_rot": [
+   -0.56,
+   -0.89,
+   91.93
+  ],
+  "disassembly": [
+   138,
+   163
+  ],
+  "reassembly": [
+   228,
+   243
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 243
+ },
+ {
+  "id": "b2-capS-158",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -15.5,
+  "y": 4.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -15.965,
+   4.12,
+   12.612
+  ],
+  "exploded_rot": [
+   -0.62,
+   0.83,
+   92.27
+  ],
+  "disassembly": [
+   134,
+   158
+  ],
+  "reassembly": [
+   230,
+   244
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 244
+ },
+ {
+  "id": "b2-capS-159",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -22.0,
+  "y": -7.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -22.66,
+   -7.725,
+   15.741
+  ],
+  "exploded_rot": [
+   1.52,
+   0.83,
+   1.52
+  ],
+  "disassembly": [
+   137,
+   162
+  ],
+  "reassembly": [
+   233,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-capS-160",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 23.0,
+  "y": -19.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   24.38,
+   -34.714,
+   7.012
+  ],
+  "exploded_rot": [
+   -3.3,
+   -4.27,
+   -2.93
+  ],
+  "disassembly": [
+   139,
+   165
+  ],
+  "reassembly": [
+   213,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b2-capS-161",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -34.0,
+  "y": 21.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -36.04,
+   34.257,
+   13.256
+  ],
+  "exploded_rot": [
+   -4.75,
+   -1.95,
+   -4.3
+  ],
+  "disassembly": [
+   141,
+   168
+  ],
+  "reassembly": [
+   211,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b2-capS-162",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -12.0,
+  "y": -6.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -12.36,
+   -6.18,
+   12.458
+  ],
+  "exploded_rot": [
+   -2.19,
+   0.61,
+   1.79
+  ],
+  "disassembly": [
+   134,
+   160
+  ],
+  "reassembly": [
+   233,
+   248
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 248
+ },
+ {
+  "id": "b2-capS-163",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 2.5,
+  "y": 12.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   2.575,
+   12.36,
+   16.507
+  ],
+  "exploded_rot": [
+   -0.71,
+   -1.66,
+   1.15
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   232,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-capS-164",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -18.5,
+  "y": -10.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -19.055,
+   -10.3,
+   15.037
+  ],
+  "exploded_rot": [
+   -1.55,
+   -2.2,
+   0.85
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   226,
+   243
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 243
+ },
+ {
+  "id": "b2-capS-165",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 14.0,
+  "y": 4.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   14.42,
+   4.12,
+   11.495
+  ],
+  "exploded_rot": [
+   0.11,
+   0.32,
+   1.92
+  ],
+  "disassembly": [
+   135,
+   162
+  ],
+  "reassembly": [
+   229,
+   248
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 248
+ },
+ {
+  "id": "b2-capS-166",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": -31.5,
+  "y": -17.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -47.443,
+   -19.6,
+   4.857
+  ],
+  "exploded_rot": [
+   -8.38,
+   3.4,
+   -7.58
+  ],
+  "disassembly": [
+   139,
+   166
+  ],
+  "reassembly": [
+   214,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b2-capS-167",
+  "category": "ceramic_capacitor",
+  "parent": "b2",
+  "mesh": "capS",
+  "x": 30.0,
+  "y": -4.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   52.898,
+   -4.48,
+   10.14
+  ],
+  "exploded_rot": [
+   0.22,
+   -4.19,
+   96.65
+  ],
+  "disassembly": [
+   138,
+   163
+  ],
+  "reassembly": [
+   212,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b2-resM-168",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": 36.5,
+  "y": 14.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.358,
+   15.68,
+   9.774
+  ],
+  "exploded_rot": [
+   5.94,
+   2.84,
+   81.89
+  ],
+  "disassembly": [
+   141,
+   170
+  ],
+  "reassembly": [
+   211,
+   226
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 226
+ },
+ {
+  "id": "b2-resM-169",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": -25.0,
+  "y": -5.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -25.75,
+   -5.15,
+   9.041
+  ],
+  "exploded_rot": [
+   -1.07,
+   1.15,
+   -1.81
+  ],
+  "disassembly": [
+   137,
+   165
+  ],
+  "reassembly": [
+   234,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-resM-170",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": -23.0,
+  "y": 20.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -24.38,
+   37.668,
+   13.683
+  ],
+  "exploded_rot": [
+   1.3,
+   6.78,
+   92.43
+  ],
+  "disassembly": [
+   141,
+   169
+  ],
+  "reassembly": [
+   215,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b2-resM-171",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": 16.5,
+  "y": 14.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   16.995,
+   14.42,
+   9.501
+  ],
+  "exploded_rot": [
+   -0.48,
+   -2.38,
+   89.69
+  ],
+  "disassembly": [
+   137,
+   167
+  ],
+  "reassembly": [
+   227,
+   245
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 245
+ },
+ {
+  "id": "b2-resM-172",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": -7.5,
+  "y": 13.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -7.725,
+   13.905,
+   17.378
+  ],
+  "exploded_rot": [
+   -0.48,
+   0.82,
+   -0.7
+  ],
+  "disassembly": [
+   136,
+   165
+  ],
+  "reassembly": [
+   230,
+   246
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 246
+ },
+ {
+  "id": "b2-resM-173",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resM",
+  "x": -14.5,
+  "y": -23.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -15.37,
+   -35.56,
+   6.355
+  ],
+  "exploded_rot": [
+   7.44,
+   -1.62,
+   85.84
+  ],
+  "disassembly": [
+   140,
+   166
+  ],
+  "reassembly": [
+   216,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-resS-174",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -26.5,
+  "y": 23.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -28.09,
+   33.721,
+   2.915
+  ],
+  "exploded_rot": [
+   -3.06,
+   4.3,
+   88.28
+  ],
+  "disassembly": [
+   140,
+   169
+  ],
+  "reassembly": [
+   212,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-resS-175",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 3.5,
+  "y": 20.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   3.71,
+   33.852,
+   5.048
+  ],
+  "exploded_rot": [
+   5.84,
+   6.92,
+   88.36
+  ],
+  "disassembly": [
+   139,
+   167
+  ],
+  "reassembly": [
+   216,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b2-resS-176",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 19.5,
+  "y": -8.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   20.471,
+   -8.68,
+   8.04
+  ],
+  "exploded_rot": [
+   0.76,
+   -1.36,
+   88.03
+  ],
+  "disassembly": [
+   137,
+   161
+  ],
+  "reassembly": [
+   227,
+   244
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 244
+ },
+ {
+  "id": "b2-resS-177",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -11.0,
+  "y": 15.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -11.33,
+   15.45,
+   16.489
+  ],
+  "exploded_rot": [
+   -2.1,
+   0.58,
+   0.48
+  ],
+  "disassembly": [
+   136,
+   161
+  ],
+  "reassembly": [
+   230,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-resS-178",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 36.0,
+  "y": -4.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.868,
+   -5.04,
+   7.703
+  ],
+  "exploded_rot": [
+   6.52,
+   8.95,
+   82.35
+  ],
+  "disassembly": [
+   138,
+   168
+  ],
+  "reassembly": [
+   213,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-resS-179",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -12.5,
+  "y": 13.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -12.875,
+   13.39,
+   8.318
+  ],
+  "exploded_rot": [
+   -1.2,
+   -2.25,
+   92.14
+  ],
+  "disassembly": [
+   137,
+   166
+  ],
+  "reassembly": [
+   230,
+   245
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 245
+ },
+ {
+  "id": "b2-resS-180",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 26.0,
+  "y": 5.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.103,
+   6.16,
+   6.567
+  ],
+  "exploded_rot": [
+   6.42,
+   -0.65,
+   -4.8
+  ],
+  "disassembly": [
+   137,
+   166
+  ],
+  "reassembly": [
+   215,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-resS-181",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -14.0,
+  "y": 19.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -14.84,
+   30.969,
+   4.94
+  ],
+  "exploded_rot": [
+   -3.42,
+   6.25,
+   88.81
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   217,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b2-resS-182",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -3.5,
+  "y": -19.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -3.71,
+   -34.644,
+   5.423
+  ],
+  "exploded_rot": [
+   -1.66,
+   7.7,
+   -6.94
+  ],
+  "disassembly": [
+   137,
+   164
+  ],
+  "reassembly": [
+   213,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b2-resS-183",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 27.5,
+  "y": -4.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   51.758,
+   -4.48,
+   5.744
+  ],
+  "exploded_rot": [
+   -1.48,
+   3.96,
+   -2.72
+  ],
+  "disassembly": [
+   138,
+   165
+  ],
+  "reassembly": [
+   214,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b2-resS-184",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 17.5,
+  "y": 12.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   18.025,
+   12.36,
+   12.691
+  ],
+  "exploded_rot": [
+   -0.06,
+   -0.08,
+   87.87
+  ],
+  "disassembly": [
+   137,
+   162
+  ],
+  "reassembly": [
+   229,
+   243
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 243
+ },
+ {
+  "id": "b2-resS-185",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -35.0,
+  "y": 5.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -49.444,
+   5.6,
+   6.761
+  ],
+  "exploded_rot": [
+   -1.45,
+   -3.84,
+   89.07
+  ],
+  "disassembly": [
+   139,
+   169
+  ],
+  "reassembly": [
+   214,
+   229
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 229
+ },
+ {
+  "id": "b2-resS-186",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 24.0,
+  "y": 19.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   25.44,
+   36.056,
+   2.893
+  ],
+  "exploded_rot": [
+   -7.65,
+   0.63,
+   1.4
+  ],
+  "disassembly": [
+   139,
+   167
+  ],
+  "reassembly": [
+   216,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b2-resS-187",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 6.0,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   6.18,
+   -11.33,
+   15.654
+  ],
+  "exploded_rot": [
+   -2.34,
+   -2.45,
+   0.54
+  ],
+  "disassembly": [
+   136,
+   160
+  ],
+  "reassembly": [
+   228,
+   245
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 245
+ },
+ {
+  "id": "b2-resS-188",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": 9.0,
+  "y": 13.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   9.27,
+   13.39,
+   10.08
+  ],
+  "exploded_rot": [
+   -0.03,
+   -1.03,
+   -2.06
+  ],
+  "disassembly": [
+   136,
+   162
+  ],
+  "reassembly": [
+   227,
+   245
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 245
+ },
+ {
+  "id": "b2-resS-189",
+  "category": "resistor",
+  "parent": "b2",
+  "mesh": "resS",
+  "x": -26.5,
+  "y": -17.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -27.295,
+   -17.51,
+   13.378
+  ],
+  "exploded_rot": [
+   -0.92,
+   -0.07,
+   91.85
+  ],
+  "disassembly": [
+   140,
+   164
+  ],
+  "reassembly": [
+   233,
+   249
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 249
+ },
+ {
+  "id": "b2-sot-190",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "sot",
+  "x": -2.0,
+  "y": -13.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -2.06,
+   -13.39,
+   8.255
+  ],
+  "exploded_rot": [
+   1.71,
+   -1.04,
+   -1.59
+  ],
+  "disassembly": [
+   150,
+   177
+  ],
+  "reassembly": [
+   239,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "b2-sot-191",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "sot",
+  "x": -18.5,
+  "y": -5.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -19.055,
+   -5.15,
+   7.814
+  ],
+  "exploded_rot": [
+   -1.01,
+   1.14,
+   88.1
+  ],
+  "disassembly": [
+   149,
+   179
+  ],
+  "reassembly": [
+   235,
+   250
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 250
+ },
+ {
+  "id": "b2-sot-192",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "sot",
+  "x": 33.0,
+  "y": -22.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   34.98,
+   -35.925,
+   4.706
+  ],
+  "exploded_rot": [
+   -1.65,
+   -5.11,
+   -6.4
+  ],
+  "disassembly": [
+   156,
+   186
+  ],
+  "reassembly": [
+   234,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b2-sot-193",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "sot",
+  "x": 23.5,
+  "y": -6.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   24.205,
+   -6.18,
+   5.37
+  ],
+  "exploded_rot": [
+   2.43,
+   -2.0,
+   92.12
+  ],
+  "disassembly": [
+   151,
+   176
+  ],
+  "reassembly": [
+   235,
+   252
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 252
+ },
+ {
+  "id": "b2-sot-194",
+  "category": "semiconductor_package",
+  "parent": "b2",
+  "mesh": "sot",
+  "x": 17.5,
+  "y": 19.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   3.0,
+   2.6,
+   0.95
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   18.55,
+   33.951,
+   13.31
+  ],
+  "exploded_rot": [
+   -5.77,
+   1.51,
+   3.28
+  ],
+  "disassembly": [
+   152,
+   180
+  ],
+  "reassembly": [
+   238,
+   253
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 253
+ },
+ {
+  "id": "b3-graphite-195",
+  "category": "graphite_spreader",
+  "parent": "b3",
+  "mesh": "graphite",
+  "x": -17,
+  "y": 14.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   11.0,
+   7.0,
+   0.8
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -17.51,
+   14.935,
+   2.92
+  ],
+  "exploded_rot": [
+   0.57,
+   2.02,
+   -0.42
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   221,
+   236
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 236
+ },
+ {
+  "id": "b3-graphite-196",
+  "category": "graphite_spreader",
+  "parent": "b3",
+  "mesh": "graphite",
+  "x": 17,
+  "y": 15,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   11.0,
+   7.0,
+   0.8
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   17.51,
+   15.45,
+   1.021
+  ],
+  "exploded_rot": [
+   0.55,
+   1.41,
+   -0.23
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   221,
+   238
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 238
+ },
+ {
+  "id": "b3-term-197",
+  "category": "terminal_block",
+  "parent": "b3",
+  "mesh": "term",
+  "x": 0,
+  "y": 14,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   9.0,
+   3.0,
+   1.35
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   0.0,
+   14.42,
+   6.308
+  ],
+  "exploded_rot": [
+   -0.72,
+   -0.24,
+   -0.34
+  ],
+  "disassembly": [
+   162,
+   186
+  ],
+  "reassembly": [
+   222,
+   239
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 239
+ },
+ {
+  "id": "b3-cuBlock-198",
+  "category": "copper_heat_spreader",
+  "parent": "b3",
+  "mesh": "cuBlock",
+  "x": 27.5,
+  "y": 13,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   6.2,
+   4.0,
+   1.5
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   47.208,
+   14.56,
+   1.393
+  ],
+  "exploded_rot": [
+   2.48,
+   7.0,
+   84.3
+  ],
+  "disassembly": [
+   164,
+   186
+  ],
+  "reassembly": [
+   221,
+   238
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 238
+ },
+ {
+  "id": "b3-cuL-199",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuL",
+  "x": -33,
+  "y": 14,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   9.5,
+   2.5,
+   0.32
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   -53.286,
+   15.68,
+   4.409
+  ],
+  "exploded_rot": [
+   -1.48,
+   -8.24,
+   81.13
+  ],
+  "disassembly": [
+   165,
+   189
+  ],
+  "reassembly": [
+   219,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b3-cuL-200",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuL",
+  "x": 37,
+  "y": 6,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   9.5,
+   2.5,
+   0.32
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   50.818,
+   6.72,
+   10.741
+  ],
+  "exploded_rot": [
+   2.45,
+   -6.66,
+   92.91
+  ],
+  "disassembly": [
+   164,
+   186
+  ],
+  "reassembly": [
+   220,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b3-cuL-201",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuL",
+  "x": -31.5,
+  "y": -20.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   9.5,
+   2.5,
+   0.32
+  ],
+  "tier": "large",
+  "group": "depth",
+  "exploded": [
+   -33.39,
+   -31.474,
+   6.083
+  ],
+  "exploded_rot": [
+   4.5,
+   -2.03,
+   -3.28
+  ],
+  "disassembly": [
+   166,
+   189
+  ],
+  "reassembly": [
+   223,
+   239
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 239
+ },
+ {
+  "id": "b3-cuM-202",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuM",
+  "x": -37.5,
+  "y": 1,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   6.0,
+   2.2,
+   0.32
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   -48.902,
+   1.12,
+   4.007
+  ],
+  "exploded_rot": [
+   -8.72,
+   4.08,
+   88.05
+  ],
+  "disassembly": [
+   152,
+   177
+  ],
+  "reassembly": [
+   217,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b3-cuM-203",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuM",
+  "x": 31,
+  "y": -20.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.0,
+   2.2,
+   0.32
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   32.86,
+   -31.903,
+   4.505
+  ],
+  "exploded_rot": [
+   -8.26,
+   -0.54,
+   1.5
+  ],
+  "disassembly": [
+   155,
+   182
+  ],
+  "reassembly": [
+   216,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-cuL-204",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuL",
+  "x": 13,
+  "y": -20.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   9.5,
+   2.5,
+   0.32
+  ],
+  "tier": "large",
+  "group": "depth",
+  "exploded": [
+   13.78,
+   -35.159,
+   5.832
+  ],
+  "exploded_rot": [
+   8.8,
+   -6.29,
+   -5.47
+  ],
+  "disassembly": [
+   164,
+   187
+  ],
+  "reassembly": [
+   220,
+   237
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 237
+ },
+ {
+  "id": "b3-cuM-205",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuM",
+  "x": 32,
+  "y": 0.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   6.0,
+   2.2,
+   0.32
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   50.711,
+   0.56,
+   5.386
+  ],
+  "exploded_rot": [
+   -3.54,
+   4.06,
+   90.27
+  ],
+  "disassembly": [
+   152,
+   177
+  ],
+  "reassembly": [
+   214,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-cuM-206",
+  "category": "copper_strip",
+  "parent": "b3",
+  "mesh": "cuM",
+  "x": -11.5,
+  "y": -20.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.0,
+   2.2,
+   0.32
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   -12.19,
+   -34.744,
+   8.285
+  ],
+  "exploded_rot": [
+   -1.42,
+   0.21,
+   8.78
+  ],
+  "disassembly": [
+   153,
+   179
+  ],
+  "reassembly": [
+   218,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-soic8-207",
+  "category": "integrated_circuit",
+  "parent": "b3",
+  "mesh": "soic8",
+  "x": 20.5,
+  "y": 0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   21.115,
+   0.0,
+   3.987
+  ],
+  "exploded_rot": [
+   -0.17,
+   0.56,
+   1.32
+  ],
+  "disassembly": [
+   149,
+   178
+  ],
+  "reassembly": [
+   221,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b3-qfp-208",
+  "category": "integrated_circuit",
+  "parent": "b3",
+  "mesh": "qfp",
+  "x": -19,
+  "y": -10,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.4,
+   6.4,
+   1.05
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -19.57,
+   -10.3,
+   1.405
+  ],
+  "exploded_rot": [
+   -1.92,
+   -1.16,
+   0.84
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   220,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b3-soic8-209",
+  "category": "integrated_circuit",
+  "parent": "b3",
+  "mesh": "soic8",
+  "x": 28.5,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   5.2,
+   6.0,
+   1.25
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   48.072,
+   -11.76,
+   1.034
+  ],
+  "exploded_rot": [
+   -1.45,
+   -6.22,
+   3.37
+  ],
+  "disassembly": [
+   152,
+   182
+  ],
+  "reassembly": [
+   218,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b3-cuBlock-210",
+  "category": "copper_heat_spreader",
+  "parent": "b3",
+  "mesh": "cuBlock",
+  "x": -29,
+  "y": -9.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   6.2,
+   4.0,
+   1.5
+  ],
+  "tier": "large",
+  "group": "perimeter",
+  "exploded": [
+   -53.619,
+   -10.64,
+   8.488
+  ],
+  "exploded_rot": [
+   1.23,
+   -1.68,
+   -8.52
+  ],
+  "disassembly": [
+   164,
+   186
+  ],
+  "reassembly": [
+   218,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b3-shield-211",
+  "category": "shielding_plate",
+  "parent": "b3",
+  "mesh": "shield",
+  "x": 14,
+  "y": -12.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   12.5,
+   5.0,
+   0.7
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   14.42,
+   -12.875,
+   3.83
+  ],
+  "exploded_rot": [
+   0.1,
+   -1.0,
+   -0.46
+  ],
+  "disassembly": [
+   162,
+   185
+  ],
+  "reassembly": [
+   223,
+   240
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 240
+ },
+ {
+  "id": "b3-shield-212",
+  "category": "shielding_plate",
+  "parent": "b3",
+  "mesh": "shield",
+  "x": -23,
+  "y": 2.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   12.5,
+   5.0,
+   0.7
+  ],
+  "tier": "large",
+  "group": "between",
+  "exploded": [
+   -23.69,
+   2.575,
+   7.332
+  ],
+  "exploded_rot": [
+   -0.64,
+   -1.19,
+   -0.29
+  ],
+  "disassembly": [
+   163,
+   185
+  ],
+  "reassembly": [
+   216,
+   235
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 235
+ },
+ {
+  "id": "b3-pad-213",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": -5.5,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -5.665,
+   -10.815,
+   12.673
+  ],
+  "exploded_rot": [
+   -2.29,
+   -0.17,
+   2.45
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   211,
+   226
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 226
+ },
+ {
+  "id": "b3-pad-214",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": -3.3,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -3.399,
+   -10.815,
+   9.773
+  ],
+  "exploded_rot": [
+   -0.91,
+   -0.84,
+   0.96
+  ],
+  "disassembly": [
+   135,
+   165
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-pad-215",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": -1.1,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -1.133,
+   -10.815,
+   6.94
+  ],
+  "exploded_rot": [
+   2.25,
+   0.96,
+   2.05
+  ],
+  "disassembly": [
+   135,
+   165
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-pad-216",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": 1.1,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   1.133,
+   -10.815,
+   7.153
+  ],
+  "exploded_rot": [
+   -2.41,
+   -0.9,
+   -0.16
+  ],
+  "disassembly": [
+   135,
+   165
+  ],
+  "reassembly": [
+   211,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b3-pad-217",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": 3.3,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   3.399,
+   -10.815,
+   9.769
+  ],
+  "exploded_rot": [
+   0.61,
+   -2.32,
+   2.18
+  ],
+  "disassembly": [
+   135,
+   159
+  ],
+  "reassembly": [
+   211,
+   226
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 226
+ },
+ {
+  "id": "b3-pad-218",
+  "category": "connection_pad",
+  "parent": "b3",
+  "mesh": "pad",
+  "x": 5.5,
+  "y": -10.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.5,
+   0.95,
+   0.22
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   5.665,
+   -10.815,
+   7.081
+  ],
+  "exploded_rot": [
+   -1.57,
+   -1.87,
+   -0.6
+  ],
+  "disassembly": [
+   134,
+   159
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-capL-219",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capL",
+  "x": -9.5,
+  "y": -1.9,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -9.785,
+   -1.957,
+   3.906
+  ],
+  "exploded_rot": [
+   1.07,
+   -0.74,
+   88.13
+  ],
+  "disassembly": [
+   148,
+   173
+  ],
+  "reassembly": [
+   217,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-capL-220",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capL",
+  "x": -9.5,
+  "y": 1.9,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   3.0,
+   1.9,
+   1.5
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -9.785,
+   1.957,
+   5.246
+  ],
+  "exploded_rot": [
+   1.61,
+   0.24,
+   87.84
+  ],
+  "disassembly": [
+   147,
+   172
+  ],
+  "reassembly": [
+   216,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b3-capM-221",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": -5.0,
+  "y": -17.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -5.15,
+   -18.025,
+   9.597
+  ],
+  "exploded_rot": [
+   -0.04,
+   0.09,
+   1.25
+  ],
+  "disassembly": [
+   137,
+   161
+  ],
+  "reassembly": [
+   211,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-capM-222",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": 34.5,
+  "y": -1.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   47.582,
+   -1.68,
+   8.185
+  ],
+  "exploded_rot": [
+   4.89,
+   7.49,
+   87.95
+  ],
+  "disassembly": [
+   139,
+   169
+  ],
+  "reassembly": [
+   214,
+   230
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 230
+ },
+ {
+  "id": "b3-capM-223",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": 20.5,
+  "y": 21.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   21.73,
+   32.172,
+   8.026
+  ],
+  "exploded_rot": [
+   8.94,
+   8.47,
+   91.7
+  ],
+  "disassembly": [
+   141,
+   169
+  ],
+  "reassembly": [
+   213,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-capM-224",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": -10.5,
+  "y": 22.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   -11.13,
+   32.905,
+   10.026
+  ],
+  "exploded_rot": [
+   -6.26,
+   2.59,
+   96.42
+  ],
+  "disassembly": [
+   138,
+   167
+  ],
+  "reassembly": [
+   213,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b3-capM-225",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": 34.0,
+  "y": -13.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   50.709,
+   -14.56,
+   8.659
+  ],
+  "exploded_rot": [
+   -1.28,
+   3.67,
+   84.86
+  ],
+  "disassembly": [
+   141,
+   165
+  ],
+  "reassembly": [
+   214,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-capM-226",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": 11.0,
+  "y": 8.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   11.33,
+   8.24,
+   10.229
+  ],
+  "exploded_rot": [
+   -1.81,
+   -1.63,
+   -1.9
+  ],
+  "disassembly": [
+   134,
+   158
+  ],
+  "reassembly": [
+   213,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-capM-227",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capM",
+  "x": 1.5,
+  "y": -17.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   1.545,
+   -17.51,
+   7.819
+  ],
+  "exploded_rot": [
+   -2.47,
+   1.01,
+   92.07
+  ],
+  "disassembly": [
+   138,
+   168
+  ],
+  "reassembly": [
+   212,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b3-capS-228",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": -32.5,
+  "y": 5.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -52.789,
+   6.16,
+   1.156
+  ],
+  "exploded_rot": [
+   -0.12,
+   -6.61,
+   1.31
+  ],
+  "disassembly": [
+   139,
+   164
+  ],
+  "reassembly": [
+   217,
+   237
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 237
+ },
+ {
+  "id": "b3-capS-229",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 4.0,
+  "y": 16.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   5.129,
+   17.596,
+   5.906
+  ],
+  "exploded_rot": [
+   -0.44,
+   2.34,
+   89.07
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-capS-230",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": -32.0,
+  "y": -15.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -46.993,
+   -16.8,
+   6.816
+  ],
+  "exploded_rot": [
+   -0.43,
+   -2.58,
+   8.33
+  ],
+  "disassembly": [
+   140,
+   164
+  ],
+  "reassembly": [
+   215,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b3-capS-231",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": -9.5,
+  "y": -6.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -9.785,
+   -6.695,
+   11.663
+  ],
+  "exploded_rot": [
+   -0.45,
+   -1.81,
+   91.91
+  ],
+  "disassembly": [
+   135,
+   159
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-capS-232",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 9.0,
+  "y": 13.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   9.27,
+   13.39,
+   11.382
+  ],
+  "exploded_rot": [
+   2.13,
+   -0.5,
+   88.67
+  ],
+  "disassembly": [
+   136,
+   162
+  ],
+  "reassembly": [
+   211,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-capS-233",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 4.5,
+  "y": 9.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   4.635,
+   9.27,
+   9.44
+  ],
+  "exploded_rot": [
+   0.13,
+   1.17,
+   -1.8
+  ],
+  "disassembly": [
+   135,
+   159
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-capS-234",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 34.0,
+  "y": -6.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   53.735,
+   -7.28,
+   6.649
+  ],
+  "exploded_rot": [
+   -3.79,
+   1.84,
+   82.2
+  ],
+  "disassembly": [
+   139,
+   164
+  ],
+  "reassembly": [
+   214,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-capS-235",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 22.0,
+  "y": 7.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   22.66,
+   7.21,
+   11.553
+  ],
+  "exploded_rot": [
+   0.19,
+   -1.49,
+   -2.25
+  ],
+  "disassembly": [
+   137,
+   164
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-capS-236",
+  "category": "ceramic_capacitor",
+  "parent": "b3",
+  "mesh": "capS",
+  "x": 4.0,
+  "y": -15.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.75,
+   0.65
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   4.12,
+   -15.965,
+   9.509
+  ],
+  "exploded_rot": [
+   1.49,
+   -1.31,
+   2.28
+  ],
+  "disassembly": [
+   136,
+   162
+  ],
+  "reassembly": [
+   213,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-resM-237",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resM",
+  "x": 17.0,
+  "y": 8.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   17.51,
+   8.24,
+   10.141
+  ],
+  "exploded_rot": [
+   0.06,
+   2.34,
+   -0.73
+  ],
+  "disassembly": [
+   135,
+   164
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-resM-238",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resM",
+  "x": 23.5,
+  "y": -11.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   24.205,
+   -11.33,
+   10.794
+  ],
+  "exploded_rot": [
+   -0.62,
+   -0.75,
+   0.13
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-resM-239",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resM",
+  "x": 38.5,
+  "y": 16.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   53.632,
+   17.92,
+   1.782
+  ],
+  "exploded_rot": [
+   -1.81,
+   -8.03,
+   -1.56
+  ],
+  "disassembly": [
+   140,
+   170
+  ],
+  "reassembly": [
+   217,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "b3-resM-240",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resM",
+  "x": -28.0,
+  "y": 10.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -46.994,
+   11.76,
+   9.693
+  ],
+  "exploded_rot": [
+   3.22,
+   8.3,
+   94.21
+  ],
+  "disassembly": [
+   139,
+   168
+  ],
+  "reassembly": [
+   216,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b3-resM-241",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resM",
+  "x": -24.0,
+  "y": 12.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.0,
+   1.2,
+   0.5
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -24.72,
+   12.36,
+   8.31
+  ],
+  "exploded_rot": [
+   0.59,
+   -1.7,
+   89.67
+  ],
+  "disassembly": [
+   138,
+   164
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-resS-242",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": -25.0,
+  "y": 19.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -25.75,
+   19.57,
+   6.666
+  ],
+  "exploded_rot": [
+   2.34,
+   0.83,
+   88.77
+  ],
+  "disassembly": [
+   140,
+   166
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-resS-243",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": -19.5,
+  "y": 19.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -20.085,
+   19.57,
+   9.714
+  ],
+  "exploded_rot": [
+   -0.54,
+   1.94,
+   90.88
+  ],
+  "disassembly": [
+   139,
+   163
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-resS-244",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": 14.0,
+  "y": 10.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   14.42,
+   10.3,
+   10.894
+  ],
+  "exploded_rot": [
+   0.62,
+   -1.74,
+   90.35
+  ],
+  "disassembly": [
+   136,
+   161
+  ],
+  "reassembly": [
+   212,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-resS-245",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": -10.5,
+  "y": -12.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -10.815,
+   -12.875,
+   11.906
+  ],
+  "exploded_rot": [
+   -0.65,
+   -2.48,
+   89.05
+  ],
+  "disassembly": [
+   136,
+   164
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-resS-246",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": 26.0,
+  "y": 4.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   46.64,
+   5.04,
+   7.109
+  ],
+  "exploded_rot": [
+   -0.41,
+   -7.03,
+   6.57
+  ],
+  "disassembly": [
+   137,
+   166
+  ],
+  "reassembly": [
+   217,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-resS-247",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": -28.5,
+  "y": -16.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "perimeter",
+  "exploded": [
+   -48.381,
+   -18.48,
+   5.699
+  ],
+  "exploded_rot": [
+   -6.33,
+   0.44,
+   1.28
+  ],
+  "disassembly": [
+   139,
+   166
+  ],
+  "reassembly": [
+   212,
+   228
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 228
+ },
+ {
+  "id": "b3-resS-248",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": 25.5,
+  "y": 18.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   26.265,
+   19.055,
+   10.902
+  ],
+  "exploded_rot": [
+   -2.43,
+   -1.72,
+   88.25
+  ],
+  "disassembly": [
+   140,
+   166
+  ],
+  "reassembly": [
+   211,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b3-resS-249",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": 23.5,
+  "y": -23.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "depth",
+  "exploded": [
+   24.91,
+   -32.799,
+   9.385
+  ],
+  "exploded_rot": [
+   6.31,
+   4.29,
+   91.08
+  ],
+  "disassembly": [
+   141,
+   168
+  ],
+  "reassembly": [
+   216,
+   232
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 232
+ },
+ {
+  "id": "b3-resS-250",
+  "category": "resistor",
+  "parent": "b3",
+  "mesh": "resS",
+  "x": -16.0,
+  "y": 2.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   1.3,
+   0.7,
+   0.4
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -15.677,
+   1.981,
+   6.098
+  ],
+  "exploded_rot": [
+   -0.24,
+   -0.93,
+   90.13
+  ],
+  "disassembly": [
+   135,
+   161
+  ],
+  "reassembly": [
+   212,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b3-strip-251",
+  "category": "connector_strip",
+  "parent": "b3",
+  "mesh": "strip",
+  "x": 16.0,
+  "y": -18.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   16.48,
+   -18.54,
+   9.052
+  ],
+  "exploded_rot": [
+   -0.67,
+   2.11,
+   0.54
+  ],
+  "disassembly": [
+   139,
+   167
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-strip-252",
+  "category": "connector_strip",
+  "parent": "b3",
+  "mesh": "strip",
+  "x": -8.0,
+  "y": -7.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -7.544,
+   -8.059,
+   10.685
+  ],
+  "exploded_rot": [
+   0.58,
+   0.12,
+   91.01
+  ],
+  "disassembly": [
+   135,
+   159
+  ],
+  "reassembly": [
+   211,
+   227
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 227
+ },
+ {
+  "id": "b3-strip-253",
+  "category": "connector_strip",
+  "parent": "b3",
+  "mesh": "strip",
+  "x": -6.5,
+  "y": 9.5,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -6.695,
+   9.785,
+   11.897
+  ],
+  "exploded_rot": [
+   -1.04,
+   -1.05,
+   90.17
+  ],
+  "disassembly": [
+   135,
+   160
+  ],
+  "reassembly": [
+   211,
+   223
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 223
+ },
+ {
+  "id": "b3-strip-254",
+  "category": "connector_strip",
+  "parent": "b3",
+  "mesh": "strip",
+  "x": -5.0,
+  "y": -16.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -5.15,
+   -16.48,
+   6.662
+  ],
+  "exploded_rot": [
+   1.43,
+   -1.49,
+   -0.95
+  ],
+  "disassembly": [
+   137,
+   163
+  ],
+  "reassembly": [
+   211,
+   224
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 224
+ },
+ {
+  "id": "b3-strip-255",
+  "category": "connector_strip",
+  "parent": "b3",
+  "mesh": "strip",
+  "x": -20.0,
+  "y": -3.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   2.6,
+   0.8,
+   0.28
+  ],
+  "tier": "small",
+  "group": "between",
+  "exploded": [
+   -20.6,
+   -3.605,
+   11.536
+  ],
+  "exploded_rot": [
+   1.94,
+   -1.2,
+   -1.88
+  ],
+  "disassembly": [
+   136,
+   161
+  ],
+  "reassembly": [
+   211,
+   225
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 225
+ },
+ {
+  "id": "b3-insul-256",
+  "category": "insulator",
+  "parent": "b3",
+  "mesh": "insul",
+  "x": -18.5,
+  "y": -22.5,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.2,
+   1.5,
+   0.35
+  ],
+  "tier": "medium",
+  "group": "depth",
+  "exploded": [
+   -19.61,
+   -35.542,
+   7.478
+  ],
+  "exploded_rot": [
+   -1.75,
+   -5.85,
+   8.47
+  ],
+  "disassembly": [
+   154,
+   180
+  ],
+  "reassembly": [
+   220,
+   234
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 234
+ },
+ {
+  "id": "b3-insul-257",
+  "category": "insulator",
+  "parent": "b3",
+  "mesh": "insul",
+  "x": -35.0,
+  "y": -10.0,
+  "z": 0.0,
+  "rot": 90,
+  "dims": [
+   4.2,
+   1.5,
+   0.35
+  ],
+  "tier": "medium",
+  "group": "perimeter",
+  "exploded": [
+   -47.244,
+   -11.2,
+   10.471
+  ],
+  "exploded_rot": [
+   -4.76,
+   -4.53,
+   88.47
+  ],
+  "disassembly": [
+   153,
+   183
+  ],
+  "reassembly": [
+   215,
+   231
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 231
+ },
+ {
+  "id": "b3-insul-258",
+  "category": "insulator",
+  "parent": "b3",
+  "mesh": "insul",
+  "x": -11.0,
+  "y": -18.0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   4.2,
+   1.5,
+   0.35
+  ],
+  "tier": "medium",
+  "group": "between",
+  "exploded": [
+   -11.33,
+   -18.54,
+   4.067
+  ],
+  "exploded_rot": [
+   1.3,
+   -1.55,
+   -1.13
+  ],
+  "disassembly": [
+   152,
+   176
+  ],
+  "reassembly": [
+   216,
+   233
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 233
+ },
+ {
+  "id": "cpu-contacts",
+  "category": "contact_array",
+  "parent": "b2",
+  "mesh": "cpu_contacts",
+  "x": 0,
+  "y": 0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   17,
+   17,
+   0.3
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   1.8
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   174,
+   190
+  ],
+  "reassembly": [
+   236,
+   246
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 246
+ },
+ {
+  "id": "cpu-substrate",
+  "category": "processor_substrate",
+  "parent": "b2",
+  "mesh": "cpu_substrate",
+  "x": 0,
+  "y": 0,
+  "z": 0.3,
+  "rot": 0,
+  "dims": [
+   16,
+   16,
+   0.55
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   3.9
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   171,
+   189
+  ],
+  "reassembly": [
+   238,
+   248
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 248
+ },
+ {
+  "id": "cpu-die",
+  "category": "silicon_die",
+  "parent": "b2",
+  "mesh": "cpu_die",
+  "x": 0,
+  "y": 0,
+  "z": 0.85,
+  "rot": 0,
+  "dims": [
+   8,
+   7,
+   0.22
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   7.05
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   168,
+   187
+  ],
+  "reassembly": [
+   240,
+   251
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 251
+ },
+ {
+  "id": "cpu-spreader",
+  "category": "processor_frame",
+  "parent": "b2",
+  "mesh": "cpu_spreader",
+  "x": 0,
+  "y": 0,
+  "z": 1.07,
+  "rot": 0,
+  "dims": [
+   12.6,
+   11.8,
+   0.22
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   10.27
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   165,
+   185
+  ],
+  "reassembly": [
+   242,
+   254
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 254
+ },
+ {
+  "id": "cpu-frame",
+  "category": "processor_frame",
+  "parent": "b2",
+  "mesh": "cpu_frame",
+  "x": 0,
+  "y": 0,
+  "z": 1.29,
+  "rot": 0,
+  "dims": [
+   14.2,
+   13.4,
+   0.42
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   13.29
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   163,
+   183
+  ],
+  "reassembly": [
+   244,
+   257
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 257
+ },
+ {
+  "id": "cpu-cover",
+  "category": "processor_cover",
+  "parent": "b2",
+  "mesh": "cpu_cover",
+  "x": 0,
+  "y": 0,
+  "z": 1.31,
+  "rot": 0,
+  "dims": [
+   12.8,
+   12.0,
+   0.6
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   16.509999999999998
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   161,
+   182
+  ],
+  "reassembly": [
+   246,
+   260
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 260
+ },
+ {
+  "id": "antenna",
+  "category": "antenna_structure",
+  "parent": "b1",
+  "mesh": "antenna",
+  "x": 0,
+  "y": 0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   79,
+   47,
+   0.3
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   6.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   150,
+   176
+  ],
+  "reassembly": [
+   258,
+   276
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 276
+ },
+ {
+  "id": "emv",
+  "category": "emv_module",
+  "parent": "front",
+  "mesh": "emv",
+  "x": 0,
+  "y": 0,
+  "z": 0.0,
+  "rot": 0,
+  "dims": [
+   13,
+   12,
+   0.3
+  ],
+  "tier": "special",
+  "exploded": [
+   0,
+   0,
+   9.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   168,
+   190
+  ],
+  "reassembly": [
+   270,
+   289
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 289
+ },
+ {
+  "id": "bracket-0",
+  "category": "support_frame",
+  "parent": "tray",
+  "mesh": "bracket",
+  "x": -34.5,
+  "y": 20.5,
+  "z": 0,
+  "rot": 0,
+  "dims": [
+   9,
+   3,
+   1.4
+  ],
+  "tier": "special",
+  "exploded": [
+   -40.5,
+   20.5,
+   6.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   166,
+   188
+  ],
+  "reassembly": [
+   272,
+   288
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 288
+ },
+ {
+  "id": "bracket-1",
+  "category": "support_frame",
+  "parent": "tray",
+  "mesh": "bracket",
+  "x": 34.5,
+  "y": 20.5,
+  "z": 0,
+  "rot": 180,
+  "dims": [
+   9,
+   3,
+   1.4
+  ],
+  "tier": "special",
+  "exploded": [
+   40.5,
+   20.5,
+   6.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   180
+  ],
+  "group": "stack",
+  "disassembly": [
+   167,
+   188
+  ],
+  "reassembly": [
+   273,
+   288
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 288
+ },
+ {
+  "id": "bracket-2",
+  "category": "support_frame",
+  "parent": "tray",
+  "mesh": "bracket",
+  "x": -34.5,
+  "y": -20.5,
+  "z": 0,
+  "rot": 0,
+  "dims": [
+   9,
+   3,
+   1.4
+  ],
+  "tier": "special",
+  "exploded": [
+   -40.5,
+   -20.5,
+   6.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   168,
+   188
+  ],
+  "reassembly": [
+   274,
+   288
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 288
+ },
+ {
+  "id": "bracket-3",
+  "category": "support_frame",
+  "parent": "tray",
+  "mesh": "bracket",
+  "x": 34.5,
+  "y": -20.5,
+  "z": 0,
+  "rot": 180,
+  "dims": [
+   9,
+   3,
+   1.4
+  ],
+  "tier": "special",
+  "exploded": [
+   40.5,
+   -20.5,
+   6.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   180
+  ],
+  "group": "stack",
+  "disassembly": [
+   169,
+   188
+  ],
+  "reassembly": [
+   275,
+   288
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 288
+ },
+ {
+  "id": "rear-shield",
+  "category": "shielding_plate",
+  "parent": "tray",
+  "mesh": "rear_shield",
+  "x": 20,
+  "y": -6,
+  "z": 0,
+  "rot": 0,
+  "dims": [
+   18,
+   8,
+   0.5
+  ],
+  "tier": "special",
+  "exploded": [
+   20,
+   -6,
+   7.5
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   170,
+   190
+  ],
+  "reassembly": [
+   274,
+   290
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 290
+ },
+ {
+  "id": "rear-module",
+  "category": "sensor_module",
+  "parent": "tray",
+  "mesh": "bga_l",
+  "x": -20,
+  "y": 7,
+  "z": 0,
+  "rot": 0,
+  "dims": [
+   11.5,
+   7.2,
+   1.0
+  ],
+  "tier": "special",
+  "exploded": [
+   -20,
+   7,
+   6.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   172,
+   190
+  ],
+  "reassembly": [
+   272,
+   288
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 288
+ },
+ {
+  "id": "rear-rail",
+  "category": "support_frame",
+  "parent": "tray",
+  "mesh": "rail",
+  "x": -3,
+  "y": -16,
+  "z": 0,
+  "rot": 0,
+  "dims": [
+   16,
+   2.2,
+   0.4
+  ],
+  "tier": "special",
+  "exploded": [
+   -3,
+   -16,
+   6.0
+  ],
+  "exploded_rot": [
+   0,
+   0,
+   0
+  ],
+  "group": "stack",
+  "disassembly": [
+   173,
+   190
+  ],
+  "reassembly": [
+   275,
+   290
+  ],
+  "insertion_axis": [
+   0,
+   0,
+   -1
+  ],
+  "clearance": 2.4,
+  "trajectory": "lift, travel, align, insert",
+  "priority": 290
+ }
+]

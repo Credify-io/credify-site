@@ -5,6 +5,12 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const page = document.body.dataset.page || '';
 
+  // Tells analytics.js that a form succeeded. Passes the form's id only, never
+  // its values.
+  const announceSubmitted = (formId) => {
+    window.dispatchEvent(new CustomEvent('credify:submitted', { detail: { form: formId } }));
+  };
+
   // ---------- Services dropdown (click toggle, hover-to-open, outside-click + Esc) ----------
   document.querySelectorAll('[data-nav-dropdown]').forEach(dd => {
     const trigger = dd.querySelector('.nav-link--trigger');
@@ -45,20 +51,38 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
   });
 
-  // ---------- Morphing nav (bar -> liquid-glass pill) ----------
-  const navEl = document.getElementById('nav');
-  if (navEl) {
-    const threshold = page === 'home' ? 80 : 24;
-    let ticking = false;
-    const updateNav = () => {
-      if (window.scrollY > threshold) navEl.classList.add('is-stuck');
-      else navEl.classList.remove('is-stuck');
-      ticking = false;
+  // ---------- Mobile menu (toggle, outside tap, Esc, focus leaving, resize to desktop) ----------
+  const menuToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (menuToggle && mobileMenu) {
+    const header = menuToggle.closest('.nav');
+    const isOpen = () => header.classList.contains('is-menu-open');
+    const setOpen = (open) => {
+      header.classList.toggle('is-menu-open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
     };
-    window.addEventListener('scroll', () => {
-      if (!ticking) { window.requestAnimationFrame(updateNav); ticking = true; }
-    }, { passive: true });
-    updateNav();
+    const isOutside = (el) => !mobileMenu.contains(el) && !menuToggle.contains(el);
+
+    menuToggle.addEventListener('click', () => setOpen(!isOpen()));
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    // pointerdown, because iOS doesn't send clicks on plain page areas to document
+    document.addEventListener('pointerdown', (e) => {
+      if (isOpen() && isOutside(e.target)) setOpen(false);
+    });
+    header.addEventListener('focusout', (e) => {
+      if (isOpen() && e.relatedTarget && isOutside(e.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        menuToggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
   }
 
   // ---------- IntersectionObserver reveal with sibling stagger ----------
@@ -81,36 +105,12 @@
     reveals.forEach(el => io.observe(el));
   }
 
-  // ---------- 3D tilt cards ----------
-  if (!reduce && !window.matchMedia('(pointer: coarse)').matches) {
-    document.querySelectorAll('[data-tilt]').forEach((card) => {
-      let raf = null;
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = null;
-          card.classList.add('is-tilting');
-          card.style.transform =
-            'perspective(900px) rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' +
-            (px * 8).toFixed(2) + 'deg) translateY(-2px)';
-          // feed the cursor-spotlight gradient
-          card.style.setProperty('--mx', ((px + 0.5) * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', ((py + 0.5) * 100).toFixed(1) + '%');
-        });
-      });
-      card.addEventListener('pointerleave', () => {
-        card.classList.remove('is-tilting');
-        card.style.transform = '';
-      });
-    });
-  }
-
   // ---------- Capital-range bucket (calculator CTA + capture form funnel) ----------
   // Values must match the /apply/ capital-range option text exactly (en dashes).
+  // Below the $100K minimum request there is no honest bucket, so none is prefilled.
+  const MIN_REQUEST = 100000;
   const bucketAmount = (total) => {
+    if (total < MIN_REQUEST) return '';
     if (total < 250000) return '$100K – $250K';
     if (total < 500000) return '$250K – $500K';
     if (total < 1000000) return '$500K – $1M';
@@ -164,11 +164,11 @@
       const min = +input.min, max = +input.max, val = +input.value;
       const pct = ((val - min) / (max - min)) * 100;
       input.style.background =
-        'linear-gradient(to right, var(--emerald) 0%, var(--emerald) ' + pct + '%, ' +
-        'rgba(255,255,255,0.10) ' + pct + '%, rgba(255,255,255,0.10) 100%)';
+        'linear-gradient(to right, var(--blue) ' + pct + '%, var(--track) ' + pct + '%)';
     }
 
     const calcCta = calc.querySelector('.calc-cta');
+    const calcMinNote = calc.querySelector('.calc-min-note');
 
     function update() {
       const r = compute();
@@ -183,12 +183,14 @@
           amt.textContent = fmt(v);
         } else {
           row.classList.add('is-off');
-          amt.textContent = 'Not eligible';
+          amt.textContent = 'Not shown';
         }
       });
       if (calcCta) {
-        calcCta.href = '/apply/?amount=' + encodeURIComponent(bucketAmount(r.total));
+        const bucket = bucketAmount(r.total);
+        calcCta.href = bucket ? '/apply/?amount=' + encodeURIComponent(bucket) : '/apply/';
       }
+      if (calcMinNote) calcMinNote.hidden = r.total >= MIN_REQUEST;
       // Feed the WebGL layer: sliders energize the stream and the live
       // total renders onto the 3D card's face.
       window.dispatchEvent(new CustomEvent('credify:calc', {
@@ -233,21 +235,6 @@
     update();
   })();
 
-  // ---------- Calc total: emerald flash on value change ----------
-  const totalEl = document.querySelector('[data-out="total"]');
-  if (totalEl) {
-    let flashTimer = null;
-    let lastValue = totalEl.textContent;
-    const obs = new MutationObserver(() => {
-      if (totalEl.textContent === lastValue) return;
-      lastValue = totalEl.textContent;
-      totalEl.classList.add('is-flashing');
-      clearTimeout(flashTimer);
-      flashTimer = setTimeout(() => totalEl.classList.remove('is-flashing'), 480);
-    });
-    obs.observe(totalEl, { childList: true, characterData: true, subtree: true });
-  }
-
   // ---------- Stats: count up on view ----------
   const statFigs = document.querySelectorAll('.stat-fig');
   if (statFigs.length && !reduce && 'IntersectionObserver' in window) {
@@ -257,7 +244,7 @@
       return { prefix: m[1], num: parseFloat(m[2]), suffix: m[3], original: text };
     };
     const formatStat = (parsed, value) => {
-      const rounded = parsed.num >= 100 ? Math.round(value) : Math.round(value * 10) / 10;
+      const rounded = Number.isInteger(parsed.num) ? Math.round(value) : Math.round(value * 10) / 10;
       return parsed.prefix + rounded + parsed.suffix;
     };
     const animate = (el, parsed) => {
@@ -302,39 +289,6 @@
     }
   }
 
-  // ---------- Scroll morph: sections fade as they travel ----------
-  // Opacity-only, two-pass (all layout reads, then all style writes).
-  // Transforms were removed deliberately: moving a section shifts the
-  // backdrop sample region of every glass element inside it, forcing
-  // dozens of backdrop-filter re-blurs per scroll frame (the source of
-  // the scroll jank). Opacity composites without re-blurring.
-  if (!reduce && page === 'home') {
-    const morphs = Array.from(document.querySelectorAll('main > section'))
-      .filter(s => !s.classList.contains('hero'));
-    let mTick = false;
-    const morphUpdate = () => {
-      const vh = window.innerHeight;
-      // read pass
-      const rects = morphs.map(sec => sec.getBoundingClientRect());
-      // write pass
-      morphs.forEach((sec, i) => {
-        const r = rects[i];
-        if (r.bottom < -240 || r.top > vh + 240) return; // offscreen
-        const c = r.top + r.height / 2;
-        const d = (c - vh / 2) / (vh / 2 + r.height / 2);
-        const a = Math.min(1, Math.abs(d));
-        const v = 1 - a * a;
-        sec.style.opacity = (0.45 + 0.55 * v).toFixed(3);
-      });
-      mTick = false;
-    };
-    window.addEventListener('scroll', () => {
-      if (!mTick) { requestAnimationFrame(morphUpdate); mTick = true; }
-    }, { passive: true });
-    window.addEventListener('resize', morphUpdate);
-    morphUpdate();
-  }
-
   // ---------- Form UX: phone auto-format + live validation ----------
   document.querySelectorAll('input[type="tel"]').forEach((el) => {
     el.addEventListener('input', () => {
@@ -366,24 +320,6 @@
     });
   });
 
-  // ---------- Cursor-follow emerald glow (desktop, non-reduced) ----------
-  if (!reduce && !window.matchMedia('(pointer: coarse)').matches) {
-    const glow = document.createElement('div');
-    glow.id = 'cursor-glow';
-    document.body.appendChild(glow);
-    let gx = 0, gy = 0, tx = -500, ty = -500, gRaf = null;
-    const step = () => {
-      gx += (tx - gx) * 0.12;
-      gy += (ty - gy) * 0.12;
-      glow.style.transform = 'translate(' + gx.toFixed(1) + 'px, ' + gy.toFixed(1) + 'px)';
-      gRaf = (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5) ? requestAnimationFrame(step) : null;
-    };
-    window.addEventListener('pointermove', (e) => {
-      tx = e.clientX; ty = e.clientY;
-      if (!gRaf) gRaf = requestAnimationFrame(step);
-    }, { passive: true });
-  }
-
   // ---------- Inline capture form (home): funnel into /apply/ prefilled ----------
   const capture = document.getElementById('capture-form');
   if (capture) {
@@ -407,13 +343,16 @@
         capture.reportValidity();
         return;
       }
-      const params = new URLSearchParams();
-      const map = { 'c-name': 'name', 'c-email': 'email', 'c-phone': 'phone', 'c-amount': 'amount' };
-      Object.keys(map).forEach((id) => {
-        const el = document.getElementById(id);
-        if (el && el.value) params.set(map[id], el.value.trim());
+      // Contact details travel in sessionStorage, not the URL, so they stay out
+      // of browser history and server logs.
+      const contact = {};
+      ['name', 'email', 'phone'].forEach((key) => {
+        contact[key] = document.getElementById('c-' + key).value.trim();
       });
-      window.location.href = '/apply/?' + params.toString();
+      announceSubmitted('capture-form');
+      try { sessionStorage.setItem('credify:contact', JSON.stringify(contact)); } catch (err) { /* storage blocked: /apply/ just starts blank */ }
+      window.location.href = '/apply/' +
+        (amountInput.value ? '?amount=' + encodeURIComponent(amountInput.value) : '');
     });
   }
 
@@ -421,8 +360,10 @@
   const stickyCta = document.getElementById('sticky-cta');
   if (stickyCta) {
     let sticking = false;
+    const closing = document.querySelector('.closing');   // has its own button, so the bar steps aside
     const updateSticky = () => {
-      const show = window.scrollY > window.innerHeight * 0.7;
+      const show = window.scrollY > window.innerHeight * 0.7 &&
+        !(closing && closing.getBoundingClientRect().top < window.innerHeight * 0.5);
       stickyCta.classList.toggle('is-visible', show);
       sticking = false;
     };
@@ -467,15 +408,6 @@
       '1:00 PM', '1:30 PM', '2:00 PM', '2:30 PM',
       '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
     ];
-    // Deterministic pseudo-random keyed on the date string, so revisits see a
-    // stable calendar of "taken" slots.
-    const seedHash = (s) => {
-      let h = 0;
-      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
-      return Math.abs(h);
-    };
-    const isTaken = (dateStr, slotIdx) => (seedHash(dateStr + ':' + slotIdx) % 100) < 35;
-
     const days = [];
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -517,15 +449,13 @@
 
     function renderSlots(d) {
       slotGrid.innerHTML = '';
-      SLOTS.forEach((label, idx) => {
-        const taken = isTaken(d.dateStr, idx);
+      SLOTS.forEach((label) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'slot-btn';
         btn.setAttribute('role', 'radio');
         btn.setAttribute('aria-checked', 'false');
-        btn.setAttribute('aria-label', `${label} on ${d.dow} ${d.mo} ${d.day}${taken ? ' (unavailable)' : ''}`);
-        btn.disabled = taken;
+        btn.setAttribute('aria-label', `${label} on ${d.dow} ${d.mo} ${d.day}`);
         btn.textContent = label;
         btn.addEventListener('click', () => selectSlot(d, label, btn));
         slotGrid.appendChild(btn);
@@ -540,7 +470,7 @@
         t.setAttribute('aria-checked', isMe ? 'true' : 'false');
       });
       renderSlots(d);
-      slotHint.classList.remove('is-confirmed');
+      slotHint.classList.remove('is-confirmed', 'is-error');
       slotHintText.textContent = `Choose a time for ${d.dow}, ${d.mo} ${d.day}`;
     }
 
@@ -553,8 +483,9 @@
       btn.setAttribute('aria-checked', 'true');
       const value = `${d.dow}, ${d.mo} ${d.day} · ${label} ET`;
       slotInput.value = value;
+      slotHint.classList.remove('is-error');
       slotHint.classList.add('is-confirmed');
-      slotHintText.textContent = `Holding ${value}`;
+      slotHintText.textContent = `Requested: ${value}`;
     }
 
     // Auto-select the first open day so times show immediately - one less
@@ -564,12 +495,12 @@
     if (slotGrid && !slotGrid.children.length) {
       const empty = document.createElement('div');
       empty.className = 'slot-grid-empty';
-      empty.textContent = 'Pick a day above to see open times.';
+      empty.textContent = 'Pick a day above to see times.';
       slotGrid.appendChild(empty);
     }
 
-    // Pre-fill from URL params (from the home capture form, calculator CTA,
-    // or solutions deep links).
+    // Pre-fill from URL params (home capture form, calculator CTA, or solutions
+    // deep links) and from the contact details the home form handed over.
     const params = new URLSearchParams(window.location.search);
     const setIfParam = (paramKey, fieldId) => {
       const v = params.get(paramKey);
@@ -585,21 +516,117 @@
     };
     setIfParam('industry', 'f-industry');
     setIfParam('amount', 'f-amount');
-    setIfParam('name', 'f-fname');
-    setIfParam('email', 'f-email');
-    setIfParam('phone', 'f-phone');
+    try {
+      const contact = JSON.parse(sessionStorage.getItem('credify:contact')) || {};
+      document.getElementById('f-fname').value = contact.name || '';
+      document.getElementById('f-email').value = contact.email || '';
+      document.getElementById('f-phone').value = contact.phone || '';
+    } catch (err) { /* storage blocked or unreadable: leave the fields blank */ }
 
-    form.addEventListener('submit', (e) => {
+    const submitBtn = form.querySelector('.btn-book');
+    const submitLabel = document.getElementById('submit-label');
+    const submitError = document.getElementById('submit-error');
+    const submitErrorEmail = document.getElementById('submit-error-email');
+    const emailOnly = !form.dataset.endpoint || !form.dataset.accessKey;
+    const instructions = document.getElementById('email-instructions');
+    if (emailOnly) {
+      instructions.hidden = false;
+      submitBtn.setAttribute('aria-describedby', instructions.id);
+    } else {
+      submitLabel.textContent = 'Book My Call';
+    }
+    const idleLabel = submitLabel.textContent;
+    const SEND_TIMEOUT_MS = 20000;
+    let sending = false;
+
+    // Label -> value for every answered field, in form order.
+    const readLead = () => {
+      const lead = {};
+      form.querySelectorAll('[data-lead]').forEach((el) => {
+        const v = el.value.trim();
+        if (v) lead[el.dataset.lead] = v;
+      });
+      return lead;
+    };
+
+    // Resolves only when the delivery service confirms it accepted the lead.
+    const sendLead = async (lead) => {
+      const { endpoint, accessKey } = form.dataset;
+      if (!endpoint || !accessKey) throw new Error('Lead delivery is not configured');
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: accessKey,
+            subject: `Strategy call request: ${lead.Business}`,
+            from_name: 'Credify website',
+            replyto: lead.Email,
+            ...lead
+          }),
+          signal: ctrl.signal
+        });
+        const result = await res.json();
+        if (!res.ok || result.success === false) {
+          throw new Error(result.message || `Lead delivery failed (${res.status})`);
+        }
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const setSending = (on) => {
+      sending = on;
+      submitBtn.disabled = on;
+      submitLabel.textContent = on ? 'Sending…' : idleLabel;
+    };
+
+    const draftUrl = (lead) => {
+      const body = Object.entries(lead).map(([k, v]) => `${k}: ${v}`).join('\r\n');
+      return 'mailto:Fund@getcredify.io?subject=' +
+        encodeURIComponent('Strategy call request') + '&body=' + encodeURIComponent(body);
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (sending) return;
+      submitError.hidden = true;
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      const successWhen = document.getElementById('success-when');
-      if (successWhen && slotInput && slotInput.value) {
-        successWhen.textContent = slotInput.value;
+      // Browsers skip hidden inputs during validation, so check the time here.
+      if (!slotInput.value) {
+        slotHint.classList.add('is-error');
+        slotHintText.textContent = 'Please choose a time to continue.';
+        slotGrid.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+        const firstSlot = slotGrid.querySelector('.slot-btn');
+        if (firstSlot) firstSlot.focus({ preventScroll: true });
+        return;
       }
+      const lead = readLead();
+      if (emailOnly) {
+        // The visitor still has to send the draft. Keep their answers on screen.
+        window.location.href = draftUrl(lead);
+        return;
+      }
+      setSending(true);
+      try {
+        await sendLead(lead);
+      } catch (err) {
+        console.error(err);
+        submitErrorEmail.href = draftUrl(lead);
+        submitError.hidden = false;
+        return;
+      } finally {
+        setSending(false);
+      }
+      document.getElementById('success-when').textContent = slotInput.value;
+      try { sessionStorage.removeItem('credify:contact'); } catch (err) { /* storage blocked */ }
       form.classList.add('is-submitted');
+      announceSubmitted('apply-form');
       window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
     });
   }

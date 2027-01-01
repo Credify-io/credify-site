@@ -12,94 +12,19 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- Apple devices use the built-in San Francisco; others download Inter. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
 
-<link rel="stylesheet" href="/styles/credify.css" />
+<link rel="stylesheet" href="/styles/credify.css?v=glide23" />
 
-<style>
-  html, body { background: #000; color: #fff; min-height: 100vh; }
-  .nf-wrap {
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 48px 24px;
-    text-align: center;
-  }
-  .nf-inner { max-width: 640px; }
-  .nf-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 14px;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 999px;
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.72);
-    background: rgba(255,255,255,0.04);
-    backdrop-filter: blur(8px);
-  }
-  .nf-eyebrow .pip {
-    width: 6px; height: 6px; border-radius: 999px;
-    background: #34d399;
-    box-shadow: 0 0 12px rgba(52,211,153,0.7);
-  }
-  .nf-h1 {
-    font-family: "Geist", system-ui, sans-serif;
-    font-size: clamp(48px, 9vw, 96px);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.02;
-    margin: 24px 0 12px;
-  }
-  .nf-h1 em { font-style: italic; font-weight: 500; color: rgba(255,255,255,0.72); }
-  .nf-sub {
-    font-family: "Geist", system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
-    color: rgba(255,255,255,0.68);
-    margin: 0 0 32px;
-  }
-  .nf-actions {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    justify-content: center;
-  }
-  .nf-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 20px;
-    border-radius: 999px;
-    font-family: "Geist", system-ui, sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    text-decoration: none;
-    transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
-  }
-  .nf-btn-primary {
-    color: #000;
-    background: #fff;
-    border: 1px solid #fff;
-  }
-  .nf-btn-primary:hover { transform: translateY(-1px); }
-  .nf-btn-ghost {
-    color: #fff;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.18);
-  }
-  .nf-btn-ghost:hover { border-color: rgba(255,255,255,0.36); transform: translateY(-1px); }
-</style>
+<script src="/js/analytics.js" defer></script>
+
 </head>
-<body>
+<body data-page="404">
 
 <main class="nf-wrap">
   <div class="nf-inner">
-    <span class="nf-eyebrow"><span class="pip"></span> 404, Not found</span>
+    <span class="nf-eyebrow"> 404, Not found</span>
     <h1 class="nf-h1">Wrong door.<br /><em>Right idea.</em></h1>
     <p class="nf-sub">
       The page you tried to open does not exist. If you were heading somewhere specific, the homepage will get you there. If you wanted to talk to us, the call button is one click away.
