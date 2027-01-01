@@ -5,8 +5,9 @@ import { zone } from './approval.js';
 const base = 'https://www.googleapis.com/calendar/v3/calendars/primary/events';
 const hash = text => createHash('sha256').update(text).digest('hex');
 
-export function callDetails(method, value) {
+export function callDetails(method, value, autoZoom = false) {
   if (method === 'meet') return { method };
+  if (method === 'zoom' && autoZoom && !value) return {method, generate:true};
   if (typeof value !== 'string' || value.length > 1500) return null;
   if (method === 'phone') {
     const number = value.replace(/[ ().-]/g, '');
@@ -56,11 +57,12 @@ function existing(event, expected) {
     return {status:'conflict'};
   }
   const method = event.extendedProperties.private.method;
+  if (event.extendedProperties.private.zoomStage === 'pending') return {status:'zoom_pending',calendar:event.htmlLink};
   const pending = method === 'meet' && !event.hangoutLink;
   return {status:pending ? 'check_meet' : 'existing', method, calendar:event.htmlLink};
 }
 
-export function calendarService(oauth, request = fetch) {
+export function calendarService(oauth, request = fetch, createZoom = null) {
   return async function schedule(booking, call) {
     const event = eventFor(booking, call);
     const auth = await request('https://oauth2.googleapis.com/token', {
@@ -77,19 +79,59 @@ export function calendarService(oauth, request = fetch) {
     };
     const query = new URLSearchParams({
       timeMin:event.start.dateTime, timeMax:event.end.dateTime, singleEvents:'true',
-      fields:'nextPageToken,items(id,status,transparency,attendees(self,responseStatus),htmlLink,hangoutLink,extendedProperties)',
+      fields:'nextPageToken,items(id,etag,status,transparency,attendees(self,responseStatus),htmlLink,hangoutLink,extendedProperties)',
     });
     const result = await get('?' + query);
     const items = result.items || [];
     const already = items.find(item => item.id === event.id);
-    if (already) return existing(already,event);
-    if (result.nextPageToken || items.some(item => item.status !== 'cancelled' && item.transparency !== 'transparent' &&
+    // A private hold serializes concurrent approvals across Vercel instances.
+    // A failed/ambiguous Zoom request can be completed with a pasted link.
+    const hold = already?.extendedProperties?.private;
+    const resume = hold?.credifyRequest === event.extendedProperties.private.credifyRequest &&
+      hold?.zoomStage === 'pending' && already.status !== 'cancelled';
+    if (already && !resume) return existing(already,event);
+    if (resume && call.generate) return {status:'zoom_pending',calendar:already.htmlLink};
+    if (result.nextPageToken || items.some(item => item !== already && item.status !== 'cancelled' && item.transparency !== 'transparent' &&
         !item.attendees?.some(a => a.self && a.responseStatus === 'declined'))) return {status:'conflict'};
 
-    const inserted = await request(base + '?conferenceDataVersion=1&sendUpdates=all', {
-      method:'POST', headers, body:JSON.stringify(event), signal:AbortSignal.timeout(15000),
+    if (call.generate && !createZoom) return {status:'zoom_unavailable'};
+    let reservation = resume ? already : null;
+    if (call.generate) {
+      const draft = {
+        id:event.id, start:event.start, end:event.end, visibility:'private',
+        summary:(booking.test ? '[TEST ONLY] ' : '') + 'Credify strategy call (pending Zoom)',
+        extendedProperties:{private:{...event.extendedProperties.private,zoomStage:'pending'}},
+      };
+      const reserve = await request(base + '?conferenceDataVersion=1&sendUpdates=none', {
+        method:'POST', headers, body:JSON.stringify(draft), signal:AbortSignal.timeout(10000),
+      });
+      if (reserve.status === 409) {
+        const other = await get('/' + event.id);
+        if (other.extendedProperties?.private?.zoomStage === 'pending') return {status:'zoom_pending'};
+        return existing(other,event);
+      }
+      if (!reserve.ok) throw new Error('Calendar reservation failed');
+      reservation = await reserve.json();
+      if (!reservation.etag || reservation.id !== event.id) throw new Error('Invalid calendar hold');
+      try {
+        const generated = callDetails('zoom',await createZoom(booking));
+        if (!generated?.url || !/^https:\/\/[^/]+\/j\/\d+/.test(generated.url)) throw new Error('Invalid guest link');
+        event.location = generated.url;
+      } catch {
+        return {status:'zoom_pending',calendar:reservation.htmlLink};
+      }
+    }
+    if (reservation) {
+      if (!reservation.etag) throw new Error('Calendar hold version unavailable');
+      event.extendedProperties.private.zoomStage = 'complete';
+    }
+    const destination = base + (reservation ? '/' + event.id : '') + '?conferenceDataVersion=1&sendUpdates=all';
+    const inserted = await request(destination, {
+      method:reservation ? 'PUT' : 'POST',
+      headers:reservation ? {...headers,'If-Match':reservation.etag} : headers,
+      body:JSON.stringify(event), signal:AbortSignal.timeout(12000),
     });
-    if (inserted.status === 409) return existing(await get('/' + event.id),event);
+    if (inserted.status === 409 || inserted.status === 412) return existing(await get('/' + event.id),event);
     if (!inserted.ok) throw new Error('Calendar insert failed');
     let created = await inserted.json();
     if (created.id !== event.id) throw new Error('Unexpected calendar response');

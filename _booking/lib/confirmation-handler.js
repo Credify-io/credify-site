@@ -6,7 +6,7 @@ const month = 30 * 86400;
 const cookie = (name,value,age) => `__Host-${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;
 const digest = text => createHash('sha256').update(text).digest('hex');
 
-export function confirmationHandler({ tokens, sendCode, schedule, now = () => Math.floor(Date.now()/1000) }) {
+export function confirmationHandler({ tokens, sendCode, schedule, autoZoom = false, now = () => Math.floor(Date.now()/1000) }) {
   const attempts = new Map();
   function limited(key, max) {
     const t = now();
@@ -48,9 +48,9 @@ export function confirmationHandler({ tokens, sendCode, schedule, now = () => Ma
       }
       if (!trusted) return reply('verify',401);
       const {name,email,business,phone,start} = booking;
-      if (action === 'review' || action === 'verify') return reply('ready',200,{name,email,business,phone,start});
+      if (action === 'review' || action === 'verify') return reply('ready',200,{name,email,business,phone,start,autoZoom});
       if (action !== 'confirm') return reply('invalid',400);
-      const call = callDetails(method,detail);
+      const call = callDetails(method,detail,autoZoom);
       if (!call) return reply('invalid_call',400);
       const result = await schedule(booking,call);
       return res.status(200).json(result);

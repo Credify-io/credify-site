@@ -61,5 +61,21 @@ Only an explicit confirmation POST schedules the requested 20 minutes.
 The server checks busy events on the primary calendar and uses a stable
 Google event ID per slot to handle duplicate confirmations. Calendar sends
 the guest invitation with the generated Meet link, phone arrangement or
-staff-provided Zoom URL. No funding details or applicant notes are included.
+Zoom guest link. No funding details or applicant notes are included.
 After booking, use Google Calendar to change or cancel an event.
+
+## Zoom scheduling
+
+`BOOKING_ZOOM` is a sensitive production JSON secret with accountId, clientId,
+clientSecret and host. The private Zoom Server-to-Server OAuth app needs only
+`meeting:write:meeting:admin`. The server always uses the configured host.
+With no credential configured the staff page asks for an existing Zoom link.
+
+After verification and explicit confirmation the service creates a private
+Calendar hold without guests. Only its creator schedules Zoom. The server
+uses the guest join URL to update the hold and invite the applicant. It
+does not send business details to Zoom or store the host start URL.
+If scheduling is interrupted, check the Zoom meeting list before retrying.
+Use the original approval page to paste the guest link to finish the hold,
+or choose another call type. When cancelling a confirmed call, update both
+Google Calendar and Zoom. The app has no Zoom cancellation permission.
