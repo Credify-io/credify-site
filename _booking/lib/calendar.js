@@ -143,9 +143,11 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
       reservation = await reserve.json();
       if (!reservation.etag || reservation.id !== event.id) throw new Error('Invalid calendar hold');
       try {
-        const generated = callDetails('zoom',await createZoom(booking));
+        const meeting = await createZoom(booking,event.id);
+        const generated = callDetails('zoom',meeting?.url || meeting);
         if (!generated?.url || !/^https:\/\/[^/]+\/j\/\d+/.test(generated.url)) throw new Error('Invalid guest link');
         event.location = generated.url;
+        if (meeting.binding) event.extendedProperties.private.credifyZoom = meeting.binding;
       } catch {
         return {status:'zoom_pending',calendar:reservation.htmlLink};
       }

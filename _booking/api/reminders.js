@@ -1,7 +1,18 @@
 import { reminderHandler, runReminders } from '../lib/reminders.js';
 import { send } from '../lib/mail.js';
+import { sync } from '../lib/zoom-runtime.js';
 
-export default reminderHandler(process.env.CRON_SECRET, () => runReminders({
-  oauth:JSON.parse(process.env.BOOKING_CALENDAR_OAUTH),
-  owner:process.env.BOOKING_SENDER, send,
-}));
+const oauth=JSON.parse(process.env.BOOKING_CALENDAR_OAUTH);
+export default reminderHandler(process.env.CRON_SECRET, async () => {
+  // A Zoom outage must not block unrelated reminders.
+  const counts=await runReminders({oauth,owner:process.env.BOOKING_SENDER,send});
+  if(sync) {
+    const result=await sync.retry(oauth);
+    if(result.completed) console.log('Zoom changes recovered',result.completed);
+    if(result.failed) {
+      console.error('Pending Zoom changes',result.failed);
+      counts.failed+=result.failed;
+    }
+  }
+  return counts;
+});

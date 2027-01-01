@@ -51,7 +51,7 @@ async function openings(get, now, current) {
   return availableSlots(events,now,current);
 }
 
-export function manageHandler({tokens,oauth,owner,notify,request=fetch,clock=Date.now}) {
+export function manageHandler({tokens,oauth,owner,notify,sync,request=fetch,clock=Date.now}) {
   const writing=new Set();
   return async function manage(req,res) {
     res.setHeader('Cache-Control','private, no-store');
@@ -81,6 +81,7 @@ export function manageHandler({tokens,oauth,owner,notify,request=fetch,clock=Dat
       const event=await get(path);
       if (!event || event.status==='cancelled') return respond('gone',410);
       const active=activeAppointment(event,clock(),owner);
+      if (active?.p.credifyZoomSync) return respond('sync_pending',202);
       if (!active || event.id!==grant.id || active.start!==grant.start*1000 ||
           active.p.credifyRequest!==grant.key || active.p.credifyApproved!==grant.revision) return respond('stale',409);
       const call=currentCall(event);
@@ -91,6 +92,12 @@ export function manageHandler({tokens,oauth,owner,notify,request=fetch,clock=Dat
       if (active.start<=clock()) return respond('expired',410);
       if (move && !slots.includes(start)) return respond('busy',409,{slots});
       if (move && (!call || Date.parse(event.end.dateTime)-active.start!==duration)) return respond('contact',409);
+
+      if (active.p.method==='zoom' && active.p.credifyZoom) {
+        if(!sync) return respond('unavailable',503);
+        const result=await sync.change(headers,event,move?start:0);
+        return res.status(result.status==='sync_pending'?202:200).json(result);
+      }
 
       const update=move ? {
         start:stamp(start),end:stamp(start+duration),

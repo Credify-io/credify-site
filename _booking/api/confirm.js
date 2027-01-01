@@ -6,10 +6,11 @@ import { confirmedCall } from '../lib/confirmed-call.js';
 import { deliverClientEmail } from '../lib/client-delivery.js';
 import { send } from '../lib/mail.js';
 
-const zoom = process.env.BOOKING_ZOOM ? zoomService(JSON.parse(process.env.BOOKING_ZOOM)) : null;
+const tokens = approvalTokens(process.env.BOOKING_APPROVAL_KEY);
+const zoom = process.env.BOOKING_ZOOM ? zoomService(JSON.parse(process.env.BOOKING_ZOOM),fetch,tokens) : null;
 const desk = 'Fund@getcredify.io';
 export default confirmationHandler({
-  tokens: approvalTokens(process.env.BOOKING_APPROVAL_KEY),
+  tokens,
   autoZoom: Boolean(zoom),
   schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom,
     async (booking,call,event) => deliverClientEmail(send, await confirmedCall(booking,call,event,desk))),

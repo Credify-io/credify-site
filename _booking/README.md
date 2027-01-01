@@ -67,8 +67,10 @@ After booking, use Google Calendar to change or cancel an event.
 ## Zoom scheduling
 
 `BOOKING_ZOOM` is a sensitive production JSON secret with accountId, clientId,
-clientSecret and host. The private Zoom Server-to-Server OAuth app needs only
-`meeting:write:meeting:admin`. The server always uses the configured host.
+clientSecret and host. The private Zoom Server-to-Server OAuth app requires
+`meeting:write:meeting:admin`, `meeting:read:meeting:admin`,
+`meeting:update:meeting:admin` and `meeting:delete:meeting:admin`.
+The server always uses the configured host.
 With no credential configured the staff page asks for an existing Zoom link.
 
 After verification and explicit confirmation the service creates a private
@@ -77,8 +79,10 @@ uses the guest join URL to update the hold and invite the applicant. It
 does not send business details to Zoom or store the host start URL.
 If scheduling is interrupted, check the Zoom meeting list before retrying.
 Use the original approval page to paste the guest link to finish the hold,
-or choose another call type. When cancelling a confirmed call, update both
-Google Calendar and Zoom. The app has no Zoom cancellation permission.
+or choose another call type. Only generated meetings with a private binding
+from the create response can be changed on Zoom. The encrypted binding is
+specific to the Google event, meeting number, Zoom UUID and configured host.
+Never store or log the host start URL.
 
 ## Final client email
 
@@ -137,5 +141,13 @@ stale changes. A move updates the original Google Calendar event in place,
 preserves its call details, resets the reminder timeline, and issues a new
 confirmation with fresh links. Older links no longer apply. A cancellation
 removes the event and ends reminders. Google Calendar sends guest updates.
-The Zoom grant only permits creation, so the separate Zoom schedule is not
-modified by these links.
+For automatically created Zoom calls, check the host, meeting identity and
+current time before accepting a change. A move reserves the new time on
+Calendar and updates the same Zoom meeting. A cancellation marks the
+event pending, deletes the Zoom meeting, verifies its absence, then removes
+the Calendar event. Reminders pause during sync. A private marker lets the
+minute job retry incomplete changes after a 90-second lease. Only the winner
+of a conditional calendar update sends the reschedule confirmation.
+If repeated failures appear in the scheduler logs, check the Zoom grant and
+both schedules. Pasted links, legacy calls without a binding and edits made
+directly in the provider dashboards require separate manual management.

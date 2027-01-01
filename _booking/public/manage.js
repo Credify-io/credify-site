@@ -106,6 +106,10 @@ async function run(action) {
         $('when').textContent='';
         finish('Link no longer valid','Open your most recent confirmation or reminder to manage your call.');
         break;
+      case 'sync_pending':
+        $('when').textContent='';
+        finish('Updating your call','We’re syncing Zoom and Google Calendar. Please check again in a few minutes. If the change is still pending, contact Credify.',true);
+        break;
       case 'contact':
         finish('Contact Credify','Please reply to your confirmation email for help changing this call.');
         break;

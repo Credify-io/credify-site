@@ -31,7 +31,7 @@ export function activeAppointment(event, now, owner) {
 
 export function dueReminder(event, now, owner) {
   const active = activeAppointment(event,now,owner);
-  if (!active || active.guest.responseStatus === 'declined') return null;
+  if (!active || active.p.credifyZoomSync || active.guest.responseStatus === 'declined') return null;
   const {guest,start,approved,test,p} = active;
   const minutes = offsets.find(n => {
     const due = start - n * minute;
