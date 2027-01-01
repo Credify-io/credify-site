@@ -17,18 +17,48 @@ export async function deskIdentity(tokens, booking, event) {
   return encoded?.length<=1024 ? {credifyContact:encoded} : {};
 }
 
-export async function fundingChange({event,from,to,email,test},tokens) {
-  const p = event.extendedProperties.private;
-  const contact = p.credifyContact && await tokens.open('desk-contact',p.credifyContact).catch(()=>null);
-  const {name,business} = contact?.id === event.id ? contact : {};
-  const moved = Boolean(to);
-  const start = display(to || from);
+function appointmentSlot(event,when) {
+  const start = display(when);
   const end = display(Date.parse(event.end.dateTime));
   const slot = {
     date:start.toFormat('cccc, LLLL d, yyyy'),
     time:start.toFormat('h:mm a')+' – '+end.toFormat('h:mm a'),
     minutes:start.hour*60+start.minute,
   };
+  return {slot,duration:Math.round(end.diff(start,'minutes').minutes)};
+}
+
+export async function cancellationReceipt({event,from,email,test}) {
+  const {slot,duration} = appointmentSlot(event,from);
+  const href = 'https://getcredify.io/apply/';
+  const label = 'Book another appointment';
+  const subject = (test?'[TEST ONLY] ':'') + 'Your Credify call on ' +
+    display(from).toFormat('LLL d') + ' has been cancelled';
+  const copy = 'We’ve cancelled your strategy call and stopped reminders for this appointment.';
+  const invite = 'When you’re ready, choose a new time that works for you.';
+  const design = await renderEmail({
+    slot,duration,subject,preview:slot.date+' · '+slot.time+' Eastern Time',
+    headline:['Call','cancelled.'],timeLabel:'Cancelled appointment',
+    content:`<p style="margin:0 0 16px">${copy}</p>
+      <p style="margin:0 0 24px">${invite}</p>
+      ${button(href,label)}
+      <p class="muted" style="margin:20px 0 0;font-size:14px;line-height:20px;color:#6e6e73">Questions? Reply to this email.</p>`,
+    footer:'Credify &nbsp;&middot;&nbsp; <a class="link" href="https://getcredify.io/" style="color:#0066cc;text-decoration:none">getcredify.io</a>',
+  });
+  return {
+    to:{address:email},replyTo:desk,subject,...design,
+    text:[copy,slot.date,slot.time+' Eastern Time',invite,label,href,'Questions? Reply to this email.'].join('\n\n'),
+    headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},
+    disableFileAccess:true,disableUrlAccess:true,
+  };
+}
+
+export async function fundingChange({event,from,to,email,test},tokens) {
+  const p = event.extendedProperties.private;
+  const contact = p.credifyContact && await tokens.open('desk-contact',p.credifyContact).catch(()=>null);
+  const {name,business} = contact?.id === event.id ? contact : {};
+  const moved = Boolean(to);
+  const {slot,duration} = appointmentSlot(event,to || from);
   const previous = display(from).toFormat('ccc, LLL d, yyyy · h:mm a')+' ET';
   const change = moved ? 'rescheduled' : 'cancelled';
   const method = methods[p.method] || 'Strategy call';
@@ -41,7 +71,7 @@ export async function fundingChange({event,from,to,email,test},tokens) {
   const summary = moved ? 'Reminders will follow the new time.' : 'This time is available again. Reminders have stopped.';
   const design = await renderEmail({
     slot,subject,preview:`${method} · ${slot.date} · ${slot.time} ET`,
-    duration:Math.round(end.diff(start,'minutes').minutes),
+    duration,
     headline:['Call',moved?'moved.':'cancelled.'],
     timeLabel:moved?'New appointment time':'Cancelled appointment',
     content:`<table ${table} width="100%" style="table-layout:fixed"><tr>
@@ -68,8 +98,16 @@ export async function fundingChange({event,from,to,email,test},tokens) {
   };
 }
 
-export function deskNotifier({tokens,owner,send,waitUntil}) {
+export function changeNotifier({tokens,owner,send,waitUntil}) {
   return change => {
+    // Keep the two deliveries independent after the calendar change commits.
+    if (change.to === 0) {
+      const receipt = async () => {
+        const accepted = await deliverClientEmail(send,await cancellationReceipt(change));
+        if (!accepted) throw Error('Client mailbox did not accept the receipt');
+      };
+      waitUntil(receipt().catch(()=>console.error('Client cancellation receipt failed')));
+    }
     const task = async () => {
       const message = await fundingChange(change,tokens);
       // Self-addressed alias mail needs its primary mailbox copied for Inbox visibility.

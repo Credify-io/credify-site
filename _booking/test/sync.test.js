@@ -64,9 +64,9 @@ async function fixture(){
   assert.equal((await schedule(booking,callDetails('zoom','',true))).status,'confirmed');
   const notify=async(b,c,e)=>{state.notices.push({b,c,e});return true;};
   const connect=zoomManager(config,tokens,request);
-  const notifyDesk=change=>state.desk.push(change);
-  const sync=zoomSync({owner,connect,notify,notifyDesk,clock,request});
-  const handle=manageHandler({tokens,owner,notify,notifyDesk,clock,request,sync,oauth:{}});
+  const notifyChange=change=>state.desk.push(change);
+  const sync=zoomSync({owner,connect,notify,notifyChange,clock,request});
+  const handle=manageHandler({tokens,owner,notify,notifyChange,clock,request,sync,oauth:{}});
   async function act(action,target){
     const links=await clientLinks(tokens,state.event);
     const token=new URL(links[action]).hash.substring(1);

@@ -33,7 +33,7 @@ function fixture(event=sample()) {
     return Response.json(event);
   };
   const handle=manageHandler({tokens,request,clock:()=>now,owner,oauth:{},
-    notifyDesk:change=>desk.push(change),
+    notifyChange:change=>desk.push(change),
     notify:async(b,c,e)=>{mail.push(await confirmedCall(b,c,e,'Fund@getcredify.io',null,tokens)); return true;}});
   const run=async(link,action,start,opts={})=>{
     const token=new URL(link).hash.slice(1);

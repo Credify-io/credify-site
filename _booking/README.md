@@ -163,3 +163,8 @@ The service retries an explicit temporary SMTP rejection once. Check logs
 for "Funding desk change notification failed" if delivery fails. A mail
 failure leaves the calendar change intact. Direct calendar edits do not
 trigger these messages.
+
+After a client cancellation, the same completion handler independently
+sends a receipt to the verified guest. It links to the public booking form
+and contains no previous meeting or management links. Check logs for
+"Client cancellation receipt failed" if the client reports a missing email.

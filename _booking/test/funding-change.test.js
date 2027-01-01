@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
 import {approvalTokens} from '../lib/approval.js';
-import {deskIdentity, fundingChange, deskNotifier} from '../lib/funding-change.js';
+import {deskIdentity, fundingChange, changeNotifier} from '../lib/funding-change.js';
 import {eventFor} from '../lib/calendar.js';
 
 const from=Date.UTC(2027,0,6,15,30),to=Date.UTC(2027,0,7,19);
@@ -57,7 +57,7 @@ test('the desk gets one retry for temporary rejection and no retries for ambiguo
       if(calls.length===1) throw Object.assign(Error(email),{responseCode:code});
       return {accepted:['fund@getcredify.io']};
     };
-    deskNotifier({tokens,owner,send,waitUntil:p=>tasks.push(p)})(change);
+    changeNotifier({tokens,owner,send,waitUntil:p=>tasks.push(p)})(change);
     assert.equal(tasks.length,1);
     await tasks[0];
     assert.equal(calls.length,code===450?2:1);
@@ -66,4 +66,30 @@ test('the desk gets one retry for temporary rejection and no retries for ambiguo
   }
   assert.equal(log.mock.callCount(),2);
   assert.ok(!log.mock.calls.some(x=>JSON.stringify(x.arguments).includes(email)));
+});
+
+test('a cancellation sends a separate, private rebooking receipt even if desk delivery fails',async t=>{
+  const log=t.mock.method(console,'error',()=>{});
+  for (const failed of [null,email,'Fund@getcredify.io']) {
+    const tasks=[],messages=[];
+    const send=async m=>{
+      messages.push(m);
+      if (failed===m.to.address) throw Error('mail unavailable');
+      return {accepted:[m.to.address]};
+    };
+    changeNotifier({tokens,owner,send,waitUntil:p=>tasks.push(p)})({...change,from:to,to:0});
+    await Promise.all(tasks);
+    assert.deepEqual(messages.map(m=>m.to.address).sort(),['Fund@getcredify.io',email]);
+    const receipt=messages.find(m=>m.to.address===email);
+    assert.equal(receipt.replyTo,'Fund@getcredify.io');
+    assert.equal(receipt.bcc,undefined);
+    assert.equal(receipt.subject,'Your Credify call on Jan 7 has been cancelled');
+    for(const part of [receipt.html,receipt.text]){
+      for(const item of ['January 7, 2027','2:00 PM – 2:20 PM','Eastern Time','Book another appointment','https://getcredify.io/apply/']) assert.ok(part.includes(item));
+      assert.doesNotMatch(part,/manage\.html|confirm\.html|google\.com|zoom\.us|Pine|private intake/);
+    }
+    assert.ok(receipt.html.includes('cid:'+receipt.attachments[0].cid));
+    assert.ok(receipt.html.includes('href="https://getcredify.io/apply/"'));
+  }
+  assert.equal(log.mock.callCount(),2);
 });
