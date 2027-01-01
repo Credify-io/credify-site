@@ -345,15 +345,15 @@
       }
       // Contact details travel in sessionStorage, not the URL, so they stay out
       // of browser history and server logs.
-      const contact = {};
+      const contact = { amount: amountInput.value, expires: Date.now() + 60_000 };
       ['name', 'email', 'phone'].forEach((key) => {
         contact[key] = document.getElementById('c-' + key).value.trim();
       });
       announceSubmitted('capture-form');
       try { sessionStorage.setItem('credify:contact', JSON.stringify(contact)); } catch (err) { /* storage blocked: /apply/ just starts blank */ }
-      window.location.href = '/apply/' +
-        (amountInput.value ? '?amount=' + encodeURIComponent(amountInput.value) : '');
+      window.location.href = '/apply/';
     });
+    capture.querySelector('button[type="submit"]').disabled = false;
   }
 
   // ---------- Sticky mobile CTA (appears once the hero scrolls out) ----------
@@ -409,18 +409,22 @@
       '3:00 PM', '3:30 PM', '4:00 PM', '4:30 PM'
     ];
     const days = [];
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    for (let i = 0; i < 14; i++) {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i + 1); // start tomorrow
-      const dow = d.getDay();
-      const isWeekend = (dow === 0 || dow === 6);
-      const dateStr = d.toISOString().slice(0, 10);
+    // Pick by the desk's civil date, including around DST and New Year.
+    const easternToday = () => {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric'
+      }).formatToParts(new Date());
+      const part = type => Number(parts.find(p => p.type === type).value);
+      return Date.UTC(part('year'), part('month') - 1, part('day'));
+    };
+    const today = easternToday();
+    for (let i = 1; i <= 14; i++) {
+      const d = new Date(today + i * 86_400_000);
+      const dow = d.getUTCDay();
       days.push({
-        date: d, dateStr,
-        dow: DOW[dow], day: d.getDate(), mo: MO[d.getMonth()],
-        isWeekend
+        date: d, dateStr: d.toISOString().slice(0, 10),
+        dow: DOW[dow], day: d.getUTCDate(), mo: MO[d.getUTCMonth()],
+        isWeekend: dow === 0 || dow === 6
       });
     }
 
@@ -517,10 +521,15 @@
     setIfParam('industry', 'f-industry');
     setIfParam('amount', 'f-amount');
     try {
-      const contact = JSON.parse(sessionStorage.getItem('credify:contact')) || {};
-      document.getElementById('f-fname').value = contact.name || '';
-      document.getElementById('f-email').value = contact.email || '';
-      document.getElementById('f-phone').value = contact.phone || '';
+      const raw = sessionStorage.getItem('credify:contact');
+      sessionStorage.removeItem('credify:contact');
+      const contact = JSON.parse(raw);
+      if (contact && contact.expires > Date.now()) {
+        document.getElementById('f-fname').value = contact.name || '';
+        document.getElementById('f-email').value = contact.email || '';
+        document.getElementById('f-phone').value = contact.phone || '';
+        if (contact.amount) document.getElementById('f-amount').value = contact.amount;
+      }
     } catch (err) { /* storage blocked or unreadable: leave the fields blank */ }
 
     const submitBtn = form.querySelector('.btn-book');
@@ -540,30 +549,106 @@
       return lead;
     };
 
-    // Resolves only when the delivery service confirms it accepted the lead.
+    // Keep the client and downstream booking rules aligned. The receiver
+    // validates independently after opening the envelope.
+    const limits = {
+      Name: 120, Business: 180, Role: 100, Industry: 100, Email: 254, Phone: 45,
+      'Requested time': 60, 'Capital range': 80, 'Annual revenue': 80,
+      'Time in business': 80, Situation: 3000
+    };
+    const validLead = lead => {
+      if (form.querySelector('[data-lead="website"]').value) return false;
+      if (!lead.Name || !lead.Business || !lead.Email) return false;
+      if (!/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(lead.Email)) return false;
+      const local = lead.Email.split('@')[0];
+      if (local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+      return Object.entries(lead).every(([k, v]) =>
+        Object.hasOwn(limits, k) && v.length <= limits[k] &&
+        !/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/.test(v) &&
+        (k === 'Situation' || !/[\r\n]/.test(v)));
+    };
+
+    // Encrypt before leaving the browser. The TLS relay can carry only the sealed envelope.
+    const receiver = 'https://crm.getcredify.io/direct/intake/v1';
+    const recipientKey = 'MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA6KZ0lLhhM5I5osVPTqMQ3qKVsVBZ99GmnlaGcb9HXb8woQFmRRAYkyJ4JbvaAjtEkMDqrhc6uzIScucTu/AxFGJjmlOAUl1gOOHdO+4dszkENCUoxWlES9xWEF9yqNlqsJqHGTgZjr+mU9bBp5knkkLIStOPg6FayMqcVzpDsO7vMaOOphET5saoU8FLQ+qK1PBvRFAg5+Ei2viSSglzrLe9VuG+IlO9ISNmhond5oEHWVzC5qYbz1EbXXLAEVvesE7Bt8O2thvekEVHfE0CeohaHR0LLSX6h1WiUy/gphzenuCqe7bRMYrmawgwcFEXNYUN1YCH3vxQ0F436irli8A+mmVUgpQxAWC8vrmm1KYpmXEw/4mqgHnkVPqrNptg1ljd2BgldsHl1IayJMb6FNVRLQ7t7qny1LMyemnApGwmvb75HQgUHfQehZCoGqsFZmPRpnajATb1p6n68M8ir7J5twZPUbouSwMbQRG6p8RuHhbARHh9LyMzbFLvaMfFAgMBAAE=';
+    const encode = value => new TextEncoder().encode(value);
+    const base64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+    const seal = async payload => {
+      const id = crypto.randomUUID();
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const publicKey = await crypto.subtle.importKey('spki',
+        Uint8Array.from(atob(recipientKey), c => c.charCodeAt(0)),
+        { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['wrapKey']);
+      const aes = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt']);
+      const key = await crypto.subtle.wrapKey('raw', aes, publicKey, 'RSA-OAEP');
+      const data = await crypto.subtle.encrypt({
+        name: 'AES-GCM', iv, additionalData: encode(id), tagLength: 128
+      }, aes, payload);
+      return { id, key: base64(key), iv: base64(iv), data: base64(data) };
+    };
+
+    // A lost response must retry the identical bytes and ID. Keep encrypted
+    // requests briefly in the tab, with a memory fallback for blocked storage.
+    const cacheKey = 'credify:sealed:v1';
+    const ttl = 30 * 60_000;
+    let recent = [];
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(cacheKey));
+      if (Array.isArray(cached)) recent = cached.slice(0, 3);
+    } catch { /* storage unavailable */ }
+    const remember = entries => {
+      recent = entries;
+      try {
+        if (entries.length) sessionStorage.setItem(cacheKey, JSON.stringify(entries));
+        else sessionStorage.removeItem(cacheKey);
+      } catch { /* memory still covers retries on this page */ }
+    };
+    const fingerprint = async (payload, body) =>
+      base64(await crypto.subtle.digest('SHA-256', encode(JSON.stringify([payload, body]))));
+    const prepare = async lead => {
+      const payload = JSON.stringify(lead);
+      const now = Date.now();
+      recent = recent.filter(item => item && item.until > now && item.until <= now + ttl);
+      for (const item of recent) {
+        if (typeof item.body === 'string' && item.signature === await fingerprint(payload, item.body)) {
+          return item.body;
+        }
+      }
+      const body = JSON.stringify(await seal(encode(payload)));
+      const signature = await fingerprint(payload, body);
+      remember([{ body, signature, until: now + ttl }, ...recent].slice(0, 3));
+      return body;
+    };
+
     const sendLead = async (lead) => {
+      if (form.dataset.endpoint !== receiver) throw new Error('delivery');
+      const body = await prepare(lead);
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
       try {
-        const res = await fetch(form.dataset.endpoint, {
+        const res = await fetch(receiver, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(lead),
-          credentials: 'omit',
-          redirect: 'error',
-          referrerPolicy: 'no-referrer',
-          signal: ctrl.signal
+          body, credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+          cache: 'no-store', signal: ctrl.signal
         });
         if (res.status === 429) throw new Error('rate-limit');
-        if (!res.ok || (await res.json()).success !== true) throw new Error('delivery');
+        if (res.status !== 200 && res.status !== 201) throw new Error('delivery');
+        const ack = await res.json();
+        if (ack?.success !== true || ack.receipt !== JSON.parse(body).id ||
+            Object.keys(ack).length !== 2) throw new Error('delivery');
+        remember([]);
       } finally {
         clearTimeout(timer);
       }
     };
 
+    let locked = [];
     const setSending = (on) => {
       sending = on;
-      submitBtn.disabled = on;
+      if (on) locked = [...form.elements].filter(el => !el.disabled);
+      locked.forEach(el => { el.disabled = on; });
+      if (!on) locked = [];
       submitLabel.textContent = on ? 'Sending…' : idleLabel;
     };
 
@@ -576,7 +661,17 @@
         return;
       }
       // Browsers skip hidden inputs during validation, so check the time here.
-      if (!slotInput.value) {
+      const selectedDay = dayTrack.querySelector('.is-active');
+      if (slotInput.value && (!selectedDay || Date.parse(selectedDay.dataset.dateStr) <= easternToday())) {
+        slotInput.value = '';
+        slotHint.classList.add('is-error');
+        slotHintText.textContent = 'Please choose another day and time.';
+        dayTrack.scrollIntoView({ block: 'center' });
+        return;
+      }
+      const selectedTime = slotGrid.querySelector('.is-active');
+      if (!selectedTime || !selectedDay || slotInput.value !==
+          selectedDay.getAttribute('aria-label').replace(' ', ', ') + ' · ' + selectedTime.textContent + ' ET') {
         slotHint.classList.add('is-error');
         slotHintText.textContent = 'Please choose a time to continue.';
         slotGrid.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -585,6 +680,11 @@
         return;
       }
       const lead = readLead();
+      if (!validLead(lead)) {
+        submitError.textContent = 'Please check your name, business, email and the other details you entered.';
+        submitError.hidden = false;
+        return;
+      }
       setSending(true);
       try {
         await sendLead(lead);

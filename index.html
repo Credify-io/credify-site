@@ -42,7 +42,7 @@
 }
 </script>
 <script src="/js/boot.js?v=touch22" defer></script>
-<script src="/js/site.js?v=book25" defer></script>
+<script src="/js/site.js?v=direct1" defer></script>
 <script src="/js/card-film.js?v=stack24" type="module"></script>
 <script src="/js/card-closing.js" type="module"></script>
 <script src="/js/analytics.js" defer></script>
@@ -749,19 +749,19 @@
       <h2 id="capture-h2" class="path-h2"><em>Start</em> your file.</h2>
       <p class="sec-sub-center">Four fields, then pick a time to talk. No credit pull.</p>
     </div>
-    <form id="capture-form" class="capture-shell reveal" novalidate>
+    <form id="capture-form" action="/apply/" class="capture-shell reveal" novalidate>
       <div class="capture-grid">
         <div class="field">
           <label class="field-label" for="c-name">Your name <span class="req">*</span></label>
-          <input class="field-input" id="c-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
+          <input class="field-input" id="c-name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
         </div>
         <div class="field">
           <label class="field-label" for="c-email">Email <span class="req">*</span></label>
-          <input class="field-input" id="c-email" name="email" type="email" autocomplete="email" placeholder="alex@company.com" required />
+          <input class="field-input" id="c-email" type="email" autocomplete="email" placeholder="alex@company.com" required />
         </div>
         <div class="field">
           <label class="field-label" for="c-phone">Phone <span class="opt">optional</span></label>
-          <input class="field-input" id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
+          <input class="field-input" id="c-phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
         </div>
         <div class="field">
           <span class="field-label" id="c-amount-label">How much do you need? <span class="opt">tap one</span></span>
@@ -772,7 +772,7 @@
             <button type="button" class="amount-chip" data-value="$1M – $2.5M">$1M+</button>
             <button type="button" class="amount-chip" data-value="$5M+">$5M+</button>
           </div>
-          <input type="hidden" id="c-amount" name="amount" />
+          <input type="hidden" id="c-amount" />
         </div>
       </div>
       <div class="capture-foot">
@@ -780,7 +780,8 @@
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
           No credit pull to talk
         </span>
-        <button type="submit" class="btn-book">
+        <noscript><a href="/apply/">Continue to the request form</a></noscript>
+        <button type="submit" class="btn-book" disabled>
           Get My Options
         </button>
       </div>
