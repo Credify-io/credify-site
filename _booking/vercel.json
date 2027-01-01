@@ -10,6 +10,10 @@
     "api/confirm.js": {
       "maxDuration": 120,
       "includeFiles": "lib/clocks/*.png"
+    },
+    "api/reminders.js": {
+      "maxDuration": 120,
+      "includeFiles": "lib/clocks/*.png"
     }
   },
   "headers": [
@@ -33,6 +37,12 @@
           "value": "nosniff"
         }
       ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/reminders",
+      "schedule": "* * * * *"
     }
   ]
 }

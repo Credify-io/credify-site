@@ -91,3 +91,33 @@ send another message. If a Meet link is still pending after polling or SMTP
 acceptance cannot be verified, the staff page prompts manual follow-up.
 The event remains booked. Later edits in Google Calendar do not trigger
 another branded confirmation.
+
+## Automatic reminders
+
+Vercel runs `GET /api/reminders` every minute in production. Set a random
+`CRON_SECRET` as a sensitive production environment variable before deploying.
+Requests without the scheduler's matching bearer token are rejected. The job
+uses the same Calendar grant and mail sender as the approval service.
+
+Only final events created by this booking service with the private
+`credifyReminders=v1` marker are eligible. No separate client database or
+scheduled copy of the meeting link is used. The job checks the current
+calendar event, its organizer, the original guest and their RSVP. It
+excludes cancelled, declined and recurring calls, removed guests, incomplete
+Zoom holds, stale requests and non-Credify events. Keep the phone instruction
+in the event description, or the Zoom guest link in the location field.
+Meet uses the current Calendar conference link. Preserve the event when
+rescheduling. A replacement event created by hand is not enrolled.
+
+The offsets are 24 hours, 6 hours, 3 hours, 1 hour, 30 minutes and 5 minutes
+before the current start. Elapsed-time calculations use the event instant.
+Email times use America/New_York. The scheduler skips deadlines before
+approval and allows up to two additional minute ticks for a delayed trigger.
+There is no bulk catch-up after an outage.
+
+A conditional Calendar update claims each interval for that start time using
+the event version before sending. The private claim prevents parallel sends.
+It records the attempt, not proof of inbox delivery. Explicit temporary SMTP
+rejections retry once. An ambiguous failure is not automatically replayed.
+Check Vercel logs for 5xx responses on /api/reminders and the sender's inbox
+for delivery notices. Logs contain aggregate counts, not contact details.

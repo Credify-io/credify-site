@@ -30,21 +30,28 @@ function instructions(call, event, replyTo) {
   };
 }
 
-export async function confirmedCall(booking, call, event, replyTo) {
+export async function confirmedCall(booking, call, event, replyTo, reminderMinutes = null) {
   const start = DateTime.fromISO(event.start.dateTime,{zone,locale:'en-US'});
   const end = DateTime.fromISO(event.end.dateTime,{zone,locale:'en-US'});
   if (event.status !== 'confirmed' || start.toSeconds() !== booking.start ||
-      end.toSeconds() !== booking.start + 1200) throw new Error('Unconfirmed time');
+      !end.isValid || end <= start || (!reminderMinutes && end.toSeconds() !== booking.start + 1200)) throw new Error('Unconfirmed time');
   const date = start.toFormat('cccc, LLLL d, yyyy');
   const time = start.toFormat('h:mm a') + ' – ' + end.toFormat('h:mm a');
   const slot = {date,time,minutes:start.hour * 60 + start.minute};
   const { title, copy, href, label } = instructions(call,event,replyTo);
-  const subject = (booking.test ? '[TEST ONLY] ' : '') + 'Your Credify call is confirmed for ' +
-    start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET';
+  const countdown = reminderMinutes >= 60
+    ? (reminderMinutes / 60) + (reminderMinutes === 60 ? ' hour' : ' hours')
+    : reminderMinutes + ' minutes';
+  const duration = Math.round(end.diff(start,'minutes').minutes);
+  const subject = (booking.test ? '[TEST ONLY] ' : '') + (reminderMinutes
+    ? 'Your Credify call starts in ' + countdown + ' · ' + start.toFormat('LLL d, h:mm a') + ' ET'
+    : 'Your Credify call is confirmed for ' + start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET');
   const help = 'Need to reschedule? Reply to this email.';
   const design = await renderEmail({
     slot, subject, preview:`${title} · ${date} · ${time} Eastern Time`,
-    headline:['You’re','booked.'], timeLabel:'Confirmed time',
+    headline:reminderMinutes ? ['Call','reminder.'] : ['You’re','booked.'],
+    timeLabel:reminderMinutes ? 'Starting in ' + countdown : 'Confirmed time',
+    duration,
     content:`<h2 style="margin:0 0 8px;font-size:19px;line-height:24px;font-weight:600">${title}</h2>
       <p style="margin:0 0 24px">${escapeHTML(copy)}</p>
       ${button(href,label)}
@@ -53,7 +60,7 @@ export async function confirmedCall(booking, call, event, replyTo) {
   });
   return {
     to:{address:booking.email}, replyTo, subject, ...design,
-    text:['Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
+    text:[reminderMinutes ? 'Your Credify strategy call starts in ' + countdown + '.' : 'Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
       title + '\n' + copy, call.method === 'phone' ? 'Reply to update your phone number.' : href,help].join('\n\n'),
     headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},
     disableFileAccess:true, disableUrlAccess:true,

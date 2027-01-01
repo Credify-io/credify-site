@@ -29,7 +29,7 @@ export function eventFor(booking, call) {
   const stamp = seconds => ({dateTime: DateTime.fromSeconds(seconds, {zone}).toISO({suppressMilliseconds:true}), timeZone: zone});
   // Every attempt to book the same slot uses one Google event ID, even when
   // concurrent requests hit different instances. Keep self-tests separate.
-  const id = 'cf' + hash('credify-strategy-' + (test ? 'test-' : '') + start);
+  const id = bookingId(start,test);
   const label = test ? '[TEST ONLY] ' : '';
   const description = label + 'Your 20-minute Credify strategy call is confirmed. ';
   const event = {
@@ -37,7 +37,7 @@ export function eventFor(booking, call) {
     start: stamp(start), end: stamp(start + 1200),
     attendees:[{email}], visibility:'private', guestsCanInviteOthers:false,
     guestsCanModify:false, guestsCanSeeOtherGuests:false,
-    extendedProperties:{private:{credifyRequest:hash(start + ':' + email.toLowerCase()), method:call.method}},
+    extendedProperties:{private:{credifyRequest:bookingKey(start,email), method:call.method}},
   };
   if (call.method === 'meet') {
     event.description = description + 'Join using the Google Meet link in this invitation.';
@@ -63,16 +63,28 @@ function existing(event, expected) {
   return {status:pending ? 'check_meet' : 'existing', method, calendar:event.htmlLink};
 }
 
+export async function calendarHeaders(oauth, request = fetch) {
+  const auth = await request('https://oauth2.googleapis.com/token', {
+    method:'POST', body:new URLSearchParams({...oauth,grant_type:'refresh_token'}), signal:AbortSignal.timeout(8000),
+  });
+  if (!auth.ok) throw new Error('Calendar sign-in unavailable');
+  const {access_token} = await auth.json();
+  if (!access_token) throw new Error('Calendar sign-in unavailable');
+  return {Authorization:'Bearer ' + access_token, 'Content-Type':'application/json'};
+}
+
+export function bookingKey(start,email) {
+  return hash(start + ':' + email.toLowerCase());
+}
+
+export function bookingId(start,test) {
+  return 'cf' + hash('credify-strategy-' + (test ? 'test-' : '') + start);
+}
+
 export function calendarService(oauth, request = fetch, createZoom = null, notify = null) {
   return async function schedule(booking, call) {
     const event = eventFor(booking, call);
-    const auth = await request('https://oauth2.googleapis.com/token', {
-      method:'POST', body:new URLSearchParams({...oauth,grant_type:'refresh_token'}), signal:AbortSignal.timeout(8000),
-    });
-    if (!auth.ok) throw new Error('Calendar sign-in unavailable');
-    const {access_token} = await auth.json();
-    if (!access_token) throw new Error('Calendar sign-in unavailable');
-    const headers = {Authorization:'Bearer ' + access_token, 'Content-Type':'application/json'};
+    const headers = await calendarHeaders(oauth,request);
     const get = async path => {
       const response = await request(base + path,{headers,signal:AbortSignal.timeout(8000)});
       if (!response.ok) throw new Error('Calendar lookup failed');
@@ -126,6 +138,10 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
       if (!reservation.etag) throw new Error('Calendar hold version unavailable');
       event.extendedProperties.private.zoomStage = 'complete';
     }
+    // Only a final event, never a private Zoom hold, can trigger reminders.
+    Object.assign(event.extendedProperties.private, {
+      credifyReminders:'v1', credifyStart:String(booking.start), credifyApproved:String(Date.now()),
+    });
     const destination = base + (reservation ? '/' + event.id : '') + '?conferenceDataVersion=1&sendUpdates=all';
     const inserted = await request(destination, {
       method:reservation ? 'PUT' : 'POST',

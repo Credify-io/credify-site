@@ -20,13 +20,13 @@ export function button(href, label) {
 
 // The frame only receives a resolved picker slot and template fragments.
 // Each message builds its own content and sets its own recipients.
-export async function renderEmail({ slot, subject, preview, headline, timeLabel, content, footer }) {
+export async function renderEmail({ slot, subject, preview, headline, timeLabel, content, footer, duration = 20 }) {
   const { date, time, minutes } = slot;
   const zoneLabel = time.includes(' – ') ? '<span style="display:inline-block">Eastern Time</span>' : 'Eastern Time';
   const weekdayEnd = date.indexOf(', ') + 1;
   let clock;
   try {
-    clock = await readFile(new URL('./clocks/' + minutes + '.png', import.meta.url));
+    if (minutes >= 540 && minutes <= 990 && minutes % 30 === 0) clock = await readFile(new URL('./clocks/' + minutes + '.png', import.meta.url));
   } catch {
     // An unavailable illustration should never prevent delivery.
     console.warn('Booking clock unavailable');
@@ -77,7 +77,7 @@ export async function renderEmail({ slot, subject, preview, headline, timeLabel,
           <table ${table} width="100%">
             <tr>
               <td style="font-family:${font};font-weight:600;font-size:19px;line-height:24px;letter-spacing:-0.4px"><a style="color:#f5f5f7;text-decoration:none" href="https://getcredify.io/">Credify</a></td>
-              <td align="right" style="font-family:${font};font-weight:400;font-size:14px;line-height:20px;color:#a1a1a6">Strategy call &nbsp;&middot;&nbsp; 20 min</td>
+              <td align="right" style="font-family:${font};font-weight:400;font-size:14px;line-height:20px;color:#a1a1a6">Strategy call &nbsp;&middot;&nbsp; ${duration} min</td>
             </tr>
           </table>
           <table ${table} width="100%">
