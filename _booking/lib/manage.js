@@ -51,7 +51,7 @@ async function openings(get, now, current) {
   return availableSlots(events,now,current);
 }
 
-export function manageHandler({tokens,oauth,owner,notify,sync,request=fetch,clock=Date.now}) {
+export function manageHandler({tokens,oauth,owner,notify,notifyDesk,sync,request=fetch,clock=Date.now}) {
   const writing=new Set();
   return async function manage(req,res) {
     res.setHeader('Cache-Control','private, no-store');
@@ -110,9 +110,13 @@ export function manageHandler({tokens,oauth,owner,notify,sync,request=fetch,cloc
       if (response.status===412) return respond('changed',409);
       if ([404,410].includes(response.status)) return respond('gone',410);
       if (!response.ok) throw Error('Calendar update failed');
-      if (!move) return respond('cancelled');
+      if (!move) {
+        notifyDesk?.({event,from:active.start,to:0,email:active.guest.email,test:active.test});
+        return respond('cancelled');
+      }
       const saved=await response.json();
       if(saved.id!==grant.id || saved.status!=='confirmed' || Date.parse(saved.start.dateTime)!==start) throw Error('Calendar edit unverified');
+      notifyDesk?.({event:saved,from:active.start,to:start,email:active.guest.email,test:active.test});
       const booking={start:start/1000,email:active.guest.email,test:active.test};
       let emailSent=false;
       try {emailSent=await notify(booking,call,saved)===true;} catch { /* Keep the saved appointment. */ }

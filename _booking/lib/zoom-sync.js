@@ -10,7 +10,7 @@ const lease=90_000;
 
 // Save the operation on the private organizer copy before modifying Zoom.
 // A lost network response can then be recovered by the next scheduler pass.
-export function zoomSync({connect,owner,notify,request=fetch,clock=Date.now}) {
+export function zoomSync({connect,owner,notify,notifyDesk,request=fetch,clock=Date.now}) {
   async function edit(headers,event,change,updates='none') {
     const url=base+'/'+event.id+'?sendUpdates='+updates+(change?'&conferenceDataVersion=1':'');
     const response=await request(url,{
@@ -32,6 +32,8 @@ export function zoomSync({connect,owner,notify,request=fetch,clock=Date.now}) {
       const remote=await meeting.apply(from,to);
       if(!to) {
         if(remote!==null || !await edit(headers,event,null,'all')) return pending;
+        const active=activeAppointment(event,0,owner);
+        if (active) notifyDesk?.({event,from,to,email:active.guest.email,test:active.test});
         return {status:'cancelled',zoomSynced:true};
       }
       if(remote?.start!==to || !remote.url) return pending;
@@ -43,6 +45,7 @@ export function zoomSync({connect,owner,notify,request=fetch,clock=Date.now}) {
       if(!saved) return pending;
       const live=activeAppointment(saved,clock(),owner);
       if(!live || live.start!==to || saved.location!==remote.url) return {status:'contact'};
+      notifyDesk?.({event:saved,from,to,email:live.guest.email,test:live.test});
       let emailSent=false;
       try {
         emailSent=await notify({email:live.guest.email,start:to/1000,test:live.test},

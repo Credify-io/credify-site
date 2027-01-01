@@ -13,7 +13,7 @@ export default confirmationHandler({
   tokens,
   autoZoom: Boolean(zoom),
   schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom,
-    async (booking,call,event) => deliverClientEmail(send, await confirmedCall(booking,call,event,desk))),
+    async (booking,call,event) => deliverClientEmail(send, await confirmedCall(booking,call,event,desk)), tokens),
 
   async sendCode(pin) {
     const info = await send({

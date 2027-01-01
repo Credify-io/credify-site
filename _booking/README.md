@@ -151,3 +151,15 @@ of a conditional calendar update sends the reschedule confirmation.
 If repeated failures appear in the scheduler logs, check the Zoom grant and
 both schedules. Pasted links, legacy calls without a binding and edits made
 directly in the provider dashboards require separate manual management.
+
+### Internal change notifications
+
+After a client reschedules or cancels through the booking links, send one
+branded update to Fund@getcredify.io with the verified guest as Reply-To.
+For managed Zoom meetings, wait for both schedules to agree, including on
+recovery. New approvals store an encrypted name and business on the private
+organizer copy for identification. Older events fall back to the guest email.
+The service retries an explicit temporary SMTP rejection once. Check logs
+for "Funding desk change notification failed" if delivery fails. A mail
+failure leaves the calendar change intact. Direct calendar edits do not
+trigger these messages.

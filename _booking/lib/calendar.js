@@ -1,3 +1,4 @@
+import { deskIdentity } from './funding-change.js';
 import { createHash } from 'node:crypto';
 import { DateTime } from 'luxon';
 import { zone } from './approval.js';
@@ -81,7 +82,7 @@ export function bookingId(start,test,generation = 0) {
   return 'cf' + hash('credify-strategy-' + (test ? 'test-' : '') + start + (generation ? '-' + generation : ''));
 }
 
-export function calendarService(oauth, request = fetch, createZoom = null, notify = null) {
+export function calendarService(oauth, request = fetch, createZoom = null, notify = null, tokens = null) {
   return async function schedule(booking, call) {
     const event = eventFor(booking, call);
     const headers = await calendarHeaders(oauth,request);
@@ -158,6 +159,7 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
     }
     // Only a final event, never a private Zoom hold, can trigger reminders.
     Object.assign(event.extendedProperties.private, {
+      ...await deskIdentity(tokens,booking,event),
       credifyReminders:'v1', credifyStart:String(booking.start), credifyApproved:String(Date.now()),
     });
     const destination = base + (reservation ? '/' + event.id : '') + '?conferenceDataVersion=1&sendUpdates=all';

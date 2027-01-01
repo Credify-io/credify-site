@@ -19,7 +19,7 @@ const url='https://us02web.zoom.us/j/12345678901?pwd=test';
 const booking={email,start:from/1000};
 
 async function fixture(){
-  const state={now:initial,notices:[],requests:[],etag:0};
+  const state={now:initial,notices:[],desk:[],requests:[],etag:0};
   const clock=()=>state.now;
   const tokens=approvalTokens(randomBytes(32).toString('base64url'),()=>clock()/1000);
   const request=async(address,options)=>{
@@ -64,8 +64,9 @@ async function fixture(){
   assert.equal((await schedule(booking,callDetails('zoom','',true))).status,'confirmed');
   const notify=async(b,c,e)=>{state.notices.push({b,c,e});return true;};
   const connect=zoomManager(config,tokens,request);
-  const sync=zoomSync({owner,connect,notify,clock,request});
-  const handle=manageHandler({tokens,owner,notify,clock,request,sync,oauth:{}});
+  const notifyDesk=change=>state.desk.push(change);
+  const sync=zoomSync({owner,connect,notify,notifyDesk,clock,request});
+  const handle=manageHandler({tokens,owner,notify,notifyDesk,clock,request,sync,oauth:{}});
   async function act(action,target){
     const links=await clientLinks(tokens,state.event);
     const token=new URL(links[action]).hash.substring(1);
@@ -96,6 +97,7 @@ test('client moves the original Zoom meeting, preserving its link and updating b
   assert.equal((await act('cancel')).status,'cancelled');
   assert.equal(state.event,null);
   assert.equal(state.meeting,null);
+  assert.deepEqual(state.desk.map(c=>[c.from,c.to,c.email]),[[from,to,email],[to,0,email]]);
 });
 
 test('wrong host, ID, binding, UUID, series or PMI cannot be changed',async()=>{
@@ -117,6 +119,7 @@ test('a stale Google event cannot trigger a Zoom change',async()=>{
   assert.equal((await act('reschedule',to)).status,'changed');
   assert.equal(Date.parse(state.meeting.start_time),from);
   assert.equal(state.notices.length,0);
+  assert.equal(state.desk.length,0);
 });
 
 test('pending moves pause reminders and recover after a transient outage or a lost Zoom response',async t=>{
@@ -126,6 +129,7 @@ test('pending moves pause reminders and recover after a transient outage or a lo
     state[failure]='PATCH';
     assert.equal((await act('reschedule',to)).status,'sync_pending');
     assert.equal(state.notices.length,0);
+    assert.equal(state.desk.length,0);
     assert.equal(dueReminder(state.event,to-300000,owner),null);
     assert.equal((await sync.retry({})).completed,0);
     state.now+=100000;
@@ -134,6 +138,7 @@ test('pending moves pause reminders and recover after a transient outage or a lo
     assert.equal(state.notices.length,1);
     assert.equal((await sync.retry({})).completed,0);
     assert.equal(state.notices.length,1);
+    assert.deepEqual(state.desk.map(c=>[c.from,c.to,c.email]),[[from,to,email]]);
   }
 });
 
@@ -144,8 +149,11 @@ test('cancellation can finish after Zoom already deleted the meeting without del
   assert.equal((await act('cancel')).status,'sync_pending');
   assert.equal(state.meeting,null);
   assert.ok(state.event);
+  assert.equal(state.desk.length,0);
   state.now+=100000;
   assert.equal((await sync.retry({})).completed,1);
   assert.equal(state.event,null);
+  assert.equal((await sync.retry({})).completed,0);
+  assert.deepEqual(state.desk.map(c=>[c.from,c.to,c.email]),[[from,0,email]]);
   assert.equal(state.requests.filter(([s,v])=>s==='zoom'&&v==='DELETE').length,1);
 });

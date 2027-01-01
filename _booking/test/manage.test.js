@@ -19,7 +19,7 @@ function sample() {
   return {...e,status:'confirmed',etag:'one',organizer:{email:owner,self:true},hangoutLink:'https://meet.google.com/abc-defg-hij'};
 }
 function fixture(event=sample()) {
-  const busy=[],writes=[],mail=[];
+  const busy=[],writes=[],mail=[],desk=[];
   const request=async(url,opt)=>{
     if(url.includes('oauth2'))return Response.json({access_token:'test'});
     if(!opt.method) return Response.json(url.includes('/events?')?{items:[event,...busy]}:event);
@@ -33,6 +33,7 @@ function fixture(event=sample()) {
     return Response.json(event);
   };
   const handle=manageHandler({tokens,request,clock:()=>now,owner,oauth:{},
+    notifyDesk:change=>desk.push(change),
     notify:async(b,c,e)=>{mail.push(await confirmedCall(b,c,e,'Fund@getcredify.io',null,tokens)); return true;}});
   const run=async(link,action,start,opts={})=>{
     const token=new URL(link).hash.slice(1);
@@ -41,7 +42,7 @@ function fixture(event=sample()) {
     await handle(req,res);
     return res.value;
   };
-  return {event,busy,run,writes,mail};
+  return {event,busy,run,writes,mail,desk};
 }
 
 test('the confirmation and every reminder contain two private links in HTML and plain text',async()=>{
@@ -75,6 +76,7 @@ test('GETs, reviews, wrong action, tampering, expired or staff tokens cannot cha
   f.event.attendees=[{email:'another@example.invalid'}];
   assert.equal((await f.run(links.cancel,'cancel')).status,'stale');
   assert.equal(f.writes.length,0);
+  assert.equal(f.desk.length,0);
 });
 
 test('weekday hours honor daylight saving, partial overlaps, all-day events and free events',()=>{
@@ -101,6 +103,7 @@ test('busy slots are rechecked and no other appointment details are disclosed',a
   assert.ok(!JSON.stringify(blocked).includes('Private event'));
   assert.equal((await f.run(reschedule,'reschedule',target+1)).status,'busy');
   assert.equal(f.writes.length,0);
+  assert.equal(f.desk.length,0);
 });
 
 test('move once, invalidate prior emails, follow new reminder time, cancel exactly once',async()=>{
@@ -120,6 +123,9 @@ test('move once, invalidate prior emails, follow new reminder time, cancel exact
   assert.equal((await f.run(cancel,'cancel')).status,'gone');
   assert.equal(dueReminder(f.event,target-300000,owner),null);
   assert.deepEqual(f.writes,['PATCH','DELETE']);
+  assert.deepEqual(f.desk.map(x=>[x.from,x.to,x.email]),[
+    [booking.start*1000,target,booking.email],[target,0,booking.email],
+  ]);
 });
 
 test('a released Google ID can be reused by a new request without replaying the old approval',async()=>{
