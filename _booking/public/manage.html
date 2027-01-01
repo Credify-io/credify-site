@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Manage your call · Credify</title>
+<link rel="stylesheet" href="/confirm.css">
+<link rel="stylesheet" href="/manage.css">
+<script defer src="/manage.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Credify <span>Strategy call &nbsp;·&nbsp; 20 min</span></div>
+    <h1 id="title">Your call</h1>
+    <p id="when"></p>
+  </header>
+  <section>
+    <p id="status" role="status">Checking your appointment…</p>
+    <div id="move" hidden>
+      <label for="day">Choose a new day</label>
+      <select id="day"></select>
+      <fieldset><legend>Available times <span>Eastern Time</span></legend>
+        <div id="times"></div>
+      </fieldset>
+      <p id="selection" aria-live="polite"></p>
+    </div>
+    <p id="error" role="alert"></p>
+    <div id="controls" hidden>
+      <button id="submit" disabled>Confirm new time</button>
+      <button id="keep" class="plain">Keep my appointment</button>
+    </div>
+    <button id="retry" hidden>Check appointment</button>
+    <a id="contact" class="plain" href="mailto:Fund@getcredify.io?subject=My%20Credify%20call">Contact Credify</a>
+  </section>
+</main>
+<noscript>Enable JavaScript or reply to your confirmation email for help.</noscript>
+</body>
+</html>

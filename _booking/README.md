@@ -121,3 +121,21 @@ It records the attempt, not proof of inbox delivery. Explicit temporary SMTP
 rejections retry once. An ambiguous failure is not automatically replayed.
 Check Vercel logs for 5xx responses on /api/reminders and the sender's inbox
 for delivery notices. Logs contain aggregate counts, not contact details.
+
+## Client schedule changes
+
+The confirmed call email and every reminder include action-specific encrypted
+links. They expire at the appointment start. Treat these links as private.
+Anyone with a forwarded link can review and confirm the corresponding action.
+The standalone page reads the fragment and sends it only to the same-origin
+management API. A page view cannot change or cancel a call.
+
+Clients choose from open, 20-minute slots on the same half-hour grid as the
+booking form, from tomorrow through day 14 in America/New_York. The service
+checks availability again before writing. Google event version checks reject
+stale changes. A move updates the original Google Calendar event in place,
+preserves its call details, resets the reminder timeline, and issues a new
+confirmation with fresh links. Older links no longer apply. A cancellation
+removes the event and ends reminders. Google Calendar sends guest updates.
+The Zoom grant only permits creation, so the separate Zoom schedule is not
+modified by these links.

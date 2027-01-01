@@ -1,7 +1,8 @@
 import { DateTime } from 'luxon';
 import { callDetails } from './calendar.js';
-import { zone } from './approval.js';
-import { button, escapeHTML, renderEmail } from './email-layout.js';
+import { approvalTokens, zone } from './approval.js';
+import { clientLinks } from './client-links.js';
+import { button, escapeHTML, renderEmail, table } from './email-layout.js';
 
 // Only use the guest-facing conferencing details on the saved event.
 // A phone call uses the number the advisor approved, including any correction.
@@ -30,7 +31,15 @@ function instructions(call, event, replyTo) {
   };
 }
 
-export async function confirmedCall(booking, call, event, replyTo, reminderMinutes = null) {
+function manageButtons(links) {
+  const action = (href, label) => `<td align="center" style="border:1px solid #d2d2d7;border-radius:99px;mso-padding-alt:12px 16px">
+    <a class="link" href="${escapeHTML(href)}" style="display:block;color:#0066cc;text-decoration:none;padding:12px 14px;font-size:14px;line-height:20px;font-weight:600">${label}</a>
+  </td>`;
+  return `<div class="divider" style="margin:24px 0 16px;border-top:1px solid #d2d2d7;font-size:1px;line-height:1px">&nbsp;</div>
+    <table ${table}><tr>${action(links.reschedule,'Reschedule')}<td width="12">&nbsp;</td>${action(links.cancel,'Cancel')}</tr></table>`;
+}
+
+export async function confirmedCall(booking, call, event, replyTo, reminderMinutes = null, tokens = null) {
   const start = DateTime.fromISO(event.start.dateTime,{zone,locale:'en-US'});
   const end = DateTime.fromISO(event.end.dateTime,{zone,locale:'en-US'});
   if (event.status !== 'confirmed' || start.toSeconds() !== booking.start ||
@@ -46,7 +55,10 @@ export async function confirmedCall(booking, call, event, replyTo, reminderMinut
   const subject = (booking.test ? '[TEST ONLY] ' : '') + (reminderMinutes
     ? 'Your Credify call starts in ' + countdown + ' · ' + start.toFormat('LLL d, h:mm a') + ' ET'
     : 'Your Credify call is confirmed for ' + start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET');
-  const help = 'Need to reschedule? Reply to this email.';
+  const key = process.env.BOOKING_APPROVAL_KEY;
+  const signer = tokens || (key && approvalTokens(key));
+  const links = signer && await clientLinks(signer,event);
+  const help = links ? 'These links are private. Please don’t forward this email.' : 'Need to reschedule? Reply to this email.';
   const design = await renderEmail({
     slot, subject, preview:`${title} · ${date} · ${time} Eastern Time`,
     headline:reminderMinutes ? ['Call','reminder.'] : ['You’re','booked.'],
@@ -55,13 +67,15 @@ export async function confirmedCall(booking, call, event, replyTo, reminderMinut
     content:`<h2 style="margin:0 0 8px;font-size:19px;line-height:24px;font-weight:600">${title}</h2>
       <p style="margin:0 0 24px">${escapeHTML(copy)}</p>
       ${button(href,label)}
+      ${links ? manageButtons(links) : ''}
       <p class="muted" style="margin:20px 0 0;font-size:14px;line-height:20px;letter-spacing:-0.22px;color:#6e6e73">${help}</p>`,
     footer:'Credify &nbsp;&middot;&nbsp; <a class="link" href="https://getcredify.io/" style="color:#0066cc;text-decoration:none">getcredify.io</a>',
   });
   return {
     to:{address:booking.email}, replyTo, subject, ...design,
     text:[reminderMinutes ? 'Your Credify strategy call starts in ' + countdown + '.' : 'Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
-      title + '\n' + copy, call.method === 'phone' ? 'Reply to update your phone number.' : href,help].join('\n\n'),
+      title + '\n' + copy, call.method === 'phone' ? 'Reply to update your phone number.' : href,
+      ...(links ? ['Reschedule\n' + links.reschedule,'Cancel\n' + links.cancel] : []),help].join('\n\n'),
     headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},
     disableFileAccess:true, disableUrlAccess:true,
   };

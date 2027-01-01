@@ -29,7 +29,7 @@ export function eventFor(booking, call) {
   const stamp = seconds => ({dateTime: DateTime.fromSeconds(seconds, {zone}).toISO({suppressMilliseconds:true}), timeZone: zone});
   // Every attempt to book the same slot uses one Google event ID, even when
   // concurrent requests hit different instances. Keep self-tests separate.
-  const id = bookingId(start,test);
+  const id = bookingId(start,test,booking.generation);
   const label = test ? '[TEST ONLY] ' : '';
   const description = label + 'Your 20-minute Credify strategy call is confirmed. ';
   const event = {
@@ -37,7 +37,7 @@ export function eventFor(booking, call) {
     start: stamp(start), end: stamp(start + 1200),
     attendees:[{email}], visibility:'private', guestsCanInviteOthers:false,
     guestsCanModify:false, guestsCanSeeOtherGuests:false,
-    extendedProperties:{private:{credifyRequest:bookingKey(start,email), method:call.method}},
+    extendedProperties:{private:{credifyRequest:bookingKey(start,email), method:call.method, ...(booking.generation ? {credifyGeneration:String(booking.generation)} : {})}},
   };
   if (call.method === 'meet') {
     event.description = description + 'Join using the Google Meet link in this invitation.';
@@ -77,8 +77,8 @@ export function bookingKey(start,email) {
   return hash(start + ':' + email.toLowerCase());
 }
 
-export function bookingId(start,test) {
-  return 'cf' + hash('credify-strategy-' + (test ? 'test-' : '') + start);
+export function bookingId(start,test,generation = 0) {
+  return 'cf' + hash('credify-strategy-' + (test ? 'test-' : '') + start + (generation ? '-' + generation : ''));
 }
 
 export function calendarService(oauth, request = fetch, createZoom = null, notify = null) {
@@ -96,7 +96,27 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
     });
     const result = await get('?' + query);
     const items = result.items || [];
+    // A moved appointment keeps its Google ID. Cancelled IDs also remain
+    // reserved by Google. A fresh request may reuse the freed time, but an
+    // old approval must never recreate the old client's appointment.
+    const prior = items.find(item => item.extendedProperties?.private?.credifyRequest === event.extendedProperties.private.credifyRequest);
+    if (prior && prior.id !== event.id && prior.extendedProperties.private.zoomStage !== 'pending') return existing(prior,event);
+    if (prior && prior.id !== event.id && prior.extendedProperties.private.zoomStage === 'pending') {
+      const version = Number(prior.extendedProperties.private.credifyGeneration);
+      if (version > 0 && version <= 8 && prior.id === bookingId(booking.start,booking.test,version)) {
+        return schedule({...booking,generation:version},call);
+      }
+    }
     const already = items.find(item => item.id === event.id);
+    const occupiedId = async () => {
+      const other = await get('/' + event.id);
+      const released = other.status === 'cancelled' || (other.start?.dateTime &&
+        Date.parse(other.start.dateTime) !== booking.start * 1000);
+      if (released && booking.iat * 1000 > Date.parse(other.updated) && (booking.generation || 0) < 8) {
+        return schedule({...booking,generation:(booking.generation || 0)+1},call);
+      }
+      return existing(other,event);
+    };
     // A private hold serializes concurrent approvals across Vercel instances.
     // A failed/ambiguous Zoom request can be completed with a pasted link.
     const hold = already?.extendedProperties?.private;
@@ -118,11 +138,7 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
       const reserve = await request(base + '?conferenceDataVersion=1&sendUpdates=none', {
         method:'POST', headers, body:JSON.stringify(draft), signal:AbortSignal.timeout(10000),
       });
-      if (reserve.status === 409) {
-        const other = await get('/' + event.id);
-        if (other.extendedProperties?.private?.zoomStage === 'pending') return {status:'zoom_pending'};
-        return existing(other,event);
-      }
+      if (reserve.status === 409) return occupiedId();
       if (!reserve.ok) throw new Error('Calendar reservation failed');
       reservation = await reserve.json();
       if (!reservation.etag || reservation.id !== event.id) throw new Error('Invalid calendar hold');
@@ -148,7 +164,7 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
       headers:reservation ? {...headers,'If-Match':reservation.etag} : headers,
       body:JSON.stringify(event), signal:AbortSignal.timeout(12000),
     });
-    if (inserted.status === 409 || inserted.status === 412) return existing(await get('/' + event.id),event);
+    if (inserted.status === 409 || inserted.status === 412) return occupiedId();
     if (!inserted.ok) throw new Error('Calendar insert failed');
     let created = await inserted.json();
     if (created.id !== event.id) throw new Error('Unexpected calendar response');

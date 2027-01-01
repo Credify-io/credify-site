@@ -11,7 +11,7 @@ const iso = ms => new Date(ms).toISOString();
 
 // Use the original signed-off guest even when staff move an event or add guests.
 // A client can never subscribe other guests by forwarding a Calendar invitation.
-export function dueReminder(event, now, owner) {
+export function activeAppointment(event, now, owner) {
   const p = event.extendedProperties?.private;
   if (event.status !== 'confirmed' || !event.etag || !event.organizer?.self ||
       event.organizer.email?.toLowerCase() !== owner.toLowerCase() || event.recurringEventId ||
@@ -21,10 +21,18 @@ export function dueReminder(event, now, owner) {
   const start = Date.parse(event.start?.dateTime);
   const end = Date.parse(event.end?.dateTime);
   if (!Number.isSafeInteger(original) || !(approved > 0) || !(start > now) || !(end > start)) return null;
-  const test = event.id === bookingId(original,true);
-  if (!test && event.id !== bookingId(original,false)) return null;
+  const generation = Number(p.credifyGeneration || 0);
+  const test = event.id === bookingId(original,true,generation);
+  if (!test && event.id !== bookingId(original,false,generation)) return null;
   const guest = event.attendees?.find(a => a.email && bookingKey(original,a.email) === p.credifyRequest);
-  if (!guest || guest.responseStatus === 'declined' || (test && guest.email.toLowerCase() !== owner.toLowerCase())) return null;
+  if (!guest || (test && guest.email.toLowerCase() !== owner.toLowerCase())) return null;
+  return {guest, start, approved, test, p};
+}
+
+export function dueReminder(event, now, owner) {
+  const active = activeAppointment(event,now,owner);
+  if (!active || active.guest.responseStatus === 'declined') return null;
+  const {guest,start,approved,test,p} = active;
   const minutes = offsets.find(n => {
     const due = start - n * minute;
     // Allow two additional scheduler ticks for a short outage. Never backfill
@@ -38,7 +46,7 @@ export function dueReminder(event, now, owner) {
   return {booking,minutes,key,value:String(start)};
 }
 
-function currentCall(event) {
+export function currentCall(event) {
   const method = event.extendedProperties.private.method;
   if (method === 'meet') return {method};
   if (method === 'zoom') return callDetails(method,event.location);
