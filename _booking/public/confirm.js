@@ -1,6 +1,12 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const token = location.hash.slice(1);
+const checking=token.startsWith('attendance.');
+let version,marked=false;
+if(checking) {
+  document.title='Call attendance · Credify';
+  $('title').textContent='Call attendance';
+}
 const booking = $('booking');
 const names = {meet:'Google Meet', phone:'Phone call', zoom:'Zoom'};
 const values = {zoom:'', phone:''};
@@ -25,7 +31,7 @@ function choose() {
 
 function show(status, form) {
   $('status').textContent = status;
-  for (const id of ['auth','send','booking']) $(id).hidden = id !== form;
+  for (const id of ['auth','send','booking','attendance']) $(id).hidden = id !== form;
 }
 
 async function submit(action, data={}) {
@@ -51,6 +57,26 @@ async function submit(action, data={}) {
         show('Enter the eight-digit code sent to Fund@getcredify.io. It expires in 10 minutes.', 'auth');
         $('pin').value='';
         break;
+      case 'too_early':
+      case 'too_late':
+      case 'attendance':
+      case 'marked':
+        version=result.version;
+        marked=result.status==='marked';
+        $('when').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeStyle:'short',timeZone:'America/New_York'}).format(result.start*1000)+' ET';
+        $('guest').textContent=result.email;
+        $('title').textContent=marked?'Marked as no-show':'Call attendance';
+        if(result.status==='too_early') {show('You can mark a no-show after the scheduled call ends.');break;}
+        if(result.status==='too_late') {show('The seven-day window to mark this call has closed.');break;}
+        $('attendanceHint').textContent=marked
+          ? 'Saved privately. Undo this if the client attended.'
+          : 'Did this client miss the call? Marking them starts rebooking emails if they haven’t rebooked or unsubscribed.';
+        if(result.test) $('attendanceHint').textContent+=' Test bookings never receive follow-ups.';
+        $('record').textContent=marked?'Undo no-show':'Mark as no-show';
+        show('','attendance');
+        break;
+      case 'changed': show('The appointment changed. Reopen the link to review it again.'); break;
+      case 'not_booked': show('No matching confirmed appointment was found. Check whether the request was approved or cancelled.'); break;
       case 'ready':
         $('person').textContent = result.name;
         $('business').textContent = result.business;
@@ -99,7 +125,8 @@ async function submit(action, data={}) {
   } catch {
     $('error').textContent = action === 'confirm' ? 'We couldn’t verify the booking. Check Google Calendar before trying again.' : 'Unable to connect. Reopen the booking email and try again.';
   } finally {
-    active.textContent=label;
+    if (active.id==='record') active.textContent=marked?'Undo no-show':'Mark as no-show';
+    else active.textContent=label;
     controls.forEach(el=>el.disabled=false);
     pending=false;
     if (!$('auth').hidden) $('pin').focus();
@@ -107,6 +134,10 @@ async function submit(action, data={}) {
 }
 $('send').onclick = $('resend').onclick = () => submit('code');
 $('auth').onsubmit = e => {e.preventDefault();submit('verify',{code:$('pin').value.trim()});};
+$('attendance').onsubmit=e=>{
+  e.preventDefault();
+  submit(marked?'undo':'mark',{version});
+};
 booking.onchange = e => { if (e.target.name === 'method') choose(); };
 $('detail').oninput = e => {values[booking.elements.method.value]=e.target.value;};
 booking.onsubmit = e => {

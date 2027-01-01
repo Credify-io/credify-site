@@ -159,6 +159,7 @@ export function calendarService(oauth, request = fetch, createZoom = null, notif
     }
     // Only a final event, never a private Zoom hold, can trigger reminders.
     Object.assign(event.extendedProperties.private, {
+      ...(booking.reference ? {credifyReference:booking.reference} : {}),
       ...await deskIdentity(tokens,booking,event),
       credifyReminders:'v1', credifyStart:String(booking.start), credifyApproved:String(Date.now()),
     });

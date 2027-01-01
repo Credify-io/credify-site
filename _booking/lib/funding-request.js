@@ -22,7 +22,7 @@ function businessDetails(lead) {
 
 // Keep applicant text out of markup and link parameters. The subject line and
 // Reply-To stay in the original format used by the desk's inbox.
-export async function makeRequest(lead, slot, recipient, approvalLink) {
+export async function makeRequest(lead, slot, recipient, approvalLink, attendanceLink) {
   const subject = 'Credify strategy call request — ' + lead.Business;
   const [local, domain] = lead.Email.split('@');
   const mailto = 'mailto:' + encodeURIComponent(local) + '@' + domain;
@@ -46,6 +46,9 @@ export async function makeRequest(lead, slot, recipient, approvalLink) {
         ${approvalLink ? `<p class="muted" style="margin:12px 0 0;font-size:14px;line-height:20px;color:#6e6e73">Choose Google Meet, phone or Zoom. <br>${contactLink(mailto + '?subject=Your%20Credify%20strategy%20call', 'Email applicant')} to suggest another time.</p>` : ''}
         ${businessDetails(lead)}
         ${notes}
+        ${attendanceLink ? `${divider}<h2 style="${heading}">After the call</h2>
+        <p class="muted" style="margin:0 0 16px;color:#6e6e73;font-size:14px;line-height:20px">If the client missed the call, review the appointment and start rebooking follow-ups.</p>
+        ${button(attendanceLink,'Mark as no-show')}` : ''}
       </td></tr>
     </table>`,
     footer: 'Credify &nbsp;&middot;&nbsp; Internal booking request',
@@ -57,7 +60,8 @@ export async function makeRequest(lead, slot, recipient, approvalLink) {
     subject, ...design,
     text: ['New request from the Credify website', '', ...Object.entries(lead).map(
       ([k, v]) => k === 'Situation' ? '\nSituation\n' + v : k + ': ' + v
-    ), '', approvalLink ? 'Confirm booking\n' + approvalLink : 'Requested time is Eastern. Reply to the applicant to confirm.'].join('\n'),
+    ), '', approvalLink ? 'Confirm booking\n' + approvalLink : 'Requested time is Eastern. Reply to the applicant to confirm.',
+      ...(attendanceLink ? ['','Mark as no-show\n'+attendanceLink] : [])].join('\n'),
     disableFileAccess: true, disableUrlAccess: true,
   };
 }

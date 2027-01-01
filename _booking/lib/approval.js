@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import { EncryptJWT, jwtDecrypt } from 'jose';
 import { DateTime } from 'luxon';
 
@@ -30,11 +31,16 @@ export function approvalTokens(secret, now = () => Math.floor(Date.now() / 1000)
 
   return {
     seal, open,
+    async attendanceLink(approvalLink) {
+      const {reference,start}=await open('booking',new URL(approvalLink).hash.slice(1));
+      const token=await seal('attendance',{reference},start+365*86400);
+      return origin+'/confirm.html#attendance.'+token;
+    },
     async link(lead, slot) {
       const start = slotStart(slot);
       if (start <= now()) return null;
       const token = await seal('booking', {
-        start, email:lead.Email, name:lead.Name, business:lead.Business,
+        reference:randomUUID(), start, email:lead.Email, name:lead.Name, business:lead.Business,
         phone:lead.Phone || '',
         test:lead.Email.toLowerCase() === sender?.toLowerCase() && lead.Business.startsWith('[TEST ONLY]'),
       }, start);

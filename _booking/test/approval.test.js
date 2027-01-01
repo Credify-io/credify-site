@@ -29,6 +29,9 @@ test('only the funding message has the encrypted approval URL',async()=>{
  await task;
  const url=desk.html.match(/href="(https:\/\/credify-booking\.vercel\.app\/confirm\.html#[^"]+)"/)[1];
  assert.ok(desk.text.includes(url) && desk.html.includes('Confirm booking'));
+ const attendanceURL=desk.html.match(/href="([^"]+#attendance[.][^"]+)"/)[1];
+ assert.ok(desk.text.includes(attendanceURL) && desk.html.includes("Mark as no-show"));
+ assert.ok(!receipt.html.includes("attendance.") && !receipt.text.includes("attendance."));
  assert.ok(!receipt.text.includes('confirm.html') && !receipt.html.includes('confirm.html'));
  assert.ok(!url.includes('client') && !url.includes('private'));
  assert.equal((await tokens.open('booking',new URL(url).hash.slice(1))).email,lead.Email);

@@ -95,7 +95,8 @@ export function createHandler({ sendRequest, sendReceipt, waitUntil, approval, o
     if (!request.pending) {
       request.pending = Promise.resolve().then(() => approval?.link(lead, slot))
         .catch(() => { console.error('Approval unavailable. Using the email fallback.'); })
-        .then(link => makeRequest(lead, slot, recipient, link)).then(sendRequest)
+        .then(async link => makeRequest(lead, slot, recipient, link,
+          link && await approval.attendanceLink?.(link))).then(sendRequest)
         .then(info => acceptedBy(info, recipient)).catch(() => false);
     }
     const accepted = await request.pending;

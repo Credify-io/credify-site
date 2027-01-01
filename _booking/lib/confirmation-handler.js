@@ -6,7 +6,7 @@ const month = 30 * 86400;
 const cookie = (name,value,age) => `__Host-${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;
 const digest = text => createHash('sha256').update(text).digest('hex');
 
-export function confirmationHandler({ tokens, sendCode, schedule, autoZoom = false, now = () => Math.floor(Date.now()/1000) }) {
+export function confirmationHandler({ tokens, sendCode, schedule, attendance, autoZoom = false, now = () => Math.floor(Date.now()/1000) }) {
   const attempts = new Map();
   function limited(key, max) {
     const t = now();
@@ -23,8 +23,11 @@ export function confirmationHandler({ tokens, sendCode, schedule, autoZoom = fal
     if (Number(req.headers['content-length']) > 8192) return reply('invalid',400);
     const {action,token,method,detail,code} = req.body || {};
     if (typeof token !== 'string' || token.length > 5000) return reply('invalid',400);
-    const booking = await tokens.open('booking',token).catch(() => null);
-    if (!booking || booking.start <= now()) return reply('expired',410);
+    const checking = token.startsWith('attendance.');
+    const booking = checking
+      ? await tokens.open('attendance',token.slice('attendance.'.length)).catch(()=>null)
+      : await tokens.open('booking',token).catch(()=>null);
+    if (!booking || (!checking && booking.start <= now())) return reply('expired',410);
     const read = name => (req.headers.cookie || '').split(/; */).find(c=>c.startsWith('__Host-'+name+'='))?.split('=')[1];
     const session = read('desk');
     let trusted = session && await tokens.open('device',session).catch(()=>null);
@@ -47,6 +50,11 @@ export function confirmationHandler({ tokens, sendCode, schedule, autoZoom = fal
         trusted = true;
       }
       if (!trusted) return reply('verify',401);
+      if (checking) {
+        if (!attendance || !['review','verify','mark','undo'].includes(action)) return reply('invalid',400);
+        const result=await attendance(booking.reference,action,req.body.version);
+        return res.status(200).json(result);
+      }
       const {name,email,business,phone,start} = booking;
       if (action === 'review' || action === 'verify') return reply('ready',200,{name,email,business,phone,start,autoZoom});
       if (action !== 'confirm') return reply('invalid',400);

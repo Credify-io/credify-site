@@ -198,3 +198,14 @@ against a single verified booking. Removing it stops subsequent follow-ups.
 No-shows receive a different opening and closing. A later booking suppresses
 the earlier series. The build checks private storage and read access to
 the calendar when production sends are enabled.
+
+## Marking attendance from Fund
+
+New request emails include a separate attendance link. Sign in with the
+same Fund verification flow used for approvals. Review the actual confirmed
+time, then mark a missed call after it ends and within seven days of its
+start. Reopen the link to undo. A unique private event reference follows
+the appointment through reschedules. Only the organizer copy is patched,
+without guest updates or a second event. The existing attendance scan
+checks the flag before follow-ups. Keep using the separate marker for
+legacy requests that predate this button.
