@@ -526,17 +526,8 @@
     const submitBtn = form.querySelector('.btn-book');
     const submitLabel = document.getElementById('submit-label');
     const submitError = document.getElementById('submit-error');
-    const submitErrorEmail = document.getElementById('submit-error-email');
-    const emailOnly = !form.dataset.endpoint || !form.dataset.accessKey;
-    const instructions = document.getElementById('email-instructions');
-    if (emailOnly) {
-      instructions.hidden = false;
-      submitBtn.setAttribute('aria-describedby', instructions.id);
-    } else {
-      submitLabel.textContent = 'Book My Call';
-    }
     const idleLabel = submitLabel.textContent;
-    const SEND_TIMEOUT_MS = 20000;
+    const SEND_TIMEOUT_MS = 30000;
     let sending = false;
 
     // Label -> value for every answered field, in form order.
@@ -551,27 +542,20 @@
 
     // Resolves only when the delivery service confirms it accepted the lead.
     const sendLead = async (lead) => {
-      const { endpoint, accessKey } = form.dataset;
-      if (!endpoint || !accessKey) throw new Error('Lead delivery is not configured');
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
       try {
-        const res = await fetch(endpoint, {
+        const res = await fetch(form.dataset.endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: accessKey,
-            subject: `Strategy call request: ${lead.Business}`,
-            from_name: 'Credify website',
-            replyto: lead.Email,
-            ...lead
-          }),
+          body: JSON.stringify(lead),
+          credentials: 'omit',
+          redirect: 'error',
+          referrerPolicy: 'no-referrer',
           signal: ctrl.signal
         });
-        const result = await res.json();
-        if (!res.ok || result.success === false) {
-          throw new Error(result.message || `Lead delivery failed (${res.status})`);
-        }
+        if (res.status === 429) throw new Error('rate-limit');
+        if (!res.ok || (await res.json()).success !== true) throw new Error('delivery');
       } finally {
         clearTimeout(timer);
       }
@@ -583,15 +567,9 @@
       submitLabel.textContent = on ? 'Sending…' : idleLabel;
     };
 
-    const draftUrl = (lead) => {
-      const body = Object.entries(lead).map(([k, v]) => `${k}: ${v}`).join('\r\n');
-      return 'mailto:Fund@getcredify.io?subject=' +
-        encodeURIComponent('Strategy call request') + '&body=' + encodeURIComponent(body);
-    };
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (sending) return;
+      if (sending || form.classList.contains('is-submitted')) return;
       submitError.hidden = true;
       if (!form.checkValidity()) {
         form.reportValidity();
@@ -607,27 +585,25 @@
         return;
       }
       const lead = readLead();
-      if (emailOnly) {
-        // The visitor still has to send the draft. Keep their answers on screen.
-        window.location.href = draftUrl(lead);
-        return;
-      }
       setSending(true);
       try {
         await sendLead(lead);
       } catch (err) {
-        console.error(err);
-        submitErrorEmail.href = draftUrl(lead);
+        submitError.textContent = err.message === 'rate-limit'
+          ? 'Please wait a minute before trying again. Your answers are still here.'
+          : 'We couldn’t confirm delivery. Your answers are still here. Please try again.';
         submitError.hidden = false;
         return;
       } finally {
         setSending(false);
       }
-      document.getElementById('success-when').textContent = slotInput.value;
+      document.getElementById('success-when').textContent = lead['Requested time'];
       try { sessionStorage.removeItem('credify:contact'); } catch (err) { /* storage blocked */ }
       form.classList.add('is-submitted');
+      form.querySelector('.apply-success').focus({ preventScroll: true });
       announceSubmitted('apply-form');
       window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' });
     });
+    submitBtn.disabled = false;
   }
 })();

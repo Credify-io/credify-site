@@ -34,7 +34,7 @@
 }
 </script>
 <script src="/js/boot.js?v=touch22" defer></script>
-<script src="/js/site.js?v=launch24" defer></script>
+<script src="/js/site.js?v=book25" defer></script>
 <script src="/js/analytics.js" defer></script>
 
 <link rel="stylesheet" href="/styles/credify.css?v=glide23" />
@@ -128,9 +128,11 @@
 
       <!-- ============ FORM SHELL ============ -->
       <div class="apply-form-shell reveal">
-        <!-- With no delivery key, let the visitor review and send an email draft. -->
         <form id="apply-form" class="apply-form-card" method="post" novalidate
-              data-endpoint="https://api.web3forms.com/submit" data-access-key="">
+              data-endpoint="https://credify-booking.vercel.app/api/booking">
+          <div hidden aria-hidden="true">
+            <label>Leave empty<input type="text" name="website" autocomplete="off" tabindex="-1" data-lead="website" /></label>
+          </div>
 
           <!-- ============ SECTION 01: BUSINESS BASICS ============ -->
           <div class="form-section">
@@ -142,15 +144,15 @@
             <div class="field-grid">
               <div class="field">
                 <label class="field-label" for="f-fname">Your name <span class="req">*</span></label>
-                <input class="field-input" id="f-fname" name="fname" data-lead="Name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
+                <input class="field-input" id="f-fname" maxlength="120" name="fname" data-lead="Name" type="text" autocomplete="name" placeholder="Alex Morgan" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-role">Your role <span class="opt">optional</span></label>
-                <input class="field-input" id="f-role" name="role" data-lead="Role" type="text" autocomplete="organization-title" placeholder="Owner / CFO / Operator" />
+                <input class="field-input" id="f-role" maxlength="100" name="role" data-lead="Role" type="text" autocomplete="organization-title" placeholder="Owner / CFO / Operator" />
               </div>
               <div class="field">
                 <label class="field-label" for="f-business">Business name <span class="req">*</span></label>
-                <input class="field-input" id="f-business" name="business" data-lead="Business" type="text" autocomplete="organization" placeholder="Morgan Holdings LLC" required />
+                <input class="field-input" id="f-business" maxlength="180" name="business" data-lead="Business" type="text" autocomplete="organization" placeholder="Morgan Holdings LLC" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-industry">Industry <span class="opt">optional</span></label>
@@ -170,11 +172,11 @@
               </div>
               <div class="field">
                 <label class="field-label" for="f-email">Email <span class="req">*</span></label>
-                <input class="field-input" id="f-email" name="email" data-lead="Email" type="email" autocomplete="email" placeholder="alex@morganholdings.com" required />
+                <input class="field-input" id="f-email" maxlength="254" name="email" data-lead="Email" type="email" autocomplete="email" placeholder="alex@morganholdings.com" required />
               </div>
               <div class="field">
                 <label class="field-label" for="f-phone">Phone <span class="opt">optional</span></label>
-                <input class="field-input" id="f-phone" name="phone" data-lead="Phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
+                <input class="field-input" id="f-phone" maxlength="45" name="phone" data-lead="Phone" type="tel" autocomplete="tel" placeholder="(212) 555&ndash;0142" />
               </div>
             </div>
           </div>
@@ -249,7 +251,7 @@
 
             <div class="field full" style="margin-top:22px;">
               <label class="field-label" for="f-notes" style="margin-bottom:9px;">Your situation <span class="opt">optional</span></label>
-              <textarea class="field-textarea" id="f-notes" name="notes" data-lead="Situation" placeholder="e.g. Bridge for a 1031 exchange. SBA loan stalled on use-of-funds, 9 days to close. Want to know if you can move that fast."></textarea>
+              <textarea class="field-textarea" id="f-notes" maxlength="3000" name="notes" data-lead="Situation" placeholder="e.g. Bridge for a 1031 exchange. SBA loan stalled on use-of-funds, 9 days to close. Want to know if you can move that fast."></textarea>
             </div>
           </div>
 
@@ -259,23 +261,21 @@
               <svg class="lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>
               No credit pull to talk
             </span>
-            <button type="submit" class="btn-book">
-              <span id="submit-label">Open Email Draft</span>
+            <button type="submit" class="btn-book" disabled>
+              <span id="submit-label" aria-live="polite">Request My Call</span>
             </button>
-            <p class="slot-hint" id="email-instructions" hidden>
-              Send the draft in your email app to request your call. If it doesn&rsquo;t open, email <a href="mailto:Fund@getcredify.io">Fund@getcredify.io</a> with your preferred time.
-            </p>
+            <noscript>Enable JavaScript to request a call.</noscript>
             <p class="submit-error" id="submit-error" role="alert" hidden>
-              We couldn&rsquo;t confirm your request was sent. Your answers are still here, so please try again, or <a id="submit-error-email" href="mailto:Fund@getcredify.io">email them to us</a>.
+              We couldn&rsquo;t confirm delivery. Your answers are still here. Please try again.
             </p>
           </footer>
 
           <!-- ============ SUCCESS STATE ============ -->
-          <div class="apply-success" role="status" aria-live="polite">
+          <div class="apply-success" role="status" tabindex="-1" aria-live="polite">
             <div class="success-mark" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
             </div>
-            <h2 class="success-h">Request received. <em>We&rsquo;ll be in touch.</em></h2>
+            <h2 class="success-h">Request sent. <em>We&rsquo;ll be in touch.</em></h2>
             <p class="success-body">You asked for <strong style="color: var(--foreground);" id="success-when">your call</strong>. We&rsquo;ll email you to confirm the time. Need to change something? Write to <a href="mailto:Fund@getcredify.io" style="color: var(--foreground);">Fund@getcredify.io</a>.</p>
             <span class="success-meta">
               Sent to our desk &middot; Confirmation to follow
