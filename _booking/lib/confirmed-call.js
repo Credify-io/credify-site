@@ -1,0 +1,61 @@
+import { DateTime } from 'luxon';
+import { callDetails } from './calendar.js';
+import { zone } from './approval.js';
+import { button, escapeHTML, renderEmail } from './email-layout.js';
+
+// Only use the guest-facing conferencing details on the saved event.
+// A phone call uses the number the advisor approved, including any correction.
+function instructions(call, event, replyTo) {
+  if (call.method === 'phone') {
+    if (!/^\+?\d{7,15}$/.test(call.number)) throw new Error('Missing phone number');
+    const number = call.number.replace(/^(\+?1)?(\d{3})(\d{3})(\d{4})$/, (_,country,area,prefix,line) =>
+      (country ? country + ' ' : '') + '(' + area + ') ' + prefix + '-' + line);
+    return {
+      title:'Phone call', copy:`Your Credify advisor will call you at ${number}. No dial-in is needed.`,
+      href:'mailto:' + replyTo + '?subject=Update%20my%20phone%20number', label:'Update my number',
+    };
+  }
+  const meet = call.method === 'meet';
+  const url = new URL(meet ? event.hangoutLink : event.location);
+  const valid = meet
+    ? url.hostname === 'meet.google.com' && /^\/[a-z]{3}-[a-z]{4}-[a-z]{3}\/?$/.test(url.pathname)
+    : call.method === 'zoom' && callDetails('zoom',event.location)?.url;
+  if (!valid || url.protocol !== 'https:' || url.username || url.password || url.port) {
+    throw new Error('Missing guest link');
+  }
+  return {
+    title:meet ? 'Google Meet' : 'Zoom meeting',
+    copy:'Use this link to join your Credify advisor at the scheduled time.',
+    href:url.href, label:meet ? 'Join Google Meet' : 'Join Zoom meeting',
+  };
+}
+
+export async function confirmedCall(booking, call, event, replyTo) {
+  const start = DateTime.fromISO(event.start.dateTime,{zone,locale:'en-US'});
+  const end = DateTime.fromISO(event.end.dateTime,{zone,locale:'en-US'});
+  if (event.status !== 'confirmed' || start.toSeconds() !== booking.start ||
+      end.toSeconds() !== booking.start + 1200) throw new Error('Unconfirmed time');
+  const date = start.toFormat('cccc, LLLL d, yyyy');
+  const time = start.toFormat('h:mm a') + ' – ' + end.toFormat('h:mm a');
+  const slot = {date,time,minutes:start.hour * 60 + start.minute};
+  const { title, copy, href, label } = instructions(call,event,replyTo);
+  const subject = (booking.test ? '[TEST ONLY] ' : '') + 'Your Credify call is confirmed for ' +
+    start.toFormat('LLL d') + ' at ' + start.toFormat('h:mm a') + ' ET';
+  const help = 'Need to reschedule? Reply to this email.';
+  const design = await renderEmail({
+    slot, subject, preview:`${title} · ${date} · ${time} Eastern Time`,
+    headline:['You’re','booked.'], timeLabel:'Confirmed time',
+    content:`<h2 style="margin:0 0 8px;font-size:19px;line-height:24px;font-weight:600">${title}</h2>
+      <p style="margin:0 0 24px">${escapeHTML(copy)}</p>
+      ${button(href,label)}
+      <p class="muted" style="margin:20px 0 0;font-size:14px;line-height:20px;letter-spacing:-0.22px;color:#6e6e73">${help}</p>`,
+    footer:'Credify &nbsp;&middot;&nbsp; <a class="link" href="https://getcredify.io/" style="color:#0066cc;text-decoration:none">getcredify.io</a>',
+  });
+  return {
+    to:{address:booking.email}, replyTo, subject, ...design,
+    text:['Your 20-minute Credify strategy call is confirmed.',date + '\n' + time + ' Eastern Time',
+      title + '\n' + copy, call.method === 'phone' ? 'Reply to update your phone number.' : href,help].join('\n\n'),
+    headers:{'Auto-Submitted':'auto-generated','X-Auto-Response-Suppress':'All'},
+    disableFileAccess:true, disableUrlAccess:true,
+  };
+}

@@ -17,6 +17,7 @@ export function callDetails(method, value, autoZoom = false) {
   try {
     const url = new URL(value);
     if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+        [...url.searchParams.keys()].some(key => key.toLowerCase() === 'zak') ||
         !/(^|\.)zoom\.(us|com)$/i.test(url.hostname) ||
         !/^\/(j\/\d{9,11}|my\/[\w.-]+|wc\/join\/\d{9,11})\/?$/.test(url.pathname)) return null;
     return {method, url:url.href};
@@ -62,7 +63,7 @@ function existing(event, expected) {
   return {status:pending ? 'check_meet' : 'existing', method, calendar:event.htmlLink};
 }
 
-export function calendarService(oauth, request = fetch, createZoom = null) {
+export function calendarService(oauth, request = fetch, createZoom = null, notify = null) {
   return async function schedule(booking, call) {
     const event = eventFor(booking, call);
     const auth = await request('https://oauth2.googleapis.com/token', {
@@ -136,13 +137,23 @@ export function calendarService(oauth, request = fetch, createZoom = null) {
     let created = await inserted.json();
     if (created.id !== event.id) throw new Error('Unexpected calendar response');
     if (call.method === 'meet' && !created.hangoutLink) {
-      for (const wait of [400, 1000, 2000]) {
+      for (const wait of [400, 1000, 2000, 4000, 6000]) {
         await new Promise(done => setTimeout(done,wait));
-        created = await get('/' + event.id);
+        try { created = await get('/' + event.id); }
+        catch { continue; }
+        if (created.status === 'cancelled') return {status:'cancelled'};
         if (created.hangoutLink) break;
       }
       if (!created.hangoutLink) return {status:'check_meet', calendar:created.htmlLink};
     }
-    return {status:'confirmed', method:call.method, calendar:created.htmlLink};
+    // Only the winning insert/hold update sends mail. Replays and failed
+    // reservations return above. A mail failure must not undo an invitation.
+    const outcome = {status:'confirmed', method:call.method, calendar:created.htmlLink};
+    if (notify) {
+      try { outcome.emailSent = await notify(booking,call,created) === true; }
+      catch { outcome.emailSent = false; }
+      if (!outcome.emailSent) console.error('Booking saved but client confirmation email unverified');
+    }
+    return outcome;
   };
 }

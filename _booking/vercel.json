@@ -8,7 +8,8 @@
       "includeFiles": "lib/clocks/*.png"
     },
     "api/confirm.js": {
-      "maxDuration": 60
+      "maxDuration": 120,
+      "includeFiles": "lib/clocks/*.png"
     }
   },
   "headers": [

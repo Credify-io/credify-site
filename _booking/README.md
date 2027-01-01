@@ -79,3 +79,15 @@ If scheduling is interrupted, check the Zoom meeting list before retrying.
 Use the original approval page to paste the guest link to finish the hold,
 or choose another call type. When cancelling a confirmed call, update both
 Google Calendar and Zoom. The app has no Zoom cancellation permission.
+
+## Final client email
+
+After a new event is saved, the approval function sends a separate branded
+email in addition to Google's invitation. It uses the event start and end in
+Eastern time, the guest Zoom URL or Google Meet link, or the phone number the
+advisor approved. Replies go to the funding inbox. The initial request receipt
+is unchanged. Calendar replays, conflicts and incomplete Zoom holds never
+send another message. If a Meet link is still pending after polling or SMTP
+acceptance cannot be verified, the staff page prompts manual follow-up.
+The event remains booked. Later edits in Google Calendar do not trigger
+another branded confirmation.

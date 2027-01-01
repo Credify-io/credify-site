@@ -22,6 +22,7 @@ export function button(href, label) {
 // Each message builds its own content and sets its own recipients.
 export async function renderEmail({ slot, subject, preview, headline, timeLabel, content, footer }) {
   const { date, time, minutes } = slot;
+  const zoneLabel = time.includes(' – ') ? '<span style="display:inline-block">Eastern Time</span>' : 'Eastern Time';
   const weekdayEnd = date.indexOf(', ') + 1;
   let clock;
   try {
@@ -91,7 +92,7 @@ export async function renderEmail({ slot, subject, preview, headline, timeLabel,
         <tr><td class="details" bgcolor="#ffffff" style="border-radius:0 0 28px 28px;padding:24px 16px;font-family:${font};font-weight:400;font-size:17px;line-height:25px;letter-spacing:-0.37px;color:#1d1d1f">
           <p class="muted" style="margin:0 0 8px;font-size:14px;line-height:20px;font-weight:600;letter-spacing:-0.12px;color:#6e6e73">${timeLabel}</p>
           <p class="date" style="margin:0 0 4px;font-size:24px;line-height:29px;font-weight:600;color:#000000">${date.slice(0, weekdayEnd)} <span style="display:inline-block">${date.slice(weekdayEnd + 1)}</span></p>
-          <p style="margin:0;font-size:19px;line-height:26px">${time} &middot; Eastern Time</p>
+          <p style="margin:0;font-size:19px;line-height:26px">${time} &middot; ${zoneLabel}</p>
           <div class="divider" style="border-top:1px solid #d2d2d7;margin:28px 0;font-size:1px;line-height:1px">&nbsp;</div>
           ${content}
         </td></tr>

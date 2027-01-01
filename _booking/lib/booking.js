@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { setTimeout as delay } from 'node:timers/promises';
+import { deliverClientEmail } from './client-delivery.js';
 import { makeRequest } from './funding-request.js';
 import { makeConfirmation, resolveSlot } from './confirmation.js';
 
@@ -52,14 +52,7 @@ const acceptedBy = (info, address) => info?.accepted?.some(
 async function confirm(sendReceipt, address, slot) {
   try {
     const message = await makeConfirmation(address, slot, recipient);
-    const info = await sendReceipt(message).catch(async err => {
-      // Retry once only on an explicit temporary SMTP rejection. A timeout
-      // could mean Gmail already accepted the message.
-      if (!(err?.responseCode >= 400 && err.responseCode < 500)) throw err;
-      await delay(1000);
-      return sendReceipt(message);
-    });
-    if (acceptedBy(info, address)) return;
+    if (await deliverClientEmail(sendReceipt, message)) return;
   } catch {
     // SMTP errors can contain email addresses. Keep these out of logs.
   }

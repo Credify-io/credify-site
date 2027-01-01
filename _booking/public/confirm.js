@@ -65,8 +65,15 @@ async function submit(action, data={}) {
       case 'existing':
       case 'check_meet':
         $('title').textContent = result.status === 'existing' ? 'Already booked.' : 'Booking saved.';
-        show(result.status === 'check_meet' ? 'Check Google Calendar before joining. The event is saved, but the Meet link could not be verified.' :
-          names[result.method] + ' · ' + (result.status === 'existing' ? 'This event already exists. No second invitation was sent.' : 'Google Calendar created the event and requested an invitation for ' + $('email').textContent + '.'));
+        if (result.status === 'check_meet') {
+          show('The event is saved. Check the Meet link in Google Calendar and email the client directly. No separate confirmation was sent.');
+        } else if (result.status === 'existing') {
+          show(names[result.method] + ' · This event already exists. No duplicate invitation or email was sent.');
+        } else {
+          show(names[result.method] + ' · Google Calendar saved the appointment.' +
+            (result.emailSent ? ' We sent the confirmation to ' + $('email').textContent + '.' : ''));
+          if (!result.emailSent) $('error').textContent = 'We couldn’t verify the separate confirmation email. Please follow up with the client directly.';
+        }
         if (/^https:\/\/(calendar|www)\.google\.com\//.test(result.calendar)) {
           $('calendar').href=result.calendar;
           $('calendar').hidden=false;

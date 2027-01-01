@@ -2,6 +2,8 @@ import { approvalTokens } from '../lib/approval.js';
 import { calendarService } from '../lib/calendar.js';
 import { confirmationHandler } from '../lib/confirmation-handler.js';
 import { zoomService } from '../lib/zoom.js';
+import { confirmedCall } from '../lib/confirmed-call.js';
+import { deliverClientEmail } from '../lib/client-delivery.js';
 import { send } from '../lib/mail.js';
 
 const zoom = process.env.BOOKING_ZOOM ? zoomService(JSON.parse(process.env.BOOKING_ZOOM)) : null;
@@ -9,7 +11,9 @@ const desk = 'Fund@getcredify.io';
 export default confirmationHandler({
   tokens: approvalTokens(process.env.BOOKING_APPROVAL_KEY),
   autoZoom: Boolean(zoom),
-  schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom),
+  schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom,
+    async (booking,call,event) => deliverClientEmail(send, await confirmedCall(booking,call,event,desk))),
+
   async sendCode(pin) {
     const info = await send({
       to:desk, bcc:process.env.BOOKING_SENDER, subject:'Credify booking verification code',
