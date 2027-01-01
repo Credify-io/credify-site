@@ -73,11 +73,11 @@ export async function rebookingEmail({email,index,address,unsubscribe,noShow=fal
     subject,headline,preview:paragraphs[0],
     content:[intro,...paragraphs].map(p=>`<p style="margin:0 0 18px">${escapeHTML(p)}</p>`).join('')+
       button(book,cta)+`<p style="margin:24px 0 0">${signoff}</p>`,
-    footer:`${escapeHTML(footer)}<br><a class="link" style="color:#0066cc" href="${escapeHTML(unsubscribe)}">Unsubscribe from rebooking emails</a>`,
+    footer:`${escapeHTML(footer)}<br><a class="link" style="color:#0066cc" href="${escapeHTML(unsubscribe)}">Unsubscribe from sales follow-ups</a>`,
   });
   return {
     to:{address:email},replyTo:'Fund@getcredify.io',subject,...design,
-    text:[intro,...paragraphs,cta+'\n'+book,signoff,footer,'Unsubscribe from rebooking emails\n'+unsubscribe].join('\n\n'),
+    text:[intro,...paragraphs,cta+'\n'+book,signoff,footer,'Unsubscribe from sales follow-ups\n'+unsubscribe].join('\n\n'),
     headers:{'List-Unsubscribe':'<'+unsubscribe+'>','List-Unsubscribe-Post':'List-Unsubscribe=One-Click'},
     disableFileAccess:true,disableUrlAccess:true,
   };

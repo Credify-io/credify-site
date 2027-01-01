@@ -209,3 +209,19 @@ the appointment through reschedules. Only the organizer copy is patched,
 without guest updates or a second event. The existing attendance scan
 checks the flag before follow-ups. Keep using the separate marker for
 legacy requests that predate this button.
+
+## Sales follow-ups
+
+In a new Fund request, open a status button and confirm the verified guest
+and appointment. Call completed starts the post-call series after the call.
+Application started replaces it with the application series. Mark Client
+converted to suppress sales mail across bookings for that address. The
+separate Stop sales follow-ups control handles requested opt-outs.
+Both suppression actions persist. Scheduled appointment messages continue.
+
+The series use the rebooking cadence of days 1, 3, 6, 10, 15, 22 and 30.
+A mailbox has one sales sequence at a time. Each email invites a reply to
+Fund@getcredify.io. Staff handle replies and update status manually. No
+mailbox, lender portal or CRM is monitored for stage changes. Test bookings
+do not enroll. Links require desk verification and a matching Calendar
+event. Reading the link leaves campaign state unchanged.

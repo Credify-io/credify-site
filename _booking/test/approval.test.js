@@ -100,3 +100,28 @@ test('a second confirmation or another applicant cannot take the same slot',asyn
  assert.equal((await service(booking,call)).status,'conflict');
  assert.equal(written,1);
 });
+
+test('all three Fund actions require verification, confirmed calendar record and an explicit POST',async()=>{
+  const attendance=await tokens.attendanceLink(await tokens.link(lead,slot));
+  const device='__Host-desk='+await tokens.seal('device',{},clock()+100);
+  for(const stage of ['completed','application','converted']){
+    let writes=0;
+    const handler=confirmationHandler({tokens,now:clock,schedule:assert.fail,sendCode:assert.fail,
+      attendance:async()=>({status:'attendance',email:lead.Email,start:booking.start,version:'etag'}),
+      progress:async data=>{
+        assert.equal(data.stage,stage);
+        assert.equal(data.email,lead.Email);
+        if(data.apply) writes++;
+        return {revision:'',current:''};
+      }});
+    const token=stage+'.'+new URL(attendance).hash.slice(1);
+    const act=(action,version,cookie=device)=>run(handler,req({token,action,version,email:'other@example.invalid'},{cookie}));
+    assert.equal((await act('advance','etag','')).code,401);
+    assert.equal((await act('advance','stale')).code,409);
+    assert.equal((await act('review')).body.stage,stage);
+    assert.equal((await act('mark')).code,400);
+    assert.equal(writes,0);
+    assert.equal((await act('advance','etag')).body.status,'stage');
+    assert.equal(writes,1);
+  }
+});

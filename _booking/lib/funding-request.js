@@ -8,6 +8,13 @@ function contactLink(href, text) {
   return `<a class="link" style="color:#0066cc;text-decoration:none" href="${escapeHTML(href)}">${escapeHTML(text)}</a>`;
 }
 
+function statusButton(label,href) {
+  return `<table ${table} width="100%" style="max-width:320px"><tr>
+    <td align="center" style="border:1px solid #86868b;border-radius:99px;mso-padding-alt:12px">
+      <a href="${escapeHTML(href)}" class="link" style="display:block;padding:11px 14px;font-size:16px;line-height:22px;font-weight:500;color:#0066cc;text-decoration:none">${label}</a>
+    </td></tr><tr><td height="10" style="font-size:1px;line-height:10px">&nbsp;</td></tr></table>`;
+}
+
 function businessDetails(lead) {
   const fields = ['Capital range', 'Annual revenue', 'Time in business', 'Industry'];
   const rows = fields.filter(key => lead[key]).map(key => `
@@ -32,6 +39,9 @@ export async function makeRequest(lead, slot, recipient, approvalLink, attendanc
   const notes = lead.Situation ? `${divider}<h2 style="${heading}">Applicant notes</h2>
     <p style="margin:0;${wrap}">${escapeHTML(lead.Situation).replace(/\r\n?|\n/g, '<br>')}</p>` : '';
 
+  const actions=attendanceLink ? [
+    ['Call completed','completed'],['Application started','application'],['Client converted','converted'],['Mark as no-show',''],
+  ].map(([label,key])=>[label,key?attendanceLink.replace('#','#'+key+'.'):attendanceLink]) : [];
   const design = await renderEmail({
     slot, subject,
     preview: `${slot.date} at ${slot.time} ET. Review the request and choose how to meet.`,
@@ -47,8 +57,8 @@ export async function makeRequest(lead, slot, recipient, approvalLink, attendanc
         ${businessDetails(lead)}
         ${notes}
         ${attendanceLink ? `${divider}<h2 style="${heading}">After the call</h2>
-        <p class="muted" style="margin:0 0 16px;color:#6e6e73;font-size:14px;line-height:20px">If the client missed the call, review the appointment and start rebooking follow-ups.</p>
-        ${button(attendanceLink,'Mark as no-show')}` : ''}
+        <p class="muted" style="margin:0 0 16px;color:#6e6e73;font-size:14px;line-height:20px">Choose a status, then review and confirm it. Client converted stops all sales follow-ups.</p>
+        ${actions.map(([label,href])=>statusButton(label,href)).join('')}` : ''}
       </td></tr>
     </table>`,
     footer: 'Credify &nbsp;&middot;&nbsp; Internal booking request',
@@ -61,7 +71,7 @@ export async function makeRequest(lead, slot, recipient, approvalLink, attendanc
     text: ['New request from the Credify website', '', ...Object.entries(lead).map(
       ([k, v]) => k === 'Situation' ? '\nSituation\n' + v : k + ': ' + v
     ), '', approvalLink ? 'Confirm booking\n' + approvalLink : 'Requested time is Eastern. Reply to the applicant to confirm.',
-      ...(attendanceLink ? ['','Mark as no-show\n'+attendanceLink] : [])].join('\n'),
+      ...actions.flatMap(([label,url])=>['',label+'\n'+url])].join('\n'),
     disableFileAccess: true, disableUrlAccess: true,
   };
 }

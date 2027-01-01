@@ -2,7 +2,13 @@
 const $ = id => document.getElementById(id);
 const token = location.hash.slice(1);
 const checking=token.startsWith('attendance.');
-let version,marked=false;
+let version,revision,marked=false;
+const labels={completed:'Call completed',application:'Application started',converted:'Client converted',blocked:'Sales emails stopped'};
+const intent=token.split('.')[0];
+if(Object.hasOwn(labels,intent)){
+  document.title=labels[intent]+' · Credify';
+  $('title').textContent=labels[intent];
+}
 if(checking) {
   document.title='Call attendance · Credify';
   $('title').textContent='Call attendance';
@@ -31,7 +37,7 @@ function choose() {
 
 function show(status, form) {
   $('status').textContent = status;
-  for (const id of ['auth','send','booking','attendance']) $(id).hidden = id !== form;
+  for (const id of ['auth','send','booking','attendance','progress']) $(id).hidden = id !== form;
 }
 
 async function submit(action, data={}) {
@@ -57,6 +63,30 @@ async function submit(action, data={}) {
         show('Enter the eight-digit code sent to Fund@getcredify.io. It expires in 10 minutes.', 'auth');
         $('pin').value='';
         break;
+      case 'before_call': show('You can mark the call completed after its scheduled end.');break;
+      case 'missed_call': show('This appointment was marked as a no-show. Undo that from the no-show link first.');break;
+      case 'test_only': show('This is a test booking. No sales emails will be scheduled.');break;
+      case 'stage': {
+        version=result.version;
+        revision=result.revision;
+        const {current,stage}=result;
+        $('recipient').textContent=result.email;
+        $('when').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeStyle:'short',timeZone:'America/New_York'}).format(result.start*1000)+' ET';
+        const locked=current==='converted'||(current==='blocked'&&stage!=='converted')||
+          current===stage||(current==='application'&&stage==='completed');
+        $('title').textContent=labels[locked?current:stage];
+        $('advance').hidden=locked;
+        $('advance').textContent=stage==='converted'?'Confirm conversion':'Start follow-ups';
+        $('suppress').hidden=!result.active;
+        const saved=result.active?'Follow-ups are scheduled. They’ll stop if the client unsubscribes or you mark them converted.':'No more sales emails are scheduled. Appointment updates are unchanged.';
+        $('explain').textContent=locked?saved:{
+          completed:'Send up to seven emails over 30 days inviting this client to start an application. The first goes out tomorrow.',
+          application:'Replace any earlier series with up to seven emails over 30 days helping this client finish their application. The first goes out tomorrow.',
+          converted:'Stop all sales follow-ups for this email address. Appointment confirmations and reminders will continue.',
+        }[stage];
+        show('','progress');
+        break;
+      }
       case 'too_early':
       case 'too_late':
       case 'attendance':
@@ -126,7 +156,7 @@ async function submit(action, data={}) {
     $('error').textContent = action === 'confirm' ? 'We couldn’t verify the booking. Check Google Calendar before trying again.' : 'Unable to connect. Reopen the booking email and try again.';
   } finally {
     if (active.id==='record') active.textContent=marked?'Undo no-show':'Mark as no-show';
-    else active.textContent=label;
+    else if(active.id!=='advance' || active.textContent==='Please wait…') active.textContent=label;
     controls.forEach(el=>el.disabled=false);
     pending=false;
     if (!$('auth').hidden) $('pin').focus();
@@ -134,6 +164,13 @@ async function submit(action, data={}) {
 }
 $('send').onclick = $('resend').onclick = () => submit('code');
 $('auth').onsubmit = e => {e.preventDefault();submit('verify',{code:$('pin').value.trim()});};
+$('progress').onsubmit=e=>{
+  e.preventDefault();
+  if(!$('advance').hidden) submit('advance',{version,revision});
+};
+$('suppress').onclick=()=>{
+  if(window.confirm('Stop all sales follow-ups for this email address?')) submit('suppress',{version,revision});
+};
 $('attendance').onsubmit=e=>{
   e.preventDefault();
   submit(marked?'undo':'mark',{version});

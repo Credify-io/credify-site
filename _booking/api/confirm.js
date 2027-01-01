@@ -1,5 +1,5 @@
 import { attendanceService } from '../lib/attendance.js';
-import { trackChange } from '../lib/campaign-runtime.js';
+import { service, enabled, trackChange } from '../lib/campaign-runtime.js';
 import { approvalTokens } from '../lib/approval.js';
 import { calendarService } from '../lib/calendar.js';
 import { confirmationHandler } from '../lib/confirmation-handler.js';
@@ -13,6 +13,7 @@ const zoom = process.env.BOOKING_ZOOM ? zoomService(JSON.parse(process.env.BOOKI
 const desk = 'Fund@getcredify.io';
 export default confirmationHandler({
   tokens,
+  progress:enabled ? service.progress : null,
   attendance:attendanceService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH),process.env.BOOKING_SENDER),
   autoZoom: Boolean(zoom),
   schedule: calendarService(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH), fetch, zoom,

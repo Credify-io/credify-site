@@ -6,7 +6,7 @@ const month = 30 * 86400;
 const cookie = (name,value,age) => `__Host-${name}=${value}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${age}`;
 const digest = text => createHash('sha256').update(text).digest('hex');
 
-export function confirmationHandler({ tokens, sendCode, schedule, attendance, autoZoom = false, now = () => Math.floor(Date.now()/1000) }) {
+export function confirmationHandler({ tokens, sendCode, schedule, attendance, progress, autoZoom = false, now = () => Math.floor(Date.now()/1000) }) {
   const attempts = new Map();
   function limited(key, max) {
     const t = now();
@@ -23,9 +23,10 @@ export function confirmationHandler({ tokens, sendCode, schedule, attendance, au
     if (Number(req.headers['content-length']) > 8192) return reply('invalid',400);
     const {action,token,method,detail,code} = req.body || {};
     if (typeof token !== 'string' || token.length > 5000) return reply('invalid',400);
-    const checking = token.startsWith('attendance.');
+    const stage=token.match(/^(completed|application|converted)\.attendance\./)?.[1];
+    const checking = stage || token.startsWith('attendance.');
     const booking = checking
-      ? await tokens.open('attendance',token.slice('attendance.'.length)).catch(()=>null)
+      ? await tokens.open('attendance',token.slice(token.indexOf('attendance.')+'attendance.'.length)).catch(()=>null)
       : await tokens.open('booking',token).catch(()=>null);
     if (!booking || (!checking && booking.start <= now())) return reply('expired',410);
     const read = name => (req.headers.cookie || '').split(/; */).find(c=>c.startsWith('__Host-'+name+'='))?.split('=')[1];
@@ -50,6 +51,21 @@ export function confirmationHandler({ tokens, sendCode, schedule, attendance, au
         trusted = true;
       }
       if (!trusted) return reply('verify',401);
+      if (stage) {
+        if(!progress || !attendance || !['review','verify','advance','suppress'].includes(action)) return reply('invalid',400);
+        const record=await attendance(booking.reference,'review');
+        const target=action==='suppress'?'blocked':stage;
+        if(!record.email) return reply(record.status);
+        if(target==='completed' && record.status==='too_early') return reply('before_call');
+        if(target==='completed' && record.status==='marked') return reply('missed_call');
+        const apply=action==='advance'||action==='suppress';
+        if(apply && req.body.version!==record.version) return reply('changed',409);
+        if(record.test) return reply('test_only');
+        const state=await progress({email:record.email,stage:target,reference:booking.reference,
+          appointment:record.start*1000,revision:req.body.revision,apply});
+        if(state.changed) return reply('changed',409);
+        return reply('stage',200,{...state,email:record.email,start:record.start,version:record.version,stage});
+      }
       if (checking) {
         if (!attendance || !['review','verify','mark','undo'].includes(action)) return reply('invalid',400);
         const result=await attendance(booking.reference,action,req.body.version);

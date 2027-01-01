@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Confirm booking · Credify</title>
 <link rel="stylesheet" href="/confirm.css">
-<script defer src="/confirm.js?v=attendance1"></script>
+<script defer src="/confirm.js?v=progress1"></script>
 </head>
 <body>
 <main>
@@ -22,6 +22,12 @@
    <input id="pin" inputmode="numeric" autocomplete="one-time-code" required maxlength="8" pattern="[0-9]{8}">
    <button>Verify browser</button>
    <button id="resend" class="plain" type="button">Send another code</button>
+  </form>
+  <form id="progress" hidden>
+   <h2 id="recipient"></h2>
+   <p id="explain" style="margin-top:14px"></p>
+   <button id="advance">Confirm status</button>
+   <button id="suppress" type="button" class="plain" hidden>Stop sales follow-ups</button>
   </form>
   <form id="attendance" hidden>
    <h2 id="guest"></h2>

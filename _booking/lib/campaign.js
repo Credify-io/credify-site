@@ -1,4 +1,5 @@
-import {createHmac} from 'node:crypto';
+import {salesEmail} from './sales.js';
+import {createHmac,randomUUID} from 'node:crypto';
 import {DateTime} from 'luxon';
 import {origin, zone} from './approval.js';
 import {series, rebookingEmail} from './rebooking.js';
@@ -11,10 +12,42 @@ const local=ms=>DateTime.fromMillis(ms,{zone});
 export function campaign({store,secret,tokens,address,send,readSchedule,clock=Date.now}) {
   const key=email=>createHmac('sha256',secret).update('rebook:'+email.trim().toLowerCase()).digest('hex');
 
+  // One record per mailbox. Keep conversion and opt-out suppression across
+  // later bookings. A saved stage is also a replay guard for old emails.
+  async function progress({email,stage,reference,appointment,revision,apply=false}) {
+    const id=key(email);
+    const describe=row=>({
+      current:row?.converted?'converted':row?.blocked?'blocked':row?.stage||'',
+      revision:row?.revision||'', active:Boolean(row?.contact),
+    });
+    if(!apply) return describe((await store.read())[id]);
+    if(!['completed','application','converted','blocked'].includes(stage)) throw Error('Invalid stage');
+    const start=clock();
+    const suppress=stage==='converted'||stage==='blocked';
+    const contact=suppress?null:await tokens.seal('campaign-contact',{email},Math.floor((start+33*day)/1000));
+    let result;
+    await store.update(rows=>{
+      const old=rows[id],state=describe(old);
+      result=state;
+      if(old?.converted || (old?.blocked && stage!=='converted')) return false;
+      if(state.revision!==revision) { result={...state,changed:true}; return false; }
+      if(!suppress && old?.appointment>appointment) { result={...state,changed:true}; return false; }
+      if(!suppress && ((old?.stage==='application' && stage==='completed') ||
+        (old?.stage===stage && old.reference===reference))) return false;
+      const next={revision:randomUUID()};
+      if(suppress) Object.assign(next,{[stage]:true});
+      else Object.assign(next,{stage,reference,appointment,start,next:0,contact,last:old?.last});
+      rows[id]=next;
+      result=describe(next);
+      return true;
+    });
+    return result;
+  }
+
   async function stop(email) {
     const id=key(email);
     await store.update(rows=>{
-      if (rows[id]?.blocked) return false;
+      if (rows[id]?.blocked || rows[id]?.converted || rows[id]?.stage) return false;
       rows[id]={stopped:clock()};
       return true;
     });
@@ -25,7 +58,7 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     const id=key(email),start=clock();
     const contact=await tokens.seal('campaign-contact',{email},Math.floor((start+33*day)/1000));
     await store.update(rows=>{
-      if(rows[id]?.blocked || rows[id]?.contact) return false;
+      if(rows[id]?.converted || rows[id]?.stage || rows[id]?.blocked || rows[id]?.contact) return false;
       if(missedAt && rows[id]?.stopped>=missedAt) return false;
       rows[id]={contact,start,next:0,missedAt};
       return true;
@@ -36,8 +69,8 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     const data=await tokens.open('campaign-stop',token).catch(()=>null);
     if(!data || !/^[a-f0-9]{64}$/.test(data.id)) return false;
     await store.update(rows=>{
-      if(rows[data.id]?.blocked) return false;
-      rows[data.id]={blocked:true};
+      if(rows[data.id]?.converted || rows[data.id]?.blocked) return false;
+      rows[data.id]={blocked:true,revision:randomUUID()};
       return true;
     });
     return true;
@@ -67,7 +100,8 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
       if(age>31 || row.next===series.length) {
         await store.update(current=>{
           if(current[id]?.contact!==row.contact) return false;
-          delete current[id];
+          if(row.stage) delete current[id].contact;
+          else delete current[id];
           return true;
         });
         continue;
@@ -78,13 +112,15 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
       try {
         const {email}=await tokens.open('campaign-contact',row.contact);
         if(key(email)!==id) throw Error('Wrong campaign recipient');
-        if(schedule && ((schedule.latest.get(email.toLowerCase())||0)>row.start ||
+        if(!row.stage && schedule && ((schedule.latest.get(email.toLowerCase())||0)>row.start ||
             (row.missedAt && schedule.missed.get(email.toLowerCase())!==row.missedAt))) {
           await stop(email);
           continue;
         }
         const token=await tokens.seal('campaign-stop',{id},Math.floor(now/1000)+365*86400);
-        const message=await rebookingEmail({email,index,address,noShow:Boolean(row.missedAt),unsubscribe:origin+'/api/unsubscribe?t='+token});
+        const options={email,index,address,unsubscribe:origin+'/api/unsubscribe?t='+token};
+        const message=row.stage ? await salesEmail({...options,stage:row.stage})
+          : await rebookingEmail({...options,noShow:Boolean(row.missedAt)});
         const claimed=await store.update(current=>{
           const live=current[id];
           if(live?.contact!==row.contact || live.next!==row.next) return false;
@@ -92,7 +128,7 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
           live.last=now;
           return true;
         });
-        if(!claimed) continue;
+        if(!claimed || (await store.read())[id]?.contact!==row.contact) continue;
         if(await deliverClientEmail(send,message)) counts.sent++;
         else counts.failed++;
       } catch {counts.failed++;}
@@ -100,5 +136,5 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     }
     return counts;
   }
-  return {stop,cancelled,unsubscribe,run};
+  return {stop,cancelled,unsubscribe,run,progress};
 }

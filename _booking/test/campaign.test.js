@@ -39,7 +39,7 @@ test('seven distinct rebooking emails across DST, no duplicate claims, automatic
     assert.equal(m.to.address,email);
     for(const body of [m.text,m.html]){
       assert.ok(body.includes('https://getcredify.io/apply/'));
-      assert.ok(body.includes('Unsubscribe from rebooking emails'));
+      assert.ok(body.includes('Unsubscribe from sales follow-ups'));
       assert.ok(body.includes('Example office'));
       assert.doesNotMatch(body,/manage.html|undefined|Invalid DateTime/);
     }
@@ -109,4 +109,54 @@ test('missed call follow-up uses neutral copy and stops on request even with mar
   advance(1);
   await service.run();
   assert.equal(messages.length,1);
+});
+
+for(const stage of ['completed','application']){
+  test(stage+' sends seven distinct reply-first emails once and honors unsubscribe',async()=>{
+    const {advance,service,messages}=setup();
+    const update={stage,email,reference:'one',appointment:123,apply:true,revision:''};
+    const saved=await service.progress(update);
+    assert.equal(saved.current,stage);
+    assert.equal((await service.progress({...update,revision:saved.revision})).revision,saved.revision);
+    const days=[];
+    for(let day=0;day<=32;day++){
+      const before=messages.length;
+      await Promise.all([service.run(),service.run()]);
+      if(messages.length!==before)days.push(day);
+      advance(1);
+    }
+    assert.deepEqual(days,[1,3,6,10,15,22,30]);
+    assert.equal(messages.length,7);
+    assert.equal(new Set(messages.map(m=>m.subject)).size,7);
+    for(const m of messages){
+      assert.equal(m.replyTo,'Fund@getcredify.io');
+      assert.equal(m.to.address,email);
+      assert.ok(m.html.includes('mailto:Fund@getcredify.io?subject='));
+      assert.doesNotMatch(m.html,/\/apply\/|Strategy call|undefined|confirm.html/);
+      assert.ok(m.text.includes('Example office'));
+    }
+    assert.equal((await service.progress({...update,revision:saved.revision})).active,false);
+    const token=new URL(messages[0].headers['List-Unsubscribe'].slice(1,-1)).searchParams.get('t');
+    assert.ok(await service.unsubscribe(token));
+    assert.equal((await service.progress(update)).current,'blocked');
+  });
+}
+test('progress replaces earlier sales series, rejects stale actions, conversion persists',async()=>{
+  const {service,messages,advance}=setup();
+  await service.cancelled(change);
+  const update={email,reference:'one',appointment:123,apply:true,revision:''};
+  const first=await service.progress({...update,stage:'completed'});
+  advance(1); await service.run();
+  assert.match(messages[0].subject,/Thanks for talking/);
+  assert.ok((await service.progress({...update,stage:'application'})).changed);
+  const next=await service.progress({...update,stage:'application',revision:first.revision});
+  assert.equal((await service.progress({...update,stage:'completed',revision:next.revision})).current,'application');
+  advance(1); await service.run();
+  assert.match(messages[1].subject,/application going/);
+  assert.equal((await service.progress({...update,stage:'converted',revision:next.revision})).current,'converted');
+  await service.stop(email);
+  await service.cancelled(change);
+  advance(4); await service.run();
+  assert.equal(messages.length,2);
+  assert.equal((await service.progress({...update,stage:'application'})).current,'converted');
 });
