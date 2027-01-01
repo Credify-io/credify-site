@@ -221,7 +221,29 @@ Both suppression actions persist. Scheduled appointment messages continue.
 
 The series use the rebooking cadence of days 1, 3, 6, 10, 15, 22 and 30.
 A mailbox has one sales sequence at a time. Each email invites a reply to
-Fund@getcredify.io. Staff handle replies and update status manually. No
-mailbox, lender portal or CRM is monitored for stage changes. Test bookings
+Fund@getcredify.io. Staff handle replies and update status manually. The service
+does not infer application progress from replies or a CRM. Test bookings
 do not enroll. Links require desk verification and a matching Calendar
 event. Reading the link leaves campaign state unchanged.
+
+## Reply handoff
+
+Every five minutes, including before a sales batch, the scheduler checks
+Gmail All Mail in read-only mode via IMAP using the existing booking sender.
+It searches for active clients, reads envelopes and selected headers, and
+does not download message bodies or mark messages read. Keep All Mail
+available to IMAP. A mailbox check error defers sales delivery.
+
+Messages must come from the enrolled address and go to Fund or the booking
+sender. Match a tracked message ID in the thread or the expected reply
+subject, including the prefilled subject on sales buttons. Ignore recognized
+automatic responses. Replies from different addresses, messages in spam or
+trash, and new messages with unrelated subjects may not match.
+
+A reply removes the encrypted delivery address from the active roster and
+pauses automated sales outreach across bookings for that address. There is
+no timer to restart it. For post-call or application follow-ups, reopen the
+same Fund status link and confirm Resume follow-ups to continue with the
+next unsent step the next day. Rebooking threads stay with staff until a
+new sales stage is explicitly started. Conversion and unsubscribe remain
+permanent. Receipt, Calendar and appointment reminder paths are independent.

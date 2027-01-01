@@ -6,7 +6,7 @@ import {campaign} from '../lib/campaign.js';
 import {series} from '../lib/rebooking.js';
 
 const email='case@example.invalid', change={email,to:0};
-function setup(readSchedule){
+function setup(readSchedule,findReplies){
   let now=Date.UTC(2027,2,10,16),rows={};
   const secret=randomBytes(32).toString('base64url');
   const store={
@@ -14,7 +14,7 @@ function setup(readSchedule){
     update:async edit=>edit(rows),
   };
   const messages=[];
-  const service=campaign({store,secret,readSchedule,address:'Example office',clock:()=>now,
+  const service=campaign({store,secret,readSchedule,findReplies,address:'Example office',clock:()=>now,
     tokens:approvalTokens(secret,()=>Math.floor(now/1000)),
     send:async mail=>{messages.push(mail);return {accepted:[email]};}});
   return {service,messages,store,advance:days=>now+=days*86400000};
@@ -159,4 +159,55 @@ test('progress replaces earlier sales series, rejects stale actions, conversion 
   advance(4); await service.run();
   assert.equal(messages.length,2);
   assert.equal((await service.progress({...update,stage:'application'})).current,'converted');
+});
+
+for(const stage of ['completed','application','cancelled','missed']){
+  test(stage+' pauses on reply without stopping unrelated clients or restarting automatically',async()=>{
+    let replied=false;
+    const other='other@example.invalid';
+    const {service,messages,advance}=setup(undefined,async targets=>{
+      if(replied)assert.ok(targets.every(t=>t.ids?.length));
+      return new Set(targets.filter(t=>replied && t.email===email).map(t=>t.email));
+    });
+    const update={email,reference:'one',appointment:123,apply:true,revision:''};
+    if(stage==='completed'||stage==='application')await service.progress({...update,stage});
+    else await service.cancelled({...change,missedAt:stage==='missed'?123:undefined});
+    await service.cancelled({...change,email:other});
+    advance(1);await service.run();
+    assert.equal(messages.length,2);
+    replied=true;
+    await service.run({scanOnly:true});
+    const paused=await service.progress({email});
+    assert.ok(paused.paused && !paused.active);
+    await service.stop(email);
+    await service.cancelled(change);
+    advance(2);await service.run();
+    assert.equal(messages.length,3);
+    assert.equal(messages[2].to.address,other);
+    assert.ok((await service.progress({email})).paused);
+    if(stage==='completed'||stage==='application'){
+      replied=false;
+      const resumed=await service.progress({...update,stage,revision:paused.revision});
+      assert.ok(resumed.active && !resumed.paused);
+      await service.run();assert.equal(messages.length,3);
+      advance(1);await service.run();
+      assert.equal(messages.length,4);
+      assert.notEqual(messages[3].subject,messages[0].subject);
+    }
+  });
+}
+test('mailbox failures hold the next email without consuming it',async t=>{
+  t.mock.method(console,'error',()=>{});
+  let failure=true;
+  const {service,messages,advance}=setup(undefined,async()=>{
+    if(failure)throw Error('offline');
+    return new Set();
+  });
+  await service.cancelled(change);
+  advance(1);
+  assert.equal((await service.run()).failed,1);
+  assert.equal(messages.length,0);
+  failure=false;
+  assert.equal((await service.run()).sent,1);
+  assert.equal(messages[0].subject,series[0].subject);
 });

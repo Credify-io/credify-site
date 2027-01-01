@@ -72,18 +72,24 @@ async function submit(action, data={}) {
         const {current,stage}=result;
         $('recipient').textContent=result.email;
         $('when').textContent=new Intl.DateTimeFormat('en-US',{dateStyle:'full',timeStyle:'short',timeZone:'America/New_York'}).format(result.start*1000)+' ET';
+        const resume=result.paused && current===stage;
         const locked=current==='converted'||(current==='blocked'&&stage!=='converted')||
-          current===stage||(current==='application'&&stage==='completed');
+          (current===stage && !resume)||(current==='application'&&stage==='completed');
         $('title').textContent=labels[locked?current:stage];
         $('advance').hidden=locked;
-        $('advance').textContent=stage==='converted'?'Confirm conversion':'Start follow-ups';
-        $('suppress').hidden=!result.active;
-        const saved=result.active?'Follow-ups are scheduled. They’ll stop if the client unsubscribes or you mark them converted.':'No more sales emails are scheduled. Appointment updates are unchanged.';
+        $('advance').textContent=stage==='converted'?'Confirm conversion':resume?'Resume follow-ups':'Start follow-ups';
+        $('suppress').hidden=!result.active && !result.paused;
+        const saved=result.active?'Follow-ups are scheduled. They’ll pause when the client replies and stop if they unsubscribe or you mark them converted.':'No more sales emails are scheduled. Appointment updates are unchanged.';
         $('explain').textContent=locked?saved:{
           completed:'Send up to seven emails over 30 days inviting this client to start an application. The first goes out tomorrow.',
           application:'Replace any earlier series with up to seven emails over 30 days helping this client finish their application. The first goes out tomorrow.',
           converted:'Stop all sales follow-ups for this email address. Appointment confirmations and reminders will continue.',
         }[stage];
+        if(result.paused){
+          const hint=resume?'Resume only if you’re ready for the next email to go out tomorrow.':
+            locked?'':stage==='converted'?'Confirm conversion to end sales follow-ups.':'Confirm only if you want to start this new series.';
+          $('explain').textContent='A client reply paused sales emails. Your team can take over in Gmail. '+hint;
+        }
         show('','progress');
         break;
       }

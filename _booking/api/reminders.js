@@ -15,8 +15,9 @@ export default reminderHandler(process.env.CRON_SECRET, async () => {
       counts.failed+=result.failed;
     }
   }
-  if(enabled && new Date().getUTCMinutes()%15===0) {
-    const result=await service.run();
+  const minute=new Date().getUTCMinutes();
+  if(enabled && minute%5===0) {
+    const result=await service.run({scanOnly:minute%15!==0});
     counts.failed+=result.failed;
     if(result.sent || result.failed) console.log('Rebooking emails',result);
   }

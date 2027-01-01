@@ -1,3 +1,4 @@
+import {findReplies} from './replies.js';
 import {readAttendance} from './attendance.js';
 import {get,put,BlobPreconditionFailedError} from '@vercel/blob';
 import {waitUntil} from '@vercel/functions';
@@ -31,7 +32,7 @@ const store={
 const secret=process.env.BOOKING_APPROVAL_KEY;
 const address=process.env.REBOOKING_ADDRESS?.trim();
 export const service=process.env.BLOB_READ_WRITE_TOKEN && secret
-  ? campaign({store,secret,address,
+  ? campaign({store,secret,address,findReplies,
       readSchedule:now=>readAttendance(JSON.parse(process.env.BOOKING_CALENDAR_OAUTH),process.env.BOOKING_SENDER,now),
       tokens:approvalTokens(secret),send}) : null;
 export const enabled=Boolean(service && address && process.env.REBOOKING_ENABLED==='yes');

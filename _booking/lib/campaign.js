@@ -9,7 +9,7 @@ const day=86400000;
 const local=ms=>DateTime.fromMillis(ms,{zone});
 
 // update() commits only a changed record, and replays the mutation after conflicts.
-export function campaign({store,secret,tokens,address,send,readSchedule,clock=Date.now}) {
+export function campaign({store,secret,tokens,address,send,readSchedule,findReplies,clock=Date.now}) {
   const key=email=>createHmac('sha256',secret).update('rebook:'+email.trim().toLowerCase()).digest('hex');
 
   // One record per mailbox. Keep conversion and opt-out suppression across
@@ -18,7 +18,7 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     const id=key(email);
     const describe=row=>({
       current:row?.converted?'converted':row?.blocked?'blocked':row?.stage||'',
-      revision:row?.revision||'', active:Boolean(row?.contact),
+      revision:row?.revision||'', active:Boolean(row?.contact), paused:Boolean(row?.paused),
     });
     if(!apply) return describe((await store.read())[id]);
     if(!['completed','application','converted','blocked'].includes(stage)) throw Error('Invalid stage');
@@ -32,11 +32,19 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
       if(old?.converted || (old?.blocked && stage!=='converted')) return false;
       if(state.revision!==revision) { result={...state,changed:true}; return false; }
       if(!suppress && old?.appointment>appointment) { result={...state,changed:true}; return false; }
-      if(!suppress && ((old?.stage==='application' && stage==='completed') ||
+      const resume=old?.paused && old.stage===stage && old.reference===reference;
+      if(!suppress && !resume && ((old?.stage==='application' && stage==='completed') ||
         (old?.stage===stage && old.reference===reference))) return false;
       const next={revision:randomUUID()};
       if(suppress) Object.assign(next,{[stage]:true});
-      else Object.assign(next,{stage,reference,appointment,start,next:0,contact,last:old?.last});
+      else {
+        const index=resume?old.next:0;
+        if(index>=series.length) return false;
+        // Explicit resume continues with the next unsent step tomorrow.
+        const anchor=local(start).minus({days:series[index].day-1}).toMillis();
+        Object.assign(next,{stage,reference,appointment,start:anchor,next:index,contact,last:old?.last,
+          watchFrom:start,ids:old?.ids||[]});
+      }
       rows[id]=next;
       result=describe(next);
       return true;
@@ -47,7 +55,7 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
   async function stop(email) {
     const id=key(email);
     await store.update(rows=>{
-      if (rows[id]?.blocked || rows[id]?.converted || rows[id]?.stage) return false;
+      if (rows[id]?.paused || rows[id]?.blocked || rows[id]?.converted || rows[id]?.stage) return false;
       rows[id]={stopped:clock()};
       return true;
     });
@@ -58,7 +66,7 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     const id=key(email),start=clock();
     const contact=await tokens.seal('campaign-contact',{email},Math.floor((start+33*day)/1000));
     await store.update(rows=>{
-      if(rows[id]?.converted || rows[id]?.stage || rows[id]?.blocked || rows[id]?.contact) return false;
+      if(rows[id]?.paused || rows[id]?.converted || rows[id]?.stage || rows[id]?.blocked || rows[id]?.contact) return false;
       if(missedAt && rows[id]?.stopped>=missedAt) return false;
       rows[id]={contact,start,next:0,missedAt};
       return true;
@@ -76,17 +84,52 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
     return true;
   }
 
-  async function run() {
+  async function pauseReplies(rows,now) {
+    const targets=[];
+    for(const [id,row] of Object.entries(rows)) {
+      if(!row.contact || now-row.start>32*day || row.next>=series.length) continue;
+      const {email}=await tokens.open('campaign-contact',row.contact);
+      if(key(email)!==id) throw Error('Wrong campaign recipient');
+      targets.push({email,since:row.watchFrom||row.start,ids:row.ids});
+    }
+    if(!targets.length) return;
+    const replies=await findReplies(targets);
+    for(const email of replies) {
+      const id=key(email),row=rows[id];
+      if(!row?.contact) continue;
+      await store.update(current=>{
+        const live=current[id];
+        if(live?.contact!==row.contact) return false;
+        delete live.contact;
+        live.paused=now;
+        live.revision=randomUUID();
+        return true;
+      });
+      // The original snapshot may be detached from the persisted state.
+      delete rows[id];
+    }
+  }
+
+  async function run({scanOnly=false}={}) {
     const now=clock(),today=local(now);
     const counts={sent:0,failed:0};
-    if(today.hour<10 || today.hour>=17) return counts;
-    const schedule=readSchedule && await readSchedule(now);
+    const sending=!scanOnly && today.hour>=10 && today.hour<17;
+    const schedule=sending && readSchedule && await readSchedule(now);
     if(schedule) {
       for(const [email,missedAt] of schedule.missed) {
         if(now-missedAt<7*day) await cancelled({email,to:0,missedAt});
       }
     }
-    const rows=await store.read();
+    const rows={...await store.read()};
+    if(findReplies) {
+      try {await pauseReplies(rows,now);}
+      catch {
+        console.error('Campaign reply check failed. Sales delivery deferred.');
+        counts.failed++;
+        return counts;
+      }
+    }
+    if(!sending) return counts;
     for(const [id,row] of Object.entries(rows)) {
       if(row.stopped && now-row.stopped>8*day) {
         await store.update(current=>{
@@ -121,9 +164,11 @@ export function campaign({store,secret,tokens,address,send,readSchedule,clock=Da
         const options={email,index,address,unsubscribe:origin+'/api/unsubscribe?t='+token};
         const message=row.stage ? await salesEmail({...options,stage:row.stage})
           : await rebookingEmail({...options,noShow:Boolean(row.missedAt)});
+        message.messageId='<credify-'+randomUUID()+'@getcredify.io>';
         const claimed=await store.update(current=>{
           const live=current[id];
           if(live?.contact!==row.contact || live.next!==row.next) return false;
+          live.ids=[...(live.ids||[]),message.messageId].slice(-14);
           live.next=index+1;
           live.last=now;
           return true;
