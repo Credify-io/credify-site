@@ -22,7 +22,7 @@ function businessDetails(lead) {
 
 // Keep applicant text out of markup and link parameters. The subject line and
 // Reply-To stay in the original format used by the desk's inbox.
-export async function makeRequest(lead, slot, recipient) {
+export async function makeRequest(lead, slot, recipient, approvalLink) {
   const subject = 'Credify strategy call request — ' + lead.Business;
   const [local, domain] = lead.Email.split('@');
   const mailto = 'mailto:' + encodeURIComponent(local) + '@' + domain;
@@ -34,7 +34,7 @@ export async function makeRequest(lead, slot, recipient) {
 
   const design = await renderEmail({
     slot, subject,
-    preview: `${slot.date} at ${slot.time} ET. Reply to the applicant to confirm or suggest another time.`,
+    preview: `${slot.date} at ${slot.time} ET. Review the request and choose how to meet.`,
     headline: ['New call', 'request.'],
     timeLabel: 'Requested time',
     content: `<table ${table} width="100%" style="table-layout:fixed">
@@ -42,7 +42,8 @@ export async function makeRequest(lead, slot, recipient) {
         <h2 style="margin:0 0 4px;font-weight:600;font-size:24px;line-height:29px">${escapeHTML(lead.Business)}</h2>
         <p style="margin:0 0 12px">${escapeHTML(lead.Name)}${lead.Role ? ' &middot; ' + escapeHTML(lead.Role) : ''}</p>
         <p style="margin:0 0 20px">${contactLink(mailto, lead.Email)}${phoneText ? '<br>' + phoneText : ''}</p>
-        ${button(mailto + '?subject=Your%20Credify%20strategy%20call', 'Email applicant')}
+        ${approvalLink ? button(approvalLink, 'Confirm booking') : button(mailto + '?subject=Your%20Credify%20strategy%20call', 'Email applicant')}
+        ${approvalLink ? `<p class="muted" style="margin:12px 0 0;font-size:14px;line-height:20px;color:#6e6e73">Choose Google Meet, phone or Zoom. <br>${contactLink(mailto + '?subject=Your%20Credify%20strategy%20call', 'Email applicant')} to suggest another time.</p>` : ''}
         ${businessDetails(lead)}
         ${notes}
       </td></tr>
@@ -56,7 +57,7 @@ export async function makeRequest(lead, slot, recipient) {
     subject, ...design,
     text: ['New request from the Credify website', '', ...Object.entries(lead).map(
       ([k, v]) => k === 'Situation' ? '\nSituation\n' + v : k + ': ' + v
-    ), '', 'Requested time is Eastern. Reply to the applicant to confirm.'].join('\n'),
+    ), '', approvalLink ? 'Confirm booking\n' + approvalLink : 'Requested time is Eastern. Reply to the applicant to confirm.'].join('\n'),
     disableFileAccess: true, disableUrlAccess: true,
   };
 }

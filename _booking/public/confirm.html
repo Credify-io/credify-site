@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Confirm booking · Credify</title>
+<link rel="stylesheet" href="/confirm.css">
+<script defer src="/confirm.js"></script>
+</head>
+<body>
+<main>
+ <header><div class="brand">Credify <span>Strategy call &nbsp;·&nbsp; 20 min</span></div>
+ <h1 id="title">Confirm booking</h1>
+ <p id="when"></p></header>
+ <section>
+  <p id="status" role="status">Checking your booking link…</p>
+  <button id="send" hidden>Send verification code</button>
+  <form id="auth" hidden>
+   <label for="pin">Verification code</label>
+   <input id="pin" inputmode="numeric" autocomplete="one-time-code" required maxlength="8" pattern="[0-9]{8}">
+   <button>Verify browser</button>
+   <button id="resend" class="plain" type="button">Send another code</button>
+  </form>
+  <form id="booking" hidden>
+   <h2 id="person"></h2><p id="business"></p><p id="email"></p>
+   <fieldset><legend>How will you meet?</legend>
+    <label><input type="radio" name="method" value="meet" checked> Google Meet</label>
+    <label><input type="radio" name="method" value="phone"> Phone call</label>
+    <label><input type="radio" name="method" value="zoom"> Zoom</label>
+   </fieldset>
+   <label id="detailLabel" for="detail" hidden></label>
+   <input id="detail" hidden autocomplete="off">
+   <p id="hint"></p>
+   <button>Confirm and send invite</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <a id="calendar" target="_blank" rel="noreferrer" hidden>Open in Google Calendar</a>
+ </section>
+</main>
+<noscript>Enable JavaScript to review this request.</noscript>
+</body>
+</html>

@@ -1,0 +1,102 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const token = location.hash.slice(1);
+const booking = $('booking');
+const names = {meet:'Google Meet', phone:'Phone call', zoom:'Zoom'};
+const values = {zoom:'', phone:''};
+let pending = false;
+
+function choose() {
+  const method = booking.elements.method.value;
+  const input = $('detail');
+  $('detailLabel').textContent = method === 'phone' ? 'Client phone number' : 'Zoom meeting link';
+  input.hidden = $('detailLabel').hidden = method === 'meet';
+  input.required = !input.hidden;
+  input.type = method === 'phone' ? 'tel' : 'url';
+  input.value = values[method] || '';
+  $('hint').textContent = {
+    meet:'Google Calendar will generate a Meet link and send the client an invitation.',
+    phone:'Your invitation will tell the client you’ll call this number at the scheduled time.',
+    zoom:'Paste an existing Zoom meeting link. Google Calendar will include it in the invitation.',
+  }[method];
+  $('error').textContent = '';
+}
+
+function show(status, form) {
+  $('status').textContent = status;
+  for (const id of ['auth','send','booking']) $(id).hidden = id !== form;
+}
+
+async function submit(action, data={}) {
+  if (pending) return;
+  pending = true;
+  $('error').textContent = '';
+  const controls = document.querySelectorAll('input,button');
+  controls.forEach(el=>el.disabled=true);
+  const active = document.querySelector('form:not([hidden]) button') || $('send');
+  const label = active.textContent;
+  active.textContent = action === 'confirm' ? 'Checking calendar…' : 'Please wait…';
+  try {
+    const res = await fetch('/api/confirm',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action,token,...data}),redirect:'error',cache:'no-store',
+    });
+    const result = await res.json();
+    switch (result.status) {
+      case 'verify':
+        show('Verify this browser with a code sent to Fund@getcredify.io. This browser will be remembered for 30 days.', 'send');
+        break;
+      case 'sent':
+        show('Enter the eight-digit code sent to Fund@getcredify.io. It expires in 10 minutes.', 'auth');
+        $('pin').value='';
+        break;
+      case 'ready':
+        $('person').textContent = result.name;
+        $('business').textContent = result.business;
+        $('email').textContent = result.email;
+        $('when').textContent = new Intl.DateTimeFormat('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'}).format(result.start*1000) + ' ET';
+        values.phone = result.phone;
+        show('','booking');
+        choose();
+        break;
+      case 'confirmed':
+      case 'existing':
+      case 'check_meet':
+        $('title').textContent = result.status === 'existing' ? 'Already booked.' : 'Booking saved.';
+        show(result.status === 'check_meet' ? 'Check Google Calendar before joining. The event is saved, but the Meet link could not be verified.' :
+          names[result.method] + ' · ' + (result.status === 'existing' ? 'This event already exists. No second invitation was sent.' : 'Google Calendar created the event and requested an invitation for ' + $('email').textContent + '.'));
+        if (/^https:\/\/(calendar|www)\.google\.com\//.test(result.calendar)) {
+          $('calendar').href=result.calendar;
+          $('calendar').hidden=false;
+        }
+        break;
+      case 'conflict':
+        $('error').textContent='This time is busy on your calendar. No invitation was sent. Email the applicant to arrange another time.';
+        break;
+      case 'wrong': $('error').textContent='The code is incorrect or expired. Try again.'; break;
+      case 'limited': $('error').textContent='Please wait 10 minutes and try again.'; break;
+      case 'invalid_call': $('error').textContent='Check the phone number or Zoom meeting link.'; break;
+      case 'cancelled': show('This event was cancelled. Check your calendar before rescheduling.'); break;
+      case 'expired':
+      case 'invalid': show('This link is invalid or the requested time has passed. Check the original request.'); break;
+      default: throw Error();
+    }
+  } catch {
+    $('error').textContent = action === 'confirm' ? 'We couldn’t verify the booking. Check Google Calendar before trying again.' : 'Unable to connect. Reopen the booking email and try again.';
+  } finally {
+    active.textContent=label;
+    controls.forEach(el=>el.disabled=false);
+    pending=false;
+    if (!$('auth').hidden) $('pin').focus();
+  }
+}
+$('send').onclick = $('resend').onclick = () => submit('code');
+$('auth').onsubmit = e => {e.preventDefault();submit('verify',{code:$('pin').value.trim()});};
+booking.onchange = e => { if (e.target.name === 'method') choose(); };
+$('detail').oninput = e => {values[booking.elements.method.value]=e.target.value;};
+booking.onsubmit = e => {
+  e.preventDefault();
+  submit('confirm',{method:booking.elements.method.value,detail:$('detail').value.trim()});
+};
+if (token) submit('review');
+else show('Open the Confirm booking link in your Credify email to review a request.');

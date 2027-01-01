@@ -66,7 +66,7 @@ async function confirm(sendReceipt, address, slot) {
   console.error('Client receipt delivery failed after the funding request was accepted');
 }
 
-export function createHandler({ sendRequest, sendReceipt, waitUntil, clock = Date.now }) {
+export function createHandler({ sendRequest, sendReceipt, waitUntil, approval, clock = Date.now }) {
   const attempts = cache(), requests = cache(), receipts = cache(), recipients = cache();
   return async (req, res) => {
     const result = (code) => res.status(code).json({ success: code === 200 });
@@ -100,7 +100,9 @@ export function createHandler({ sendRequest, sendReceipt, waitUntil, clock = Dat
     const request = requests(digest(JSON.stringify(lead)), now, 300_000);
     // Collapse overlapping requests, only remembering confirmed successes.
     if (!request.pending) {
-      request.pending = makeRequest(lead, slot, recipient).then(sendRequest)
+      request.pending = Promise.resolve().then(() => approval?.link(lead, slot))
+        .catch(() => { console.error('Approval unavailable. Using the email fallback.'); })
+        .then(link => makeRequest(lead, slot, recipient, link)).then(sendRequest)
         .then(info => acceptedBy(info, recipient)).catch(() => false);
     }
     const accepted = await request.pending;

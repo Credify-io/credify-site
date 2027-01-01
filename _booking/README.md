@@ -40,3 +40,26 @@ At most three receipts per mailbox are sent in 15 minutes per instance.
 A temporary SMTP rejection gets one retry. Other client delivery failures
 are logged without personal information and leave the original request intact.
 No request database is used.
+
+## Staff approval
+
+Only the desk email includes the Confirm booking link. It opens a review
+page on the production booking origin. The encrypted fragment expires at the
+requested time. New browsers must first verify access to the funding inbox.
+A secure HTTP-only cookie remembers that browser for 30 days. The code is
+valid for 10 minutes and send/attempt limits are per running instance.
+
+Set two additional sensitive variables in production. `BOOKING_APPROVAL_KEY`
+is a random 32-byte base64url key. Rotating it invalidates all links and
+browser sessions. `BOOKING_CALENDAR_OAUTH` holds a JSON object containing
+client_id, client_secret and refresh_token for the primary calendar owner.
+Use a separate grant with calendar.events.owned and identity verification
+only. Reauthorize if the grant expires or is revoked. Never log links,
+credentials, PINs or client payloads.
+
+Only an explicit confirmation POST schedules the requested 20 minutes.
+The server checks busy events on the primary calendar and uses a stable
+Google event ID per slot to handle duplicate confirmations. Calendar sends
+the guest invitation with the generated Meet link, phone arrangement or
+staff-provided Zoom URL. No funding details or applicant notes are included.
+After booking, use Google Calendar to change or cancel an event.

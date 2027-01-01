@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+[hidden],p:empty{display:none!important}
+body{margin:0;padding:clamp(16px,6vh,64px) 12px;background:#f5f5f7;color:#1d1d1f;font:400 17px/1.47 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.37px}
+main{max-width:540px;background:white;margin:auto;border-radius:28px;overflow:hidden}
+header,section{padding:clamp(24px,5vw,36px)}
+header{background:#000;color:#f5f5f7}
+.brand{font-size:19px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.brand span{font-size:14px;font-weight:400;color:#a1a1a6}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.1;letter-spacing:-1px;margin:32px 0 0}
+p,h2{margin:0;overflow-wrap:anywhere}
+h2{font-size:24px;letter-spacing:-.5px}
+#when{margin-top:10px;color:#a1a1a6}
+#email,#hint{color:#6e6e73}
+#hint,#error{margin-top:16px;font-size:15px}
+#error{color:#b00018}
+fieldset{display:grid;gap:8px;border:0;border-top:1px solid #d2d2d7;padding:0;margin:24px 0 16px}
+legend{float:left;width:100%;font-weight:600;padding:20px 0 4px}
+label{font-weight:600;display:block}
+fieldset label{padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:400;border:1px solid #d2d2d7;border-radius:12px;cursor:pointer}
+fieldset label:has(:checked){border:2px solid #0071e3;padding:11px 15px}
+input[type=radio]{width:18px;height:18px;margin:0;accent-color:#0071e3}
+input:not([type=radio]){font:inherit;width:100%;padding:12px;border:1px solid #86868b;border-radius:11px;margin-top:8px;color:inherit;background:transparent}
+#auth{margin-top:20px}
+button,a{display:block;text-align:center;font:inherit;border:0;border-radius:99px;background:#0071e3;color:white;width:100%;padding:12px;cursor:pointer;margin-top:22px;text-decoration:none}
+button:disabled{opacity:.58;cursor:wait}
+.plain{margin:6px 0 0;color:#0066cc;background:none}
+@media(prefers-color-scheme:dark){body{background:#111;color:#f5f5f7}main{background:#1d1d1f}#email,#hint{color:#a1a1a6}#error{color:#ff6961}.plain{color:#2997ff}fieldset,fieldset label{border-color:#525256}}
