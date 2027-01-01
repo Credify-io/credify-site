@@ -7,12 +7,24 @@ the `credify-io` team. The browser submits JSON from `https://getcredify.io` to
 
 Set `BOOKING_SENDER` and `BOOKING_APP_PASSWORD` as sensitive production variables
 in Vercel. The sender must be the primary Workspace mailbox that owns the
-`Fund@getcredify.io` alias. The website sends a single message to the alias
+`Fund@getcredify.io` alias. The website sends the full request to the alias
 and blind copies that same primary mailbox to ensure Inbox visibility.
 If the alias moves, update the sender and password together before redeploying.
-The applicant is the reply address. The request does not reserve a calendar slot.
+The applicant is the reply address on this internal message.
 
-From this directory, run `npm ci` and `npm test` with Node.js 20 or later.
+Once Google accepts the desk email, the handler uses Vercel's `waitUntil` to
+send a separate HTML and plain-text receipt to the applicant. Its reply
+address is the funding alias. No applicant-supplied text is interpolated into
+the receipt. The server matches the picker's weekday and date to the upcoming
+calendar window, preserves the requested Eastern wall time, and includes the
+year. This acknowledges the request without reserving a calendar slot.
+
+The embedded PNG clock is chosen by minutes after midnight. To regenerate the
+16 illustrations, run `node scripts/clocks.js` with `rsvg-convert` installed.
+Commit the resulting files in `lib/clocks`. The textual date and time work
+independently of the artwork.
+
+From this directory, run `npm ci` and `npm test` with Node.js 22 or later.
 Tests use an in-memory mail transport. For a release, verify the linked Vercel
 project and run `vercel deploy --prod --scope credify-io` from this directory.
 Deploy the service before publishing any dependent changes to the site.
@@ -20,4 +32,8 @@ Deploy the service before publishing any dependent changes to the site.
 An HTTP success means the mail server accepted the message for the alias.
 Check the receiving Inbox and delivery notices when changing mail routing.
 Rate limiting and duplicate suppression are local to each running instance.
+Requests with the same address and time get one receipt in five minutes.
+At most three receipts per mailbox are sent in 15 minutes per instance.
+A temporary SMTP rejection gets one retry. Other client delivery failures
+are logged without personal information and leave the original request intact.
 No request database is used.

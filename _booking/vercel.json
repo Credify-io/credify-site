@@ -2,5 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "outputDirectory": "public",
-  "functions": { "api/booking.js": { "maxDuration": 25 } }
+  "functions": {
+    "api/booking.js": {
+      "maxDuration": 60,
+      "includeFiles": "lib/clocks/*.png"
+    }
+  }
 }

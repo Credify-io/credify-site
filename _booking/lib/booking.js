@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
+import { makeConfirmation, resolveSlot } from './confirmation.js';
 
 const recipient = 'Fund@getcredify.io';
 const origin = 'https://getcredify.io';
@@ -8,9 +10,8 @@ const limits = {
   'Time in business': 80, Situation: 3000,
 };
 const email = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
-const slot = /^(?:Mon|Tue|Wed|Thu|Fri), (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (?:[1-9]|[12]\d|3[01]) · (?:(?:9|10|11):(?:00|30) AM|(?:12|[1-4]):(?:00|30) PM) ET$/;
 
-export function validate(body) {
+export function validate(body, now = Date.now()) {
   if (!body || typeof body !== 'object' || Array.isArray(body) || body.website) return null;
   if (Object.keys(body).some(k => k !== 'website' && !Object.hasOwn(limits, k))) return null;
   const lead = {};
@@ -20,12 +21,15 @@ export function validate(body) {
     if (key !== 'Situation' && /[\r\n]/.test(raw)) return null;
     if (raw.trim()) lead[key] = raw.trim();
   }
-  if (!lead.Name || !lead.Business || !email.test(lead.Email || '') || !slot.test(lead['Requested time'] || '')) return null;
-  return lead;
+  if (!lead.Name || !lead.Business || !email.test(lead.Email || '')) return null;
+  const local = lead.Email.split('@')[0];
+  if (local.length > 64 || local.startsWith('.') || local.endsWith('.') || local.includes('..')) return null;
+  const slot = resolveSlot(lead['Requested time'] || '', now);
+  return slot ? { lead, slot } : null;
 }
 
-// This relay has one fixed destination. The caller supplies no mail headers,
-// recipients, attachments or HTML. The applicant is only the reply address.
+// Internal lead details go only to the funding desk. Client mail is built
+// separately from the validated address and the resolved time slot.
 export function makeMessage(lead) {
   return {
     to: recipient,
@@ -54,8 +58,29 @@ function cache() {
 }
 const digest = v => createHash('sha256').update(v).digest('hex');
 
-export function createHandler(deliver) {
-  const attempts = cache(), requests = cache();
+const acceptedBy = (info, address) => info?.accepted?.some(
+  item => item.toLowerCase() === address.toLowerCase()
+) === true;
+
+async function confirm(sendReceipt, address, slot) {
+  try {
+    const message = await makeConfirmation(address, slot, recipient);
+    const info = await sendReceipt(message).catch(async err => {
+      // Retry once only on an explicit temporary SMTP rejection. A timeout
+      // could mean Gmail already accepted the message.
+      if (!(err?.responseCode >= 400 && err.responseCode < 500)) throw err;
+      await delay(1000);
+      return sendReceipt(message);
+    });
+    if (acceptedBy(info, address)) return;
+  } catch {
+    // SMTP errors can contain email addresses. Keep these out of logs.
+  }
+  console.error('Client receipt delivery failed after the funding request was accepted');
+}
+
+export function createHandler({ sendRequest, sendReceipt, waitUntil, clock = Date.now }) {
+  const attempts = cache(), requests = cache(), receipts = cache(), recipients = cache();
   return async (req, res) => {
     const result = (code) => res.status(code).json({ success: code === 200 });
     res.setHeader('Cache-Control', 'no-store');
@@ -75,24 +100,38 @@ export function createHandler(deliver) {
     if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return result(415);
     if (Number(req.headers['content-length']) > 16384) return result(413);
     const ip = req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
-    const now = Date.now();
+    const now = clock();
     if (++attempts(digest(ip), now, 60_000).hits > 6) {
       res.setHeader('Retry-After', '60');
       return result(429);
     }
-    let lead;
-    try { lead = validate(req.body); } catch { return result(400); }
-    if (!lead) return result(400);
+    let validated;
+    try { validated = validate(req.body, now); } catch { return result(400); }
+    if (!validated) return result(400);
+    const { lead, slot } = validated;
 
     const request = requests(digest(JSON.stringify(lead)), now, 300_000);
     // Collapse overlapping requests, only remembering confirmed successes.
     if (!request.pending) {
-      request.pending = Promise.resolve().then(() => deliver(makeMessage(lead))).then(info =>
-        info.accepted?.some(a => a.toLowerCase() === recipient.toLowerCase())
-      ).catch(() => false);
+      request.pending = Promise.resolve().then(() => sendRequest(makeMessage(lead)))
+        .then(info => acceptedBy(info, recipient)).catch(() => false);
     }
     const accepted = await request.pending;
-    if (!accepted) request.pending = null;
-    return result(accepted ? 200 : 502);
+    if (!accepted) {
+      request.pending = null;
+      return result(502);
+    }
+
+    // A customer changing their notes must not trigger repeated receipts.
+    // Limit requests targeting the same mailbox even across source IPs.
+    const address = lead.Email.toLowerCase();
+    const key = digest(address + '|' + slot.date + '|' + slot.minutes);
+    if (++receipts(key, now, 300_000).hits === 1 &&
+        ++recipients(digest(address), now, 900_000).hits <= 3) {
+      // Keep the form responsive. A receipt failure cannot undo an accepted
+      // request or cause the visitor to submit it again.
+      waitUntil(confirm(sendReceipt, lead.Email, slot));
+    }
+    return result(200);
   };
 }
